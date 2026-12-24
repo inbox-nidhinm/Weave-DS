@@ -42,7 +42,7 @@ Each swatch shows light, then dark, over the window’s own colour.
 
 What things sit on.
 
-|  | Token | For | Light | Dark |
+| Light,&nbsp;dark | Token | For | Light | Dark |
 | --- | --- | --- | --- | --- |
 | ![](pictures/surface-ground.svg) | `surface/ground` | The window and the page. | #F7F7F2 | #292929 |
 | ![](pictures/surface-sunken.svg) | `surface/sunken` | Panels and bars set into the ground; switch, slider and segment tracks. | #F2F2EC | #212121 |
@@ -54,7 +54,7 @@ What things sit on.
 
 Words, icons and lines.
 
-|  | Token | For | Light | Dark |
+| Light,&nbsp;dark | Token | For | Light | Dark |
 | --- | --- | --- | --- | --- |
 | ![](pictures/ink-primary.svg) | `ink/primary` | Titles, names and values. | #292929 | #FCFCF8 |
 | ![](pictures/ink-secondary-strong.svg) | `ink/secondary-strong` | Rows in a list at rest. | #4E4D4B | #ACADA8 |
@@ -76,7 +76,7 @@ Words, icons and lines.
 
 Hover, selection and the filled controls.
 
-|  | Token | For | Light | Dark |
+| Light,&nbsp;dark | Token | For | Light | Dark |
 | --- | --- | --- | --- | --- |
 | ![](pictures/fill-highlight.svg) | `fill/highlight` | Hover and selection: rows, menu items, soft buttons. | #625A22 at 6% | #FFFFFF at 6% |
 | ![](pictures/fill-highlight-strong.svg) | `fill/highlight-strong` | Chips, key caps, what is current or held on. | #56512E at 12% | #FFFFFF at 15% |
@@ -112,7 +112,7 @@ Hover, selection and the filled controls.
 
 Edges and rules.
 
-|  | Token | For | Light | Dark |
+| Light,&nbsp;dark | Token | For | Light | Dark |
 | --- | --- | --- | --- | --- |
 | ![](pictures/border-hairline.svg) | `border/hairline` | Panels, menus, cards and the rules between sections. Always 0.5. | #47432A at 20% | #FFFFFF at 15% |
 | ![](pictures/border-control.svg) | `border/control` | Pill outlines, checkbox and radio outlines, tracks. | #D4D3CA | #424242 |
@@ -130,7 +130,7 @@ Edges and rules.
 
 Small fixed colours.
 
-|  | Token | For | Light | Dark |
+| Light,&nbsp;dark | Token | For | Light | Dark |
 | --- | --- | --- | --- | --- |
 | ![](pictures/control-grip.svg) | `control/grip` | The small bar on a slider’s knob that says it drags. | #B8B8B8 | #B8B8B8 |
 | ![](pictures/control-text-on-fill.svg) | `control/text-on-fill` | A slider’s readout once the white fill reaches it. | #525252 | #525252 |
@@ -139,7 +139,7 @@ Small fixed colours.
 
 The colours of the shadows, and how strong each is.
 
-|  | Token | For | Light | Dark |
+| Light,&nbsp;dark | Token | For | Light | Dark |
 | --- | --- | --- | --- | --- |
 | ![](pictures/effect-shadow.svg) | `effect/shadow` | Both shadows under every floating card and menu. | #000000 at 10% | #000000 at 30% |
 | ![](pictures/effect-card-shadow.svg) | `effect/card-shadow` | The faint shadow under a card on the ground. | #000000 at 6% | #000000 at 6% |
@@ -149,7 +149,7 @@ The colours of the shadows, and how strong each is.
 
 
 
-|  | Token | For | Light | Dark |
+| Light,&nbsp;dark | Token | For | Light | Dark |
 | --- | --- | --- | --- | --- |
 | ![](pictures/overlay-scrim.svg) | `overlay/scrim` | Over the window behind a dialog. | #000000 at 12% | #000000 at 35% |
 
@@ -333,7 +333,7 @@ How long things take.
 
 The curve a change follows, time across and progress up:
 
-|  | Token | Curve | For |
+| Time&nbsp;across | Token | Curve | For |
 | --- | --- | --- | --- |
 | ![](pictures/easing-out.svg) | `easing/out` | 0, 0, 0.58, 1 | What arrives: quick, then settling. |
 | ![](pictures/easing-in.svg) | `easing/in` | 0.42, 0, 1, 1 | What leaves: slow, then gone. |

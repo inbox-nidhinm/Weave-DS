@@ -2,6 +2,12 @@
 
 Every commit raises the version by one. After v0.0.99 comes v0.1.00.
 
+## v0.0.11
+
+24 December 2026
+
+- The colour swatches, curves and cursors show at their full size on their pages.
+
 ## v0.0.10
 
 24 December 2026

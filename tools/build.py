@@ -224,6 +224,7 @@ shorthand = {"type/size", "type/line"}
 
 
 def table(head, rows):
+    # A page squeezes a picture in a column with no heading, so those columns have one as wide as it.
     cells = [[str(c).replace("|", "\\|").replace("\n", " ") for c in row] for row in rows]
     return "\n".join("| " + " | ".join(row) + " |" for row in [head, ["---"] * len(head), *cells])
 
@@ -288,7 +289,7 @@ Sizes are in points. On the web, one point is one CSS pixel, which is why the fi
 Each swatch shows light, then dark, over the window’s own colour."""]
 for group, title, about in GROUPS:
     rows = [[f"![](pictures/{n.replace('/', '-')}.svg)", f"`{n}`", mark(d, n), *(f"as `{m[n][1][1:-1].replace('.', '/')}`" if isinstance(m[n][1], str) else words(m[n][1]) for m in (light, dark))] for n, (_, _, d) in light.items() if n.startswith(group + "/")]
-    page.append(f"### {title}\n\n{about}\n\n" + table(["", "Token", "For", "Light", "Dark"], rows))
+    page.append(f"### {title}\n\n{about}\n\n" + table(["Light,&nbsp;dark", "Token", "For", "Light", "Dark"], rows))
 known = {n.split("/")[0] for n in light} - {g for g, _, _ in GROUPS}
 if known:
     faults.append(f"tokens: no place on the page for {sorted(known)}")
@@ -331,7 +332,7 @@ simple("Radius", "How round corners are.", ["radius"])
 simple("Sizes", "Heights, widths and line weights.", ["size", "width", "height", "line"])
 page.append("## Shadows\n\nFour shadows, on light and on dark.\n\n![The four shadows](pictures/shadows.svg)\n\n" + table(["Token", "Across, down, blur, spread", "Colour", "For"], [[f"`{n}`", "<br>".join(", ".join(f"{s[k]['value']:g}" for k in ("offsetX", "offsetY", "blur", "spread")) for s in (v if isinstance(v, list) else [v])), f"`{(v if isinstance(v, list) else [v])[0]['color'][1:-1].replace('.', '/')}`", d] for n, (_, v, d) in shadows.items()]))
 simple("Motion", "How long things take.", ["duration", "delay"], lambda k, v: f"{v['value']} ms")
-page.append("The curve a change follows, time across and progress up:\n\n" + table(["", "Token", "Curve", "For"], [[f"![](pictures/{n.replace('/', '-')}.svg)", f"`{n}`", ", ".join(f"{x:g}" for x in v), d] for n, (_, v, d) in plain.items() if n.startswith("easing/")]))
+page.append("The curve a change follows, time across and progress up:\n\n" + table(["Time&nbsp;across", "Token", "Curve", "For"], [[f"![](pictures/{n.replace('/', '-')}.svg)", f"`{n}`", ", ".join(f"{x:g}" for x in v), d] for n, (_, v, d) in plain.items() if n.startswith("easing/")]))
 tones = [n.split("/")[2] for n in plain if n.startswith("palette/olive/")]
 page.append("## Palette\n\nThe tones the colours are chosen from, for charts and pictures. Components never use these: they use the colours above. Each runs from 100, the darkest, to 0, near white, evenly in lightness. Each colour sits unchanged at 60, the grey at 100.\n\n" + table(["Token", *tones], [[f"`palette/{hue}/…`", *(f"![](pictures/palette-{hue}-{t}.svg)<br>{plain[f'palette/{hue}/{t}'][1]['hex'].upper()}" for t in tones)] for hue in dict.fromkeys(n.split("/")[1] for n in plain if n.startswith("palette/"))]))
 write(TOKENS / "README.md", "\n\n".join(page))
@@ -350,7 +351,7 @@ def artwork(kind, source, about, columns):
         for item in group[kind]:
             seen.add(item["name"] + ".svg")
             rows.append([f"![](%s.svg)" % item["name"], f"`{item['name']}`", *columns(item)])
-        head = ["", "Name", "For"] + (["Hot spot"] if kind == "cursors" else [])
+        head = ["Icon" if kind == "icons" else "Cursor", "Name", "For"] + (["Hot spot"] if kind == "cursors" else [])
         out.append(f"## {group['name']}\n\n" + (group["about"] + "\n\n" if "about" in group else "") + table(head, rows))
     files = {p.name for p in folder.glob("*.svg")}
     for name in sorted(files ^ seen):

@@ -8,7 +8,7 @@ In CSS: `cursor: url("arrow.svg") 11.5 11.5, default;`
 
 ## Everywhere
 
-|  | Name | For | Hot spot |
+| Cursor | Name | For | Hot spot |
 | --- | --- | --- | --- |
 | ![](arrow.svg) | `arrow` | The pointer everywhere nothing else applies: panels, menus, buttons and the canvas. | 11.5, 11.5 |
 | ![](text.svg) | `text` | Over words that can be typed in: a text field, text area, search field or combo box, and a number field once it is being typed in. | 16, 16 |
@@ -17,7 +17,7 @@ In CSS: `cursor: url("arrow.svg") 11.5 11.5, default;`
 
 ## Tools
 
-|  | Name | For | Hot spot |
+| Cursor | Name | For | Hot spot |
 | --- | --- | --- | --- |
 | ![](shape.svg) | `shape` | A drawing tool over the canvas: a press and drag draws the shape. | 16, 16 |
 | ![](pen.svg) | `pen` | The pen over empty canvas. The hot spot is the nib. | 11, 10 |
@@ -28,7 +28,7 @@ In CSS: `cursor: url("arrow.svg") 11.5 11.5, default;`
 
 ## Handles
 
-|  | Name | For | Hot spot |
+| Cursor | Name | For | Hot spot |
 | --- | --- | --- | --- |
 | ![](resize-horizontal.svg) | `resize-horizontal` | Over a number field and all the time it is dragged; over an edge or handle that changes width. | 16, 16 |
 | ![](resize-vertical.svg) | `resize-vertical` | Over an edge or handle that changes height, such as a panel’s top edge. | 16, 16 |

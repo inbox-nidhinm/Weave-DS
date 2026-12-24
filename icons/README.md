@@ -12,7 +12,7 @@ They come from Hugeicons, the free set, under the MIT licence in [`LICENSE.txt`]
 
 Direction, and opening and closing.
 
-|  | Name | For |
+| Icon | Name | For |
 | --- | --- | --- |
 | ![](arrow-up.svg) | `arrow-up` | Up, or ordered from least to most |
 | ![](arrow-down.svg) | `arrow-down` | Down, or ordered from most to least |
@@ -27,7 +27,7 @@ Direction, and opening and closing.
 
 Things to do.
 
-|  | Name | For |
+| Icon | Name | For |
 | --- | --- | --- |
 | ![](check.svg) | `check` | Chosen, or done |
 | ![](close.svg) | `close` | Close, clear or remove |
@@ -50,7 +50,7 @@ Things to do.
 
 Things and places.
 
-|  | Name | For |
+| Icon | Name | For |
 | --- | --- | --- |
 | ![](settings.svg) | `settings` | Settings |
 | ![](home.svg) | `home` | Home |
@@ -65,7 +65,7 @@ Things and places.
 
 How things stand.
 
-|  | Name | For |
+| Icon | Name | For |
 | --- | --- | --- |
 | ![](info.svg) | `info` | Worth knowing |
 | ![](success.svg) | `success` | It worked |
@@ -81,7 +81,7 @@ How things stand.
 
 Playing, and arranging the window.
 
-|  | Name | For |
+| Icon | Name | For |
 | --- | --- | --- |
 | ![](play.svg) | `play` | Play |
 | ![](pause.svg) | `pause` | Pause |
