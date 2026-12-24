@@ -1,6 +1,6 @@
 [
   {
-    "name": "Thread/Floating",
+    "name": "Weave/Floating",
     "colour": "effect/shadow",
     "note": "Floating cards, menus, pop-ups, the tool bar.",
     "shadows": [
@@ -19,7 +19,7 @@
     ]
   },
   {
-    "name": "Thread/Dialog",
+    "name": "Weave/Dialog",
     "colour": "effect/shadow",
     "note": "Dialogs and the larger cards over a scrim.",
     "shadows": [
@@ -38,7 +38,7 @@
     ]
   },
   {
-    "name": "Thread/Card",
+    "name": "Weave/Card",
     "colour": "effect/card-shadow",
     "note": "A card lying on the ground.",
     "shadows": [
@@ -51,7 +51,7 @@
     ]
   },
   {
-    "name": "Thread/Knob",
+    "name": "Weave/Knob",
     "colour": "effect/knob-shadow",
     "note": "Under a switch’s or slider’s knob.",
     "shadows": [

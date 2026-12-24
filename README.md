@@ -1,10 +1,10 @@
-# Thread Design System
+# Weave Design System
 
 A design system for apps, in light and dark: colours, type, sizes, components, icons and cursors, as plain files.
 
 It stands on its own. Any app can take it up, and none is its source.
 
-The same system is drawn in Figma, in the Thread DS file. The names and values there match the ones here; change the two together.
+The same system is drawn in Figma, in the Weave DS file. The names and values there match the ones here; change the two together.
 
 ## What is here
 
@@ -27,7 +27,7 @@ The same system is drawn in Figma, in the Thread DS file. The names and values t
 
 A token is named role/name, as its variable is in Figma: `fill/highlight`. In CSS it is `--fill-highlight`.
 
-Text and shadow styles are `Thread/Name`. Components are `Thread / Name` in Figma, and plain names here.
+Text and shadow styles are `Weave/Name`. Components are `Weave / Name` in Figma, and plain names here.
 
 ## Rules
 

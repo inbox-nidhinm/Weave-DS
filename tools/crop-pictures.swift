@@ -2,7 +2,7 @@
 //
 //     swift tools/crop-pictures.swift "/folder/of/boards"
 //
-// The folder holds one PNG for each component page of the Thread DS Figma
+// The folder holds one PNG for each component page of the Weave DS Figma
 // file, exported whole at any scale and named as the page is, in small
 // letters with hyphens: buttons.png, switches-and-sliders.png and so on.
 // Where each component sits on its board is `crop` in tools/crops.json, in

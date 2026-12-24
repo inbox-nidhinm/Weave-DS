@@ -16,7 +16,7 @@ import re
 import sys
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
-FIGMA_NODE = "https://www.figma.com/design/52APW41jucO8Thka27x6E8/Thread-DS?node-id={node}"
+FIGMA_NODE = "https://www.figma.com/design/52APW41jucO8Thka27x6E8/Weave-DS?node-id={node}"
 HEX = re.compile(r"#[0-9a-f]{6}([0-9a-f]{2})?")
 
 
@@ -90,7 +90,7 @@ def css_name(name):
 
 
 def write_css(path, colours, numbers):
-    lines = ["/* Thread Design System. Made by tools/build.py from the JSON files beside it: change those, not this. */",
+    lines = ["/* Weave Design System. Made by tools/build.py from the JSON files beside it: change those, not this. */",
              "", ":root {"]
     lines += [f"  {css_name(c['name'])}: {c['light']};" for c in colours]
     lines.append("")
