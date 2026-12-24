@@ -1,0 +1,356 @@
+{
+  "name": "Card",
+  "group": "Surfaces",
+  "summary": "A card for one thing to open: a picture, its name and a line about it.",
+  "use": ["For a set of things to browse, each opened with a press: projects, folders, places.", "To hold a form, with its buttons in the foot: see [Forms](../forms/README.md)."],
+  "instead": ["For many things compared by the same facts, use a [Table](../table/README.md)."],
+  "anatomy": {
+    "picture": "anatomy.png",
+    "scale": "One and a half times the size.",
+    "notes": ["Padding, shaded: 6 round the picture, 16 either side of the words and at the foot.", "Card Image: 8 round, so it sits evenly inside the card’s 12. It fills the height the words leave, never under 96 (size/card-image-min); 16 by 9 at the default 370 by 268.", "Card Header: 14 under the picture. Card Title in Label M Medium, on one line.", "Card Action: at the right end of the title, a word badge.", "Card Description: Label S, 2 under the title.", "Card Content: 6 under the header. Card Footer: 12 under what is above it."],
+    "layers": [
+      [0, "Card"],
+      [1, "Card Image"],
+      [1, "Card Header"],
+      [2, "Card Title"],
+      [2, "Card Description"],
+      [2, "Card Action"],
+      [1, "Card Content"],
+      [1, "Card Footer"]
+    ]
+  },
+  "details": ["370 by 268 to start with; both can be set. The card keeps the height it is given, and the picture takes what the other parts leave, never under 96 (size/card-image-min), so a picture in it is cropped to fit.", "A card with no picture takes the height of what is in it, or it would keep empty room at the foot.", "Hover lays fill/highlight over the whole card.", "Selected adds a 1.5 ring in border/focus, 3 outside in all."],
+  "parts": [
+    {
+      "name": "Card",
+      "options": [
+        {
+          "name": "Title",
+          "kind": "words",
+          "what": "Its name, on one line.",
+          "default": "Card title"
+        },
+        {
+          "name": "Description",
+          "kind": "words",
+          "what": "A line about it.",
+          "default": "Folder · 9 Dec 2026"
+        },
+        {
+          "name": "Has image",
+          "kind": "on or off",
+          "what": "Shows the picture.",
+          "default": "on"
+        },
+        {
+          "name": "Has description",
+          "kind": "on or off",
+          "what": "Shows the line.",
+          "default": "on"
+        },
+        {
+          "name": "Has action",
+          "kind": "on or off",
+          "what": "Shows a word badge at the right of the title.",
+          "default": "off"
+        },
+        {
+          "name": "Has content",
+          "kind": "on or off",
+          "what": "Shows the content.",
+          "default": "off"
+        },
+        {
+          "name": "Has footer",
+          "kind": "on or off",
+          "what": "Shows the foot.",
+          "default": "off"
+        },
+        {
+          "name": "Content",
+          "kind": "place",
+          "what": "A few words by default, or anything else, 16 apart. A form puts its fields here."
+        },
+        {
+          "name": "Has dividers",
+          "kind": "on or off",
+          "what": "Adds a line across the whole card under the header and above the foot, with 16 on each side.",
+          "default": "off"
+        },
+        {
+          "name": "Actions",
+          "kind": "place",
+          "what": "Two small buttons in a row by default, or any buttons."
+        },
+        {
+          "name": "Kind",
+          "kind": "choice",
+          "what": "Elevated, the main one, is raised with a shadow. Filled is sunk into the page. Outlined has only a line.",
+          "values": ["Elevated", "Filled", "Outlined"],
+          "default": "Elevated"
+        },
+        {
+          "name": "State",
+          "kind": "choice",
+          "what": "What is happening to it now. A card that only holds things stays at Rest.",
+          "values": ["Rest", "Hover", "Selected"],
+          "default": "Rest"
+        }
+      ],
+      "layers": [
+        {
+          "name": "Itself",
+          "values": {
+            "width": 370,
+            "height": 268,
+            "layout": "column",
+            "padding": "space/6, space/6, space/16, space/6",
+            "align": "start, start",
+            "fill": [
+              {"when": {"Kind": ["Elevated"]}, "value": "surface/elevated"},
+              {"when": {"Kind": ["Filled"]}, "value": "surface/sunken"},
+              {"when": {"Kind": ["Outlined"]}, "value": "surface/ground"}
+            ],
+            "line": [
+              {"when": {"Kind": ["Elevated"]}, "value": "border/hairline"},
+              {"when": {"Kind": ["Filled"]}, "value": "none"},
+              {"when": {"Kind": ["Outlined"]}, "value": "border/control"}
+            ],
+            "line width": [
+              {"when": {"Kind": ["Elevated", "Outlined"]}, "value": 0.5},
+              {"when": {"Kind": ["Filled"]}, "value": "none"}
+            ],
+            "line sits": [
+              {"when": {"Kind": ["Elevated", "Outlined"]}, "value": "inside"},
+              {"when": {"Kind": ["Filled"]}, "value": "none"}
+            ],
+            "radius": "radius/card",
+            "shadow": [
+              {"when": {"Kind": ["Elevated"]}, "value": "shadow/card"},
+              {"when": {"Kind": ["Filled", "Outlined"]}, "value": "none"}
+            ]
+          }
+        },
+        {
+          "name": "Card Image",
+          "turned on by": "Has image",
+          "values": {
+            "width": "fill",
+            "height": "fill",
+            "least height": "size/card-image-min",
+            "fill": "fill/highlight",
+            "line": "border/hairline",
+            "line width": 0.5,
+            "line sits": "inside",
+            "radius": "radius/well",
+            "clips": "yes"
+          }
+        },
+        {
+          "name": "Card Header",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "layout": "grid",
+            "gap": "space/2, space/6",
+            "padding": "space/14, space/10, 0, space/10"
+          }
+        },
+        {
+          "name": "Card Header > Card Title",
+          "words from": "Title",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "text style": "text/label/m-medium",
+            "colour": "ink/primary"
+          }
+        },
+        {
+          "name": "Card Header > Card Description",
+          "turned on by": "Has description",
+          "words from": "Description",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "text style": "text/label/s",
+            "colour": "ink/secondary"
+          }
+        },
+        {
+          "name": "Card Header > Card Action",
+          "values": {
+            "width": "hug",
+            "height": "hug",
+            "layout": "row",
+            "align": "start, start"
+          }
+        },
+        {
+          "name": "Card Header > Card Action > Tag",
+          "turned on by": "Has action",
+          "holds": "Badge",
+          "set to": {
+            "Form": "Word",
+            "Tone": "Neutral"
+          },
+          "values": {
+            "width": "hug",
+            "height": "size/badge",
+            "least width": "size/badge"
+          }
+        },
+        {
+          "name": "Divider",
+          "turned on by": "Has dividers",
+          "values": {
+            "width": "fill",
+            "height": 26.5
+          }
+        },
+        {
+          "name": "Divider > Line",
+          "values": {
+            "placed": "left -6, right -6, top 16",
+            "height": "line/hairline",
+            "fill": "border/hairline"
+          }
+        },
+        {
+          "name": "Card Content",
+          "turned on by": "Has content",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "layout": "column",
+            "padding": "space/6, space/10, 0, space/10",
+            "align": "start, start"
+          }
+        },
+        {
+          "name": "Card Content > Content",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "layout": "column",
+            "gap": "space/16",
+            "align": "start, start"
+          }
+        },
+        {
+          "name": "Card Content > Content > Words",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "text style": "text/label/m",
+            "colour": "ink/secondary-strong"
+          }
+        },
+        {
+          "name": "Divider 2",
+          "turned on by": "Has dividers",
+          "values": {
+            "width": "fill",
+            "height": 20.5
+          }
+        },
+        {
+          "name": "Divider 2 > Line",
+          "values": {
+            "placed": "left -6, right -6, top 16",
+            "height": "line/hairline",
+            "fill": "border/hairline"
+          }
+        },
+        {
+          "name": "Card Footer",
+          "turned on by": "Has footer",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "layout": "row",
+            "gap": "space/8",
+            "padding": "space/12, space/10, 0, space/10",
+            "align": "start, start"
+          }
+        },
+        {
+          "name": "Card Footer > Actions",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "layout": "row",
+            "gap": "space/8",
+            "align": "start, centre"
+          }
+        },
+        {
+          "name": "Card Footer > Actions > Primary",
+          "holds": "Button",
+          "set to": {
+            "Kind": "Primary dark",
+            "Size": "S",
+            "Shape": "Pill",
+            "State": "Default"
+          },
+          "values": {
+            "width": "hug",
+            "height": "size/button-s"
+          }
+        },
+        {
+          "name": "Card Footer > Actions > Secondary",
+          "holds": "Button",
+          "set to": {
+            "Kind": "Outline",
+            "Size": "S",
+            "Shape": "Pill",
+            "State": "Default"
+          },
+          "values": {
+            "width": "hug",
+            "height": "size/button-s"
+          }
+        },
+        {
+          "name": "Hover",
+          "shown when": [
+            {
+              "State": ["Hover"]
+            }
+          ],
+          "values": {
+            "placed": "left 0, right 0, top 0, bottom 0",
+            "fill": "fill/highlight",
+            "radius": "radius/card"
+          }
+        },
+        {
+          "name": "Selection",
+          "shown when": [
+            {
+              "State": ["Selected"]
+            }
+          ],
+          "values": {
+            "placed": "left -3, right -3, top -3, bottom -3",
+            "line": "border/focus",
+            "line width": 1.5,
+            "line sits": "inside",
+            "radius": 15
+          }
+        }
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "file": "options.png",
+      "title": "Options"
+    },
+    {
+      "file": "every-variant.png",
+      "title": "Every variant"
+    }
+  ]
+}

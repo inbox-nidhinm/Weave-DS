@@ -1,0 +1,571 @@
+{
+  "$description": "Weave: every colour, in dark. The same names are in colour.light.tokens.json.",
+  "surface": {
+    "$type": "color",
+    "ground": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.1608, 0.1608, 0.1608],
+        "hex": "#292929"
+      },
+      "$description": "The window and the page."
+    },
+    "sunken": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.1294, 0.1294, 0.1294],
+        "hex": "#212121"
+      },
+      "$description": "Panels and bars set into the ground; switch, slider and segment tracks."
+    },
+    "raised": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.1922, 0.1922, 0.1882],
+        "hex": "#313130"
+      },
+      "$description": "Cards raised on the ground."
+    },
+    "elevated": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.2118, 0.2118, 0.2078],
+        "hex": "#363635"
+      },
+      "$description": "Menus, dialogs, popovers and floating cards."
+    },
+    "tooltip": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.2118, 0.2118, 0.2078],
+        "hex": "#363635"
+      },
+      "$description": "Tooltips, dark in both light and dark."
+    }
+  },
+  "ink": {
+    "$type": "color",
+    "primary": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9882, 0.9882, 0.9725],
+        "hex": "#fcfcf8"
+      },
+      "$description": "Titles, names and values."
+    },
+    "secondary-strong": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.6745, 0.6784, 0.6588],
+        "hex": "#acada8"
+      },
+      "$description": "Rows in a list at rest."
+    },
+    "secondary": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.6196, 0.6196, 0.6],
+        "hex": "#9e9e99"
+      },
+      "$description": "Labels, metadata, icons at rest."
+    },
+    "tertiary": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.5059, 0.5059, 0.4745],
+        "hex": "#818179"
+      },
+      "$description": "Placeholders, units, group labels, what cannot be used."
+    },
+    "primary-inverse": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.1608, 0.1608, 0.1608],
+        "hex": "#292929"
+      },
+      "$description": "Words on the primary button."
+    },
+    "accent": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.698, 0.7608, 0.2824],
+        "hex": "#b2c248"
+      },
+      "$description": "The accent as a line or a word: focus rings, what is chosen."
+    },
+    "on-accent": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9882, 0.9882, 0.9725],
+        "hex": "#fcfcf8"
+      },
+      "$description": "Words and icons on the accent, danger and tooltips."
+    },
+    "danger": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9255, 0.4588, 0.3451],
+        "hex": "#ec7558"
+      },
+      "$description": "Destructive items and errors."
+    },
+    "success": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.4353, 0.7647, 0.6039],
+        "hex": "#6fc39a"
+      },
+      "$description": "Something went well, as a word, an icon or a line."
+    },
+    "warning": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.8863, 0.6784, 0.2706],
+        "hex": "#e2ad45"
+      },
+      "$description": "Something needs care, as a word, an icon or a line."
+    },
+    "info": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.498, 0.7137, 0.8706],
+        "hex": "#7fb6de"
+      },
+      "$description": "Something worth knowing, as a word, an icon or a line."
+    },
+    "link": {
+      "$value": "{ink.accent}",
+      "$description": "A link’s words. The accent, until a product gives links their own colour."
+    },
+    "accent-strong": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.7255, 0.7843, 0.3255],
+        "hex": "#b9c853"
+      },
+      "$description": "Olive words and icons on the pale olive ground, strong enough to read there."
+    },
+    "notification": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9255, 0.4588, 0.3451],
+        "hex": "#ec7558"
+      },
+      "$description": "The words of a notification word badge."
+    },
+    "on-notification": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9882, 0.9882, 0.9725],
+        "hex": "#fcfcf8"
+      },
+      "$description": "The count on a notification badge."
+    }
+  },
+  "fill": {
+    "$type": "color",
+    "highlight": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1.0, 1.0, 1.0],
+        "alpha": 0.06,
+        "hex": "#ffffff"
+      },
+      "$description": "Hover and selection: rows, menu items, soft buttons."
+    },
+    "highlight-strong": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1.0, 1.0, 1.0],
+        "alpha": 0.15,
+        "hex": "#ffffff"
+      },
+      "$description": "Chips, key caps, what is current or held on."
+    },
+    "highlight-strong-inverse": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.3373, 0.3176, 0.1804],
+        "alpha": 0.12,
+        "hex": "#56512e"
+      },
+      "$description": "A divider inside a primary button."
+    },
+    "primary": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9176, 0.9216, 0.898],
+        "hex": "#eaebe5"
+      },
+      "$description": "The primary button."
+    },
+    "primary-hover": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.8392, 0.8431, 0.8157],
+        "hex": "#d6d7d0"
+      },
+      "$description": "The primary button under the pointer."
+    },
+    "accent": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.3569, 0.4353, 0.0],
+        "hex": "#5b6f00"
+      },
+      "$description": "Olive: a switch that is on, a ticked checkbox, the accent button."
+    },
+    "accent-hover": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.4235, 0.5098, 0.0196],
+        "hex": "#6c8205"
+      },
+      "$description": "The accent under the pointer."
+    },
+    "knob": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9882, 0.9882, 0.9725],
+        "hex": "#fcfcf8"
+      },
+      "$description": "Switch and slider knobs."
+    },
+    "neutral": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.4471, 0.4471, 0.4314],
+        "hex": "#72726e"
+      },
+      "$description": "A switch that is off."
+    },
+    "danger": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.7412, 0.2902, 0.1882],
+        "hex": "#bd4a30"
+      },
+      "$description": "The danger button."
+    },
+    "danger-hover": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.6588, 0.2549, 0.1647],
+        "hex": "#a8412a"
+      },
+      "$description": "The danger button under the pointer."
+    },
+    "danger-highlight": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.7412, 0.2902, 0.1882],
+        "alpha": 0.15,
+        "hex": "#bd4a30"
+      },
+      "$description": "A destructive item under the pointer; the ground under an error."
+    },
+    "success": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.1843, 0.4784, 0.3333],
+        "hex": "#2f7a55"
+      },
+      "$description": "Something went well, as a solid fill under ink/on-accent."
+    },
+    "success-highlight": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.1843, 0.4784, 0.3333],
+        "alpha": 0.15,
+        "hex": "#2f7a55"
+      },
+      "$description": "Something went well, as a faint ground."
+    },
+    "warning": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.5804, 0.3843, 0.0],
+        "hex": "#946200"
+      },
+      "$description": "Something needs care, as a solid fill under ink/on-accent."
+    },
+    "warning-highlight": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.5804, 0.3843, 0.0],
+        "alpha": 0.15,
+        "hex": "#946200"
+      },
+      "$description": "Something needs care, as a faint ground."
+    },
+    "info": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.1843, 0.4039, 0.5647],
+        "hex": "#2f6790"
+      },
+      "$description": "Something worth knowing, as a solid fill under ink/on-accent."
+    },
+    "info-highlight": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.1843, 0.4039, 0.5647],
+        "alpha": 0.15,
+        "hex": "#2f6790"
+      },
+      "$description": "Something worth knowing, as a faint ground."
+    },
+    "accent-highlight": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.698, 0.7608, 0.2824],
+        "alpha": 0.15,
+        "hex": "#b2c248"
+      },
+      "$description": "A pale olive ground: the secondary accent button."
+    },
+    "accent-highlight-hover": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.698, 0.7608, 0.2824],
+        "alpha": 0.22,
+        "hex": "#b2c248"
+      },
+      "$description": "The pale olive ground under the pointer."
+    },
+    "notification": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.7412, 0.2902, 0.1882],
+        "hex": "#bd4a30"
+      },
+      "$description": "A notification badge: a count or a dot."
+    },
+    "notification-highlight": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.7412, 0.2902, 0.1882],
+        "alpha": 0.15,
+        "hex": "#bd4a30"
+      },
+      "$description": "The ground of a notification word badge."
+    },
+    "banner-neutral": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.2863, 0.2863, 0.2863],
+        "hex": "#494949"
+      },
+      "$description": "The ground of a Neutral banner. Solid, so nothing behind the banner shows through."
+    },
+    "banner-info": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.1647, 0.1961, 0.2196],
+        "hex": "#2a3238"
+      },
+      "$description": "The ground of an Info banner. Solid, so nothing behind the banner shows through."
+    },
+    "banner-success": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.1647, 0.2078, 0.1882],
+        "hex": "#2a3530"
+      },
+      "$description": "The ground of a Success banner. Solid, so nothing behind the banner shows through."
+    },
+    "banner-warning": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.2235, 0.1922, 0.1373],
+        "hex": "#393123"
+      },
+      "$description": "The ground of a Warning banner. Solid, so nothing behind the banner shows through."
+    },
+    "banner-danger": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.2471, 0.1804, 0.1647],
+        "hex": "#3f2e2a"
+      },
+      "$description": "The ground of a Danger banner. Solid, so nothing behind the banner shows through."
+    },
+    "field-danger": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.2902, 0.2235, 0.2039],
+        "hex": "#4a3934"
+      },
+      "$description": "The ground of a field in its error state: a light red, solid, so the error shows before its line is read."
+    },
+    "field": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1.0, 1.0, 1.0],
+        "alpha": 0.03,
+        "hex": "#ffffff"
+      },
+      "$description": "The ground of a field: a faint tint of ink, so a field shows on the page and on a white card alike."
+    }
+  },
+  "border": {
+    "$type": "color",
+    "hairline": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1.0, 1.0, 1.0],
+        "alpha": 0.15,
+        "hex": "#ffffff"
+      },
+      "$description": "Panels, menus, cards and the rules between sections. Always 0.5."
+    },
+    "control": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.2588, 0.2588, 0.2588],
+        "hex": "#424242"
+      },
+      "$description": "Pill outlines, checkbox and radio outlines, tracks."
+    },
+    "field": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1.0, 1.0, 1.0],
+        "alpha": 0.07,
+        "hex": "#ffffff"
+      },
+      "$description": "Input fields, fainter than the hairline."
+    },
+    "edge": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1.0, 1.0, 1.0],
+        "alpha": 0.12,
+        "hex": "#ffffff"
+      },
+      "$description": "A hairline over colour the theme does not control: a swatch, a picture."
+    },
+    "edge-hover": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1.0, 1.0, 1.0],
+        "alpha": 0.32,
+        "hex": "#ffffff"
+      },
+      "$description": "border/edge under the pointer."
+    },
+    "focus": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.5882, 0.6392, 0.3569],
+        "hex": "#96a35b"
+      },
+      "$description": "The focus ring, and the line of a field in focus. The accent, muted: lighter than ink/accent in light, quieter than it in dark."
+    },
+    "focus-danger": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.8118, 0.5333, 0.4627],
+        "hex": "#cf8876"
+      },
+      "$description": "The focus ring round a danger control: the danger red, muted, as border/focus is the accent muted."
+    },
+    "info": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.498, 0.7137, 0.8706],
+        "alpha": 0.4,
+        "hex": "#7fb6de"
+      },
+      "$description": "The outline of an Info banner, when it has one: the tone’s ink, softened."
+    },
+    "success": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.4353, 0.7647, 0.6039],
+        "alpha": 0.4,
+        "hex": "#6fc39a"
+      },
+      "$description": "The outline of a Success banner, when it has one: the tone’s ink, softened."
+    },
+    "warning": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.8863, 0.6784, 0.2706],
+        "alpha": 0.4,
+        "hex": "#e2ad45"
+      },
+      "$description": "The outline of a Warning banner, when it has one: the tone’s ink, softened."
+    },
+    "danger": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9255, 0.4588, 0.3451],
+        "alpha": 0.4,
+        "hex": "#ec7558"
+      },
+      "$description": "The outline of a Danger banner, when it has one: the tone’s ink, softened."
+    }
+  },
+  "control": {
+    "$type": "color",
+    "grip": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.7216, 0.7216, 0.7216],
+        "hex": "#b8b8b8"
+      },
+      "$description": "The small bar on a slider’s knob that says it drags."
+    },
+    "text-on-fill": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.3216, 0.3216, 0.3216],
+        "hex": "#525252"
+      },
+      "$description": "A slider’s readout once the white fill reaches it."
+    }
+  },
+  "effect": {
+    "$type": "color",
+    "shadow": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0, 0.0, 0.0],
+        "alpha": 0.3,
+        "hex": "#000000"
+      },
+      "$description": "Both shadows under every floating card and menu."
+    },
+    "card-shadow": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0, 0.0, 0.0],
+        "alpha": 0.06,
+        "hex": "#000000"
+      },
+      "$description": "The faint shadow under a card on the ground."
+    },
+    "knob-shadow": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0, 0.0, 0.0],
+        "alpha": 0.12,
+        "hex": "#000000"
+      },
+      "$description": "Under a switch’s or slider’s knob."
+    }
+  },
+  "overlay": {
+    "$type": "color",
+    "scrim": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0, 0.0, 0.0],
+        "alpha": 0.35,
+        "hex": "#000000"
+      },
+      "$description": "Over the window behind a dialog."
+    }
+  }
+}

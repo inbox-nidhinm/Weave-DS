@@ -1,0 +1,224 @@
+{
+  "box": 16,
+  "line": 1.3,
+  "groups": [
+    {
+      "name": "Arrows",
+      "about": "Direction, and opening and closing.",
+      "icons": [
+        {
+          "name": "arrow-up",
+          "use": "Up, or ordered from least to most"
+        },
+        {
+          "name": "arrow-down",
+          "use": "Down, or ordered from most to least"
+        },
+        {
+          "name": "arrow-left",
+          "use": "Back"
+        },
+        {
+          "name": "arrow-right",
+          "use": "On"
+        },
+        {
+          "name": "chevron-up",
+          "use": "Close what is open"
+        },
+        {
+          "name": "chevron-down",
+          "use": "Opens a menu"
+        },
+        {
+          "name": "chevron-left",
+          "use": "The one before"
+        },
+        {
+          "name": "chevron-right",
+          "use": "The one after, or more inside"
+        }
+      ]
+    },
+    {
+      "name": "Actions",
+      "about": "Things to do.",
+      "icons": [
+        {
+          "name": "check",
+          "use": "Chosen, or done"
+        },
+        {
+          "name": "close",
+          "use": "Close, clear or remove"
+        },
+        {
+          "name": "plus",
+          "use": "Add"
+        },
+        {
+          "name": "minus",
+          "use": "Take away, or partly on"
+        },
+        {
+          "name": "search",
+          "use": "Find"
+        },
+        {
+          "name": "edit",
+          "use": "Change the words or the name"
+        },
+        {
+          "name": "copy",
+          "use": "Copy"
+        },
+        {
+          "name": "trash",
+          "use": "Delete"
+        },
+        {
+          "name": "save",
+          "use": "Save"
+        },
+        {
+          "name": "undo",
+          "use": "Undo"
+        },
+        {
+          "name": "redo",
+          "use": "Do it again"
+        },
+        {
+          "name": "export",
+          "use": "Export or share"
+        },
+        {
+          "name": "link",
+          "use": "Copy a link, or join"
+        },
+        {
+          "name": "filter-list",
+          "use": "Narrow a list"
+        },
+        {
+          "name": "history",
+          "use": "Earlier versions"
+        },
+        {
+          "name": "more",
+          "use": "More actions, in a menu"
+        }
+      ]
+    },
+    {
+      "name": "Objects",
+      "about": "Things and places.",
+      "icons": [
+        {
+          "name": "settings",
+          "use": "Settings"
+        },
+        {
+          "name": "home",
+          "use": "Home"
+        },
+        {
+          "name": "folder",
+          "use": "A folder"
+        },
+        {
+          "name": "image",
+          "use": "A picture"
+        },
+        {
+          "name": "calendar",
+          "use": "A date"
+        },
+        {
+          "name": "user",
+          "use": "A person"
+        },
+        {
+          "name": "keyboard",
+          "use": "Keyboard shortcuts"
+        },
+        {
+          "name": "angle",
+          "use": "Rotation, in degrees"
+        }
+      ]
+    },
+    {
+      "name": "Status",
+      "about": "How things stand.",
+      "icons": [
+        {
+          "name": "info",
+          "use": "Worth knowing"
+        },
+        {
+          "name": "success",
+          "use": "It worked"
+        },
+        {
+          "name": "warning",
+          "use": "Needs care"
+        },
+        {
+          "name": "error",
+          "use": "It failed"
+        },
+        {
+          "name": "help",
+          "use": "Help"
+        },
+        {
+          "name": "eye",
+          "use": "Shown"
+        },
+        {
+          "name": "eye-slash",
+          "use": "Hidden"
+        },
+        {
+          "name": "lock",
+          "use": "Locked"
+        },
+        {
+          "name": "unlock",
+          "use": "Not locked"
+        }
+      ]
+    },
+    {
+      "name": "Media and view",
+      "about": "Playing, and arranging the window.",
+      "icons": [
+        {
+          "name": "play",
+          "use": "Play"
+        },
+        {
+          "name": "pause",
+          "use": "Pause"
+        },
+        {
+          "name": "sidebar-left",
+          "use": "Show or hide the left sidebar"
+        },
+        {
+          "name": "sidebar-right",
+          "use": "Show or hide the right sidebar"
+        },
+        {
+          "name": "zoom-in",
+          "use": "Zoom in"
+        },
+        {
+          "name": "zoom-out",
+          "use": "Zoom out"
+        }
+      ]
+    }
+  ]
+}

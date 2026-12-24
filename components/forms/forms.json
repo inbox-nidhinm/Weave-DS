@@ -1,0 +1,114 @@
+{
+  "name": "Forms",
+  "group": "Patterns",
+  "summary": "Fields put together in a card: how far apart they stand, where the buttons go, and nine forms to start from.",
+  "use": ["Simple forms, one column of fields with full-width buttons, for a page or a card of its own: signing up, writing in.", "Longer forms, with the buttons small in the card’s foot, for settings and tools."],
+  "instead": ["For one or two fields asked in the middle of something else, use a Form [Dialog](../dialog/README.md)."],
+  "details": ["A form is a [Card](../card/README.md) with Has image off, and Has content, Has footer and Has dividers on.", "Each field is a [Form field](../form-field/README.md), 16 from the next.", "A form sent with a button uses checkboxes, never switches, as nothing takes effect until it is sent."],
+  "sections": [
+    {
+      "name": "Simple forms",
+      "summary": "One column of fields, with full-width buttons in the card’s foot.",
+      "anatomy": {
+        "picture": "simple-anatomy.png",
+        "scale": "One and a half times the size.",
+        "notes": ["Gaps, shaded: 16 on each side of a divider, and 16 between fields.", "Dividers: a 0.5 border/hairline line across the whole card, under the header and above the foot. Has dividers turns them on.", "Fields: one Form field each, stacked: its name, the control, help when needed.", "Buttons: in the card’s foot, in its Actions. Medium, as wide as the form, 8 apart; the main one first."],
+        "layers": [
+          [0, "Card"],
+          [1, "Card Header"],
+          [2, "Card Title"],
+          [2, "Card Description"],
+          [1, "Divider"],
+          [1, "Card Content"],
+          [2, "Content"],
+          [3, "Name"],
+          [3, "Email"],
+          [3, "Topic"],
+          [3, "Message"],
+          [1, "Divider"],
+          [1, "Card Footer"],
+          [2, "Actions"],
+          [3, "Buttons"],
+          [4, "Send message"]
+        ]
+      },
+      "forms": [
+        {
+          "name": "Contact us",
+          "shows": "Stacked fields, a menu field, a text area with help, one full-width button."
+        },
+        {
+          "name": "Get the newsletter",
+          "shows": "One field and a full-width button."
+        },
+        {
+          "name": "Create an account",
+          "shows": "Fields, help under the password, a checkbox, two full-width buttons."
+        },
+        {
+          "name": "Reset your password",
+          "shows": "One field, a full-width button and a quiet one under it."
+        }
+      ],
+      "picture": "simple-every-form.png"
+    },
+    {
+      "name": "Longer forms",
+      "summary": "Fields in a card, with the buttons in the card’s foot. Some put the names beside the controls.",
+      "anatomy": {
+        "picture": "longer-anatomy.png",
+        "scale": "One and a half times the size.",
+        "notes": ["Name column, shaded: 58 wide, 8 from the controls.", "Every row is 28 high and 16 from the next, whatever its control.", "A control without a name of its own still starts in the controls column.", "Dividers: under the header and above the foot, across the whole card.", "Buttons: small, in the card’s foot, starting where the fields start.", "Forms sent with a button use checkboxes, never switches."],
+        "layers": [
+          [0, "Card"],
+          [1, "Card Header"],
+          [2, "Card Title"],
+          [2, "Card Description"],
+          [1, "Divider"],
+          [1, "Card Content"],
+          [2, "Content"],
+          [3, "Format"],
+          [3, "Size"],
+          [4, "Label"],
+          [4, "Width"],
+          [4, "Height"],
+          [3, "Frame rate"],
+          [3, "Quality"],
+          [4, "Label"],
+          [4, "Slider"],
+          [3, "Sound"],
+          [4, "Label"],
+          [4, "Include sound"],
+          [1, "Divider"],
+          [1, "Card Footer"],
+          [2, "Actions"],
+          [3, "Primary"],
+          [3, "Secondary"]
+        ]
+      },
+      "forms": [
+        {
+          "name": "New project",
+          "shows": "Stacked fields: text, a text area with help, a menu field, a combo box."
+        },
+        {
+          "name": "Export",
+          "shows": "Names beside the controls: a menu field, number fields with units, a slider, a checkbox. The buttons start where the fields start."
+        },
+        {
+          "name": "Invite people",
+          "shows": "A search field, a field in its error state, a menu field, a text area."
+        },
+        {
+          "name": "Notifications",
+          "shows": "Radio buttons and checkboxes in named groups."
+        },
+        {
+          "name": "Sign in",
+          "shows": "A placeholder, help under a field, a checkbox."
+        }
+      ],
+      "picture": "longer-every-form.png"
+    }
+  ]
+}

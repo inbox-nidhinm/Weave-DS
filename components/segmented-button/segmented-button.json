@@ -1,0 +1,388 @@
+{
+  "name": "Segmented button",
+  "group": "Buttons",
+  "summary": "A choice among two to five things that sit side by side, all in view: views of the same thing, an alignment, a mode.",
+  "use": ["For two to five choices that are all worth seeing at once.", "Where several may be on at once, such as bold and italic: each that is on is filled."],
+  "instead": ["For more than five choices, use a [Menu field](../menu-field/README.md).", "For moving between pages, a segmented button is the wrong part. Weave has no tabs yet.", "For one choice in a form, use a [Radio](../radio/README.md)."],
+  "anatomy": {
+    "picture": "anatomy.png",
+    "scale": "Three times the size.",
+    "notes": ["Segment, shaded: square corners of its own. The group’s outline gives the ends their shape.", "Outline: a 0.5 border/control line, 28 high, a pill or 8 round.", "Divider: a 0.5 border/control hairline between two segments.", "Segment: 12 in at each side, icon and words 6 apart, words in Label M.", "Chosen: fill/highlight-strong (Dark) or fill/accent-highlight (Accent), words in Label M Medium. No tick."],
+    "layers": [
+      [0, "Segmented button"],
+      [1, "Segment 1"],
+      [1, "Divider"],
+      [1, "Segment 2"],
+      [1, "Divider"],
+      [1, "Segment 3"]
+    ]
+  },
+  "details": ["Built from Segments, which are never used alone. A segment has square corners; the group’s outline gives the ends their shape.", "Choosing a segment takes the choice from the one before it.", "The fill alone says which is chosen, with the words in the medium weight. There is no tick.", "Hover: fill/highlight, laid over a chosen segment’s own fill in the Dark kind. In the Accent kind a chosen segment takes fill/accent-highlight-hover.", "Pressed: the hover look at opacity/pressed.", "Focus: a 1 point ring in border/focus, standing 2 inside the segment and following its shape.", "Disabled: the segment at opacity/disabled.", "Segments are as wide as their words, or share the width of their place equally."],
+  "parts": [
+    {
+      "name": "Segmented button",
+      "options": [
+        {
+          "name": "Kind",
+          "kind": "choice",
+          "what": "The chosen segment is pale grey (Dark) or pale olive (Accent).",
+          "values": ["Dark", "Accent"],
+          "default": "Dark"
+        },
+        {
+          "name": "Shape",
+          "kind": "choice",
+          "what": "The shape of the whole group.",
+          "values": ["Pill", "Rounded"],
+          "default": "Pill"
+        },
+        {
+          "name": "Segments",
+          "kind": "choice",
+          "what": "How many.",
+          "values": ["2", "3", "4", "5"],
+          "default": "2"
+        }
+      ],
+      "layers": [
+        {
+          "name": "Itself",
+          "values": {
+            "width": "hug",
+            "height": "size/button-s",
+            "layout": "row",
+            "align": "start, start",
+            "line": "border/control",
+            "line width": 0.5,
+            "line sits": "inside",
+            "radius": [
+              {"when": {"Shape": ["Pill"]}, "value": "radius/pill"},
+              {"when": {"Shape": ["Rounded"]}, "value": "radius/button-s"}
+            ],
+            "clips": "yes"
+          }
+        },
+        {
+          "name": "Segment 1",
+          "holds": "Segment",
+          "set to": {
+            "Kind": {
+              "same as": "Kind"
+            },
+            "Selected": "Yes",
+            "State": "Default",
+            "Position": "Start",
+            "Shape": {
+              "same as": "Shape"
+            }
+          },
+          "values": {
+            "width": "hug",
+            "height": "fill"
+          }
+        },
+        {
+          "name": "Divider",
+          "values": {
+            "width": "line/hairline",
+            "height": "fill",
+            "fill": "border/control"
+          }
+        },
+        {
+          "name": "Segment 2",
+          "holds": "Segment",
+          "set to": {
+            "Kind": {
+              "same as": "Kind"
+            },
+            "Selected": "No",
+            "State": "Default",
+            "Position": [
+              {"when": {"Segments": ["2"]}, "value": "End"},
+              {"when": {"Segments": ["3", "4", "5"]}, "value": "Middle"}
+            ],
+            "Shape": {
+              "same as": "Shape"
+            }
+          },
+          "values": {
+            "width": "hug",
+            "height": "fill"
+          }
+        },
+        {
+          "name": "Divider 2",
+          "shown when": [
+            {
+              "Segments": ["3", "4", "5"]
+            }
+          ],
+          "values": {
+            "width": "line/hairline",
+            "height": "fill",
+            "fill": "border/control"
+          }
+        },
+        {
+          "name": "Segment 3",
+          "shown when": [
+            {
+              "Segments": ["3", "4", "5"]
+            }
+          ],
+          "holds": "Segment",
+          "set to": {
+            "Kind": {
+              "same as": "Kind"
+            },
+            "Selected": "No",
+            "State": "Default",
+            "Position": [
+              {"when": {"Segments": ["3"]}, "value": "End"},
+              {"when": {"Segments": ["4", "5"]}, "value": "Middle"}
+            ],
+            "Shape": {
+              "same as": "Shape"
+            }
+          },
+          "values": {
+            "width": "hug",
+            "height": "fill"
+          }
+        },
+        {
+          "name": "Divider 3",
+          "shown when": [
+            {
+              "Segments": ["4", "5"]
+            }
+          ],
+          "values": {
+            "width": "line/hairline",
+            "height": "fill",
+            "fill": "border/control"
+          }
+        },
+        {
+          "name": "Segment 4",
+          "shown when": [
+            {
+              "Segments": ["4", "5"]
+            }
+          ],
+          "holds": "Segment",
+          "set to": {
+            "Kind": {
+              "same as": "Kind"
+            },
+            "Selected": "No",
+            "State": "Default",
+            "Position": [
+              {"when": {"Segments": ["4"]}, "value": "End"},
+              {"when": {"Segments": ["5"]}, "value": "Middle"}
+            ],
+            "Shape": {
+              "same as": "Shape"
+            }
+          },
+          "values": {
+            "width": "hug",
+            "height": "fill"
+          }
+        },
+        {
+          "name": "Divider 4",
+          "shown when": [
+            {
+              "Segments": ["5"]
+            }
+          ],
+          "values": {
+            "width": "line/hairline",
+            "height": "fill",
+            "fill": "border/control"
+          }
+        },
+        {
+          "name": "Segment 5",
+          "shown when": [
+            {
+              "Segments": ["5"]
+            }
+          ],
+          "holds": "Segment",
+          "set to": {
+            "Kind": {
+              "same as": "Kind"
+            },
+            "Selected": "No",
+            "State": "Default",
+            "Position": "End",
+            "Shape": {
+              "same as": "Shape"
+            }
+          },
+          "values": {
+            "width": "hug",
+            "height": "fill"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Segment",
+      "options": [
+        {
+          "name": "Label",
+          "kind": "words",
+          "what": "The words.",
+          "default": "Label"
+        },
+        {
+          "name": "Has label",
+          "kind": "on or off",
+          "what": "Off for an icon alone, which is then named in a tooltip.",
+          "default": "on"
+        },
+        {
+          "name": "Has icon",
+          "kind": "on or off",
+          "what": "Shows an icon before the words.",
+          "default": "off"
+        },
+        {
+          "name": "Icon",
+          "kind": "icon",
+          "what": "Which icon that is."
+        },
+        {
+          "name": "Kind",
+          "kind": "choice",
+          "what": "The group’s kind.",
+          "values": ["Dark", "Accent"],
+          "default": "Dark"
+        },
+        {
+          "name": "Selected",
+          "kind": "choice",
+          "what": "Whether it is chosen.",
+          "values": ["No", "Yes"],
+          "default": "No"
+        },
+        {
+          "name": "State",
+          "kind": "choice",
+          "what": "What is happening to it now.",
+          "values": ["Default", "Hover", "Pressed", "Focus", "Disabled"],
+          "default": "Default"
+        },
+        {
+          "name": "Position",
+          "kind": "choice",
+          "what": "Where it sits in the group. It shapes only the focus ring.",
+          "values": ["Start", "Middle", "End"],
+          "default": "Start"
+        },
+        {
+          "name": "Shape",
+          "kind": "choice",
+          "what": "The group’s shape. It shapes only the focus ring.",
+          "values": ["Pill", "Rounded"],
+          "default": "Pill"
+        }
+      ],
+      "layers": [
+        {
+          "name": "Itself",
+          "values": {
+            "width": "hug",
+            "height": "size/button-s",
+            "layout": "row",
+            "gap": "space/6",
+            "padding": "0, space/12",
+            "align": "centre, centre",
+            "fill": [
+              {"when": {"Kind": ["Dark", "Accent"], "Selected": ["No"], "State": ["Default", "Focus", "Disabled"]}, "value": "none"},
+              {"when": {"Kind": ["Dark", "Accent"], "Selected": ["No"], "State": ["Hover", "Pressed"]}, "value": "fill/highlight"},
+              {"when": {"Kind": ["Dark"], "Selected": ["Yes"], "State": ["Default", "Focus", "Disabled"]}, "value": "fill/highlight-strong"},
+              {"when": {"Kind": ["Dark"], "Selected": ["Yes"], "State": ["Hover", "Pressed"]}, "value": "fill/highlight-strong + fill/highlight"},
+              {"when": {"Kind": ["Accent"], "Selected": ["Yes"], "State": ["Default", "Focus", "Disabled"]}, "value": "fill/accent-highlight"},
+              {"when": {"Kind": ["Accent"], "Selected": ["Yes"], "State": ["Hover", "Pressed"]}, "value": "fill/accent-highlight-hover"}
+            ],
+            "opacity": [
+              {"when": {"State": ["Default", "Hover", "Focus"]}, "value": "full"},
+              {"when": {"State": ["Pressed"]}, "value": "opacity/pressed"},
+              {"when": {"State": ["Disabled"]}, "value": "opacity/disabled"}
+            ]
+          }
+        },
+        {
+          "name": "Icon",
+          "turned on by": "Has icon",
+          "icon from": "Icon",
+          "values": {
+            "icon": "folder",
+            "size": 14,
+            "colour": "the words’ colour"
+          }
+        },
+        {
+          "name": "Label",
+          "turned on by": "Has label",
+          "words from": "Label",
+          "values": {
+            "width": "hug",
+            "height": "hug",
+            "text style": [
+              {"when": {"Selected": ["No"]}, "value": "text/label/m"},
+              {"when": {"Selected": ["Yes"]}, "value": "text/label/m-medium"}
+            ],
+            "colour": [
+              {"when": {"Kind": ["Dark"], "Selected": ["No", "Yes"]}, "value": "ink/primary"},
+              {"when": {"Kind": ["Accent"], "Selected": ["No"]}, "value": "ink/primary"},
+              {"when": {"Kind": ["Accent"], "Selected": ["Yes"]}, "value": "ink/accent-strong"}
+            ]
+          }
+        },
+        {
+          "name": "Focus ring",
+          "shown when": [
+            {
+              "State": ["Focus"]
+            }
+          ],
+          "values": {
+            "placed": "left 2, right 2, top 2, bottom 2",
+            "line": "border/focus",
+            "line width": 1,
+            "line sits": "inside",
+            "radius": [
+              {"when": {"Position": ["Middle"], "Shape": ["Pill", "Rounded"]}, "value": 2},
+              {"when": {"Position": ["Start"], "Shape": ["Pill"]}, "value": "12, 2, 2, 12"},
+              {"when": {"Position": ["Start"], "Shape": ["Rounded"]}, "value": "6, 2, 2, 6"},
+              {"when": {"Position": ["End"], "Shape": ["Pill"]}, "value": "2, 12, 12, 2"},
+              {"when": {"Position": ["End"], "Shape": ["Rounded"]}, "value": "2, 6, 6, 2"}
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "file": "options.png",
+      "title": "Options"
+    },
+    {
+      "file": "segment.png",
+      "title": "Segment",
+      "note": "Each cell: Default, Hover, Pressed, Focus, Disabled."
+    },
+    {
+      "file": "every-variant.png",
+      "title": "Every variant",
+      "note": "Each cell: two, three, four and five segments."
+    }
+  ]
+}

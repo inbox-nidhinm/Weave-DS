@@ -1,0 +1,144 @@
+{
+  "name": "Text area",
+  "group": "Fields",
+  "summary": "Several lines of words.",
+  "use": ["For a message, a note, a description."],
+  "instead": ["For one line, use a [Text field](../text-field/README.md)."],
+  "anatomy": {
+    "picture": "anatomy.png",
+    "scale": "Three times the size.",
+    "notes": ["Padding, shaded: 10 at the start, 8 at the end, 8 above and below.", "Frame: at least 72 high, 8 round. It grows with what is typed, then scrolls.", "Value: Label M, ink/primary, from the top."],
+    "layers": [
+      [0, "Text area"],
+      [1, "Value"]
+    ]
+  },
+  "details": ["At least 72 high. It grows with what is typed before it scrolls.", "Focus and Error look as they do on a [Text field](../text-field/README.md). There is no hover look.", "Disabled: the whole of it at opacity/disabled."],
+  "behaviour": [
+    {
+      "when": "Pointer over it",
+      "what": "The pointer is the text cursor over the whole area, padding included.",
+      "pointer": "text"
+    },
+    {
+      "when": "Click",
+      "what": "The area takes the keyboard in its Focus look with the caret where the click landed. Unlike a text field, nothing is selected, as long words are edited more than replaced.",
+      "pointer": "text"
+    },
+    {
+      "when": "Return",
+      "what": "Starts a new line. Command and Return takes the words and leaves the area, as Return does in a Field. Tab or a click away takes them too.",
+      "pointer": "text"
+    },
+    {
+      "when": "Growing",
+      "what": "The area grows a line at a time from 72 high as words are added, up to its tallest, then scrolls. The scroll bar shows only while it scrolls.",
+      "pointer": "text"
+    },
+    {
+      "when": "Escape",
+      "what": "Puts back the words from before and leaves the area, taking nothing.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Disabled",
+      "what": "No hover and no keyboard. The pointer stays the arrow.",
+      "pointer": "arrow"
+    }
+  ],
+  "resizes": "Its width is its place’s: 200 is only the size it is drawn at.",
+  "parts": [
+    {
+      "name": "Text area",
+      "options": [
+        {
+          "name": "Value",
+          "kind": "words",
+          "what": "The words typed.",
+          "default": "A few lines of text, as long as they need to be."
+        },
+        {
+          "name": "Placeholder",
+          "kind": "words",
+          "what": "An example of what to type, never the field’s name.",
+          "default": "Placeholder"
+        },
+        {
+          "name": "State",
+          "kind": "choice",
+          "what": "What is happening to it now.",
+          "values": ["Rest", "Placeholder", "Focus", "Disabled", "Error"],
+          "default": "Rest"
+        }
+      ],
+      "layers": [
+        {
+          "name": "Itself",
+          "values": {
+            "width": 200,
+            "height": "hug",
+            "least height": 72,
+            "layout": "row",
+            "padding": "space/8, space/8, space/8, space/10",
+            "align": "start, start",
+            "fill": [
+              {"when": {"State": ["Rest", "Placeholder", "Focus", "Disabled"]}, "value": "fill/field"},
+              {"when": {"State": ["Error"]}, "value": "fill/field-danger"}
+            ],
+            "line": [
+              {"when": {"State": ["Rest", "Placeholder", "Disabled"]}, "value": "border/field"},
+              {"when": {"State": ["Focus"]}, "value": "border/focus"},
+              {"when": {"State": ["Error"]}, "value": "ink/danger"}
+            ],
+            "line width": [
+              {"when": {"State": ["Rest", "Placeholder", "Disabled"]}, "value": 0.5},
+              {"when": {"State": ["Focus", "Error"]}, "value": 1}
+            ],
+            "line sits": "inside",
+            "radius": "radius/control",
+            "opacity": [
+              {"when": {"State": ["Rest", "Placeholder", "Focus", "Error"]}, "value": "full"},
+              {"when": {"State": ["Disabled"]}, "value": "opacity/disabled"}
+            ]
+          }
+        },
+        {
+          "name": "Value",
+          "shown when": [
+            {
+              "State": ["Rest", "Focus", "Disabled", "Error"]
+            }
+          ],
+          "words from": "Value",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "text style": "text/label/m",
+            "colour": "ink/primary"
+          }
+        },
+        {
+          "name": "Placeholder",
+          "shown when": [
+            {
+              "State": ["Placeholder"]
+            }
+          ],
+          "words from": "Placeholder",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "text style": "text/label/m",
+            "colour": "ink/tertiary"
+          }
+        }
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "file": "options.png",
+      "title": "Options"
+    }
+  ]
+}

@@ -1,0 +1,316 @@
+{
+  "$description": "Weave: heights, widths and line weights, in points.",
+  "size": {
+    "$type": "dimension",
+    "control": {
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      },
+      "$description": "Fields and menu items."
+    },
+    "button-m": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "A button, size M."
+    },
+    "panel-row": {
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      },
+      "$description": "A row of controls: a checkbox or a radio with its label."
+    },
+    "icon": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "The box an icon is drawn in, with a 1.3 line."
+    },
+    "icon-small": {
+      "$value": {
+        "value": 13,
+        "unit": "px"
+      },
+      "$description": "Ticks and small chevrons."
+    },
+    "icon-grid": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "A larger grid for drawing icons on, shown at 16."
+    },
+    "icon-button": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Square icon buttons, 8 round."
+    },
+    "field-icon": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "The icon at the start of a field."
+    },
+    "checkbox": {
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      },
+      "$description": "A checkbox’s box and a radio’s circle."
+    },
+    "switch-width": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "A switch’s width."
+    },
+    "switch-height": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "A switch’s height."
+    },
+    "switch-knob": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "A switch’s knob, across."
+    },
+    "track": {
+      "$value": {
+        "value": 26,
+        "unit": "px"
+      },
+      "$description": "A slider’s track."
+    },
+    "grip-width": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "The grip on a slider’s knob."
+    },
+    "grip-height": {
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      },
+      "$description": "The grip’s height."
+    },
+    "button-xs": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "A button, size XS."
+    },
+    "button-s": {
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      },
+      "$description": "A button, size S."
+    },
+    "button-l": {
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$description": "A button, size L."
+    },
+    "button-xl": {
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$description": "A button, size XL."
+    },
+    "table-row-s": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "A table row, size S."
+    },
+    "table-row-m": {
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$description": "A table row, size M."
+    },
+    "table-row-l": {
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$description": "A table row, size L."
+    },
+    "avatar-s": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "The round initial in a person cell, in a size S row."
+    },
+    "avatar-m": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "The round initial in a person cell, in a size M row."
+    },
+    "avatar-l": {
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      },
+      "$description": "The round initial in a person cell, in a size L row."
+    },
+    "status-dot": {
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$description": "The dot beside a status word."
+    },
+    "badge": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "The height of a number or word badge, and the least width of a number badge."
+    },
+    "badge-dot": {
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$description": "A dot badge."
+    },
+    "chip-s": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "The height of a chip, size S."
+    },
+    "chip-m": {
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      },
+      "$description": "The height of a chip, size M."
+    },
+    "chip-l": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "The height of a chip, size L."
+    },
+    "avatar-xs": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "The round initial in an input chip, size S."
+    },
+    "card-image-min": {
+      "$value": {
+        "value": 96,
+        "unit": "px"
+      },
+      "$description": "The least height of a card’s picture, which takes the height the card’s words leave."
+    }
+  },
+  "width": {
+    "$type": "dimension",
+    "label": {
+      "$value": {
+        "value": 58,
+        "unit": "px"
+      },
+      "$description": "The column a field’s name stands in, beside the field."
+    },
+    "dialog-s": {
+      "$value": {
+        "value": 384,
+        "unit": "px"
+      },
+      "$description": "A dialog that asks one thing: alerts."
+    },
+    "dialog-m": {
+      "$value": {
+        "value": 480,
+        "unit": "px"
+      },
+      "$description": "A dialog that holds a short form."
+    },
+    "dialog-l": {
+      "$value": {
+        "value": 640,
+        "unit": "px"
+      },
+      "$description": "A dialog for reading or browsing."
+    }
+  },
+  "line": {
+    "$type": "dimension",
+    "hairline": {
+      "$value": {
+        "value": 0.5,
+        "unit": "px"
+      },
+      "$description": "Every ordinary line. Never 1."
+    },
+    "line": {
+      "$value": {
+        "value": 1.5,
+        "unit": "px"
+      },
+      "$description": "Outlines that must be seen."
+    },
+    "heavy": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "A line that has to carry: a drop mark, a chosen edge."
+    },
+    "focus": {
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      },
+      "$description": "The focus ring, and a field’s line in focus or in error."
+    },
+    "icon": {
+      "$value": {
+        "value": 1.95,
+        "unit": "px"
+      },
+      "$description": "An icon’s line on a 24 grid. In the 16 box the icons here are drawn in, that is 1.3."
+    }
+  },
+  "height": {
+    "$type": "dimension",
+    "dialog-body": {
+      "$value": {
+        "value": 320,
+        "unit": "px"
+      },
+      "$description": "The most a dialog’s middle shows before it scrolls."
+    }
+  }
+}

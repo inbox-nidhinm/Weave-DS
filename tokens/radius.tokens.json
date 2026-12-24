@@ -1,0 +1,167 @@
+{
+  "$description": "Weave: how round corners are, in points.",
+  "radius": {
+    "$type": "dimension",
+    "control": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Fields, menu items, icon buttons."
+    },
+    "row": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "List rows."
+    },
+    "well": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Thumbnails and wells."
+    },
+    "menu": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Menus."
+    },
+    "panel": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Floating panels."
+    },
+    "card": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Cards."
+    },
+    "dialog": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Dialogs and large surfaces."
+    },
+    "pill": {
+      "$value": {
+        "value": 999,
+        "unit": "px"
+      },
+      "$description": "Buttons, switches, tracks: always fully round."
+    },
+    "button-xs": {
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$description": "The corners of a rounded button, size XS."
+    },
+    "button-s": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "The corners of a rounded button, size S."
+    },
+    "button-m": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "The corners of a rounded button, size M."
+    },
+    "button-l": {
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      },
+      "$description": "The corners of a rounded button, size L."
+    },
+    "button-xl": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "The corners of a rounded button, size XL."
+    },
+    "split": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "The inner corners where joined parts meet: split buttons and joined groups."
+    },
+    "pill-s": {
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      },
+      "$description": "A pill end on a part 28 high whose other corners keep their own radius: exactly half the height."
+    },
+    "pill-xs": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "A pill end on a part 24 high whose other corners keep their own radius: exactly half the height."
+    },
+    "pill-m": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "A pill end on a part 32 high whose other corners keep their own radius: exactly half the height."
+    },
+    "pill-l": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "A pill end on a part 40 high whose other corners keep their own radius: exactly half the height."
+    },
+    "pill-xl": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "A pill end on a part 48 high whose other corners keep their own radius: exactly half the height."
+    },
+    "chip-s": {
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$description": "The corners of a Rounded chip, size S."
+    },
+    "chip-m": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "The corners of a Rounded chip, size M."
+    },
+    "chip-l": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "The corners of a Rounded chip, size L."
+    },
+    "tooltip": {
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$description": "The corners of a tooltip."
+    }
+  }
+}

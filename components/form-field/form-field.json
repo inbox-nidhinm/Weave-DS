@@ -1,0 +1,318 @@
+{
+  "name": "Form field",
+  "group": "Fields",
+  "summary": "A field with its name, and a line of help or the reason it cannot be used.",
+  "use": ["For every field in a form or a panel that needs its name in words."],
+  "instead": ["In a tight panel of numbers, a [Field](../field/README.md) with letters at its start needs no name beside it."],
+  "anatomy": {
+    "picture": "anatomy.png",
+    "scale": "Three times the size.",
+    "notes": ["Gaps, shaded: the name 6 above the control, the help 6 below it.", "Label: the name, Label M, ink/primary. Beside the control in a panel: a column 58 wide, 8 apart.", "Control: a Text field here; any field, menu field or text area fits.", "Help: Label S, ink/tertiary, starting where the field’s words start. An error takes its place, in ink/danger."],
+    "layers": [
+      [0, "Form field"],
+      [1, "Label"],
+      [1, "Control"],
+      [1, "Help line"],
+      [2, "Help"]
+    ]
+  },
+  "details": ["The control is a [Text field](../text-field/README.md) by default. Any field, menu field or text area can stand in its place.", "The error takes the help’s place, with the control in its own error state.", "The line under the control starts where the control’s words start, not at its edge.", "A field that may be left empty says Optional in its help. Nothing marks the ones that must be filled."],
+  "behaviour": [
+    {
+      "when": "Click on the name",
+      "what": "Gives its control the keyboard, just as a click in the control does.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Pointer over the control",
+      "what": "The control’s own pointer: the text cursor for words, the resize arrows for a number, the arrow for a menu.",
+      "pointer": "text"
+    },
+    {
+      "when": "Tab",
+      "what": "Moves to the next form field in reading order, Shift and Tab to the one before, each with its words selected.",
+      "pointer": "text"
+    },
+    {
+      "when": "Showing an error",
+      "what": "The reason replaces the help once the field is left or the form is sent, never while the first words are still being typed. It clears as soon as what is in the control can be used.",
+      "pointer": "text"
+    },
+    {
+      "when": "Help",
+      "what": "Always shown under the control; it never moves or hides while typing.",
+      "pointer": "text"
+    }
+  ],
+  "resizes": "Its width is its place’s: 200 and 266 are only the sizes it is drawn at.",
+  "parts": [
+    {
+      "name": "Form field",
+      "options": [
+        {
+          "name": "Label",
+          "kind": "words",
+          "what": "The field’s name.",
+          "default": "Label"
+        },
+        {
+          "name": "Help",
+          "kind": "words",
+          "what": "A line of help.",
+          "default": "A line of help."
+        },
+        {
+          "name": "Error",
+          "kind": "words",
+          "what": "Why what was entered cannot be used.",
+          "default": "Why it cannot be used."
+        },
+        {
+          "name": "Layout",
+          "kind": "choice",
+          "what": "Stacked, with the name above, in a form. Beside, with the name in a column 58 wide, in a panel.",
+          "values": ["Stacked", "Beside"],
+          "default": "Stacked"
+        },
+        {
+          "name": "State",
+          "kind": "choice",
+          "what": "Whether it shows help, an error, or neither.",
+          "values": ["Default", "Help", "Error"],
+          "default": "Default"
+        }
+      ],
+      "layers": [
+        {
+          "name": "Itself",
+          "values": {
+            "width": [
+              {"when": {"Layout": ["Stacked"]}, "value": 200},
+              {"when": {"Layout": ["Beside"]}, "value": 266}
+            ],
+            "height": "hug",
+            "layout": [
+              {"when": {"Layout": ["Stacked"]}, "value": "column"},
+              {"when": {"Layout": ["Beside"]}, "value": "row"}
+            ],
+            "gap": [
+              {"when": {"Layout": ["Stacked"]}, "value": "space/6"},
+              {"when": {"Layout": ["Beside"]}, "value": "space/8"}
+            ],
+            "align": "start, start"
+          }
+        },
+        {
+          "name": "Label",
+          "shown when": [
+            {
+              "Layout": ["Stacked"]
+            }
+          ],
+          "words from": "Label",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "text style": "text/label/m",
+            "colour": "ink/primary"
+          }
+        },
+        {
+          "name": "Control",
+          "shown when": [
+            {
+              "Layout": ["Stacked"]
+            }
+          ],
+          "holds": "Text field",
+          "set to": {
+            "State": [
+              {"when": {"State": ["Default", "Help"]}, "value": "Rest"},
+              {"when": {"State": ["Error"]}, "value": "Error"}
+            ]
+          },
+          "values": {
+            "width": "fill",
+            "height": "size/control"
+          }
+        },
+        {
+          "name": "Help line",
+          "shown when": [
+            {
+              "Layout": ["Stacked"],
+              "State": ["Help", "Error"]
+            }
+          ],
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "layout": "row",
+            "padding": [
+              {"when": {"State": ["Help"]}, "value": "0, 0, 0, 10.5"},
+              {"when": {"State": ["Error"]}, "value": "0, 0, 0, 11"}
+            ],
+            "align": "start, start"
+          }
+        },
+        {
+          "name": "Help line > Help",
+          "shown when": [
+            {
+              "Layout": ["Stacked"],
+              "State": ["Help"]
+            }
+          ],
+          "words from": "Help",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "text style": "text/label/s",
+            "colour": "ink/tertiary"
+          }
+        },
+        {
+          "name": "Help line > Error",
+          "shown when": [
+            {
+              "Layout": ["Stacked"],
+              "State": ["Error"]
+            }
+          ],
+          "words from": "Error",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "text style": "text/label/s",
+            "colour": "ink/danger"
+          }
+        },
+        {
+          "name": "Label box",
+          "shown when": [
+            {
+              "Layout": ["Beside"]
+            }
+          ],
+          "values": {
+            "width": "width/label",
+            "height": "size/panel-row",
+            "layout": "row",
+            "align": "start, centre"
+          }
+        },
+        {
+          "name": "Label box > Label",
+          "shown when": [
+            {
+              "Layout": ["Beside"]
+            }
+          ],
+          "words from": "Label",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "text style": "text/label/m",
+            "colour": "ink/primary"
+          }
+        },
+        {
+          "name": "Column",
+          "shown when": [
+            {
+              "Layout": ["Beside"]
+            }
+          ],
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "layout": "column",
+            "gap": "space/6",
+            "align": "start, start"
+          }
+        },
+        {
+          "name": "Column > Control",
+          "shown when": [
+            {
+              "Layout": ["Beside"]
+            }
+          ],
+          "holds": "Text field",
+          "set to": {
+            "State": [
+              {"when": {"State": ["Default", "Help"]}, "value": "Rest"},
+              {"when": {"State": ["Error"]}, "value": "Error"}
+            ]
+          },
+          "values": {
+            "width": "fill",
+            "height": "size/control"
+          }
+        },
+        {
+          "name": "Column > Help line",
+          "shown when": [
+            {
+              "Layout": ["Beside"],
+              "State": ["Help", "Error"]
+            }
+          ],
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "layout": "row",
+            "padding": [
+              {"when": {"State": ["Help"]}, "value": "0, 0, 0, 10.5"},
+              {"when": {"State": ["Error"]}, "value": "0, 0, 0, 11"}
+            ],
+            "align": "start, start"
+          }
+        },
+        {
+          "name": "Column > Help line > Help",
+          "shown when": [
+            {
+              "Layout": ["Beside"],
+              "State": ["Help"]
+            }
+          ],
+          "words from": "Help",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "text style": "text/label/s",
+            "colour": "ink/tertiary"
+          }
+        },
+        {
+          "name": "Column > Help line > Error",
+          "shown when": [
+            {
+              "Layout": ["Beside"],
+              "State": ["Error"]
+            }
+          ],
+          "words from": "Error",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "text style": "text/label/s",
+            "colour": "ink/danger"
+          }
+        }
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "file": "options.png",
+      "title": "Options"
+    },
+    {
+      "file": "every-variant.png",
+      "title": "Every variant",
+      "note": "Each cell: Default, Help, Error."
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "name": "Banner",
+  "group": "Status and messages",
+  "summary": "A message that stays in place until it is dealt with, about the page, the panel or the work in it. Every banner can be closed.",
+  "use": ["For something that stays true until someone acts on it: a failed sync, a plan about to end, a new way of doing something."],
+  "instead": ["For a question that has to be answered before going on, use a [Dialog](../dialog/README.md).", "For a passing note that leaves by itself, a banner is too much. Weave has no part for that yet."],
+  "details": ["The ground is the tone’s own colour, solid, so nothing behind the banner shows through.", "There is no icon: the colour alone says the tone, so the title should say it too.", "Close is an Outline small button. The action before it is a Primary dark small button."],
+  "resizes": "Its width is its place’s: 480 and 960 are only the sizes it is drawn at.",
+  "parts": [
+    {
+      "name": "Banner",
+      "options": [
+        {
+          "name": "Title",
+          "kind": "words",
+          "what": "The first line.",
+          "default": "Title"
+        },
+        {
+          "name": "Message",
+          "kind": "words",
+          "what": "What happened and what to do next.",
+          "default": "A short message about what happened and what to do next."
+        },
+        {
+          "name": "Has title",
+          "kind": "on or off",
+          "what": "Shows the title.",
+          "default": "on"
+        },
+        {
+          "name": "Has outline",
+          "kind": "on or off",
+          "what": "Adds a 0.5 line in the tone’s border colour (border/control on Neutral).",
+          "default": "off"
+        },
+        {
+          "name": "Tone",
+          "kind": "choice",
+          "what": "Neutral for general notes, Info for something worth knowing, Success when something worked, Warning when something needs care, Danger when something failed.",
+          "values": ["Neutral", "Info", "Success", "Warning", "Danger"],
+          "default": "Neutral"
+        },
+        {
+          "name": "Placement",
+          "kind": "choice",
+          "what": "Inline sits inside content, 12 round. Page runs across the top of a window or panel, square, with a line below.",
+          "values": ["Inline", "Page"],
+          "default": "Inline"
+        },
+        {
+          "name": "Actions",
+          "kind": "choice",
+          "what": "Close alone, or a main action before it.",
+          "values": ["Close", "Action and close"],
+          "default": "Close"
+        }
+      ],
+      "layers": [
+        {
+          "name": "Itself",
+          "values": {
+            "width": [
+              {"when": {"Placement": ["Inline"]}, "value": 480},
+              {"when": {"Placement": ["Page"]}, "value": 960}
+            ],
+            "height": "hug",
+            "layout": "row",
+            "gap": "space/12",
+            "padding": "space/14, space/20",
+            "align": "start, start",
+            "fill": [
+              {"when": {"Tone": ["Neutral"]}, "value": "fill/banner-neutral"},
+              {"when": {"Tone": ["Info"]}, "value": "fill/banner-info"},
+              {"when": {"Tone": ["Success"]}, "value": "fill/banner-success"},
+              {"when": {"Tone": ["Warning"]}, "value": "fill/banner-warning"},
+              {"when": {"Tone": ["Danger"]}, "value": "fill/banner-danger"}
+            ],
+            "radius": [
+              {"when": {"Placement": ["Inline"]}, "value": "radius/card"},
+              {"when": {"Placement": ["Page"]}, "value": "none"}
+            ],
+            "line": [
+              {"when": {"Placement": ["Inline"]}, "value": "none"},
+              {"when": {"Placement": ["Page"]}, "value": "border/hairline"}
+            ],
+            "line width": [
+              {"when": {"Placement": ["Inline"]}, "value": "none"},
+              {"when": {"Placement": ["Page"]}, "value": "0, 0, line/hairline, 0"}
+            ],
+            "line sits": [
+              {"when": {"Placement": ["Inline"]}, "value": "none"},
+              {"when": {"Placement": ["Page"]}, "value": "inside"}
+            ]
+          }
+        },
+        {
+          "name": "Words",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "layout": "column",
+            "gap": "space/2",
+            "align": "start, start"
+          }
+        },
+        {
+          "name": "Words > Title",
+          "turned on by": "Has title",
+          "words from": "Title",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "text style": "text/body/m-strong",
+            "colour": "ink/primary"
+          }
+        },
+        {
+          "name": "Words > Message",
+          "words from": "Message",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "text style": "text/body/m",
+            "colour": "ink/secondary-strong"
+          }
+        },
+        {
+          "name": "Words > Actions",
+          "values": {
+            "width": "hug",
+            "height": "hug",
+            "layout": "row",
+            "gap": "space/8",
+            "padding": "space/12, 0, 0, 0",
+            "align": "start, start"
+          }
+        },
+        {
+          "name": "Words > Actions > Secondary",
+          "holds": "Button",
+          "set to": {
+            "Kind": "Outline",
+            "Size": "S",
+            "Shape": "Pill",
+            "State": "Default"
+          },
+          "values": {
+            "width": "hug",
+            "height": "size/button-s"
+          }
+        },
+        {
+          "name": "Outline",
+          "turned on by": "Has outline",
+          "values": {
+            "placed": "left 0, right 0, top 0, bottom 0",
+            "line": [
+              {"when": {"Tone": ["Neutral"]}, "value": "border/control"},
+              {"when": {"Tone": ["Info"]}, "value": "border/info"},
+              {"when": {"Tone": ["Success"]}, "value": "border/success"},
+              {"when": {"Tone": ["Warning"]}, "value": "border/warning"},
+              {"when": {"Tone": ["Danger"]}, "value": "border/danger"}
+            ],
+            "line width": 0.5,
+            "line sits": "inside",
+            "radius": [
+              {"when": {"Placement": ["Inline"]}, "value": "radius/card"},
+              {"when": {"Placement": ["Page"]}, "value": "none"}
+            ]
+          }
+        },
+        {
+          "name": "Words > Actions > Primary",
+          "shown when": [
+            {
+              "Actions": ["Action and close"]
+            }
+          ],
+          "holds": "Button",
+          "set to": {
+            "Kind": "Primary dark",
+            "Size": "S",
+            "Shape": "Pill",
+            "State": "Default"
+          },
+          "values": {
+            "width": "hug",
+            "height": "size/button-s"
+          }
+        }
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "file": "options.png",
+      "title": "Options"
+    },
+    {
+      "file": "every-variant-inline.png",
+      "title": "Every variant, inline",
+      "note": "Each cell: Close, then Action and close."
+    },
+    {
+      "file": "every-variant-page.png",
+      "title": "Every variant, page",
+      "note": "Each cell: Close, then Action and close."
+    }
+  ]
+}

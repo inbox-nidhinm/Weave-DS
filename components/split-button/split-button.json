@@ -1,0 +1,261 @@
+{
+  "name": "Split button",
+  "group": "Buttons",
+  "summary": "A main action, with a menu of other ways to do it beside it.",
+  "use": ["When one way of doing a thing is the usual one, and the others are worth a press: Export, and Export as."],
+  "instead": ["When no way is the usual one, use a [Button](../button/README.md) with a chevron at its end that opens a menu."],
+  "anatomy": {
+    "picture": "anatomy.png",
+    "scale": "Three times the size.",
+    "notes": ["Gap, shaded: the two parts stand 2 apart (space/2).", "Action: does the main thing. 8 in at the start with an icon (14 without), 12 before its inner edge.", "Menu: 32 wide, a centred chevron that opens a menu of other ways to do it.", "Corners: the outer ends keep the shape (16 for Pill, 8 for Rounded); the corners facing each other are 4.", "Size: 32 high, the medium button’s size; words in Label M, icons 16."],
+    "layers": [
+      [0, "Split button"],
+      [1, "Action"],
+      [2, "Icon"],
+      [2, "Label"],
+      [3, "Words"],
+      [1, "Menu"],
+      [2, "Menu icon"]
+    ]
+  },
+  "details": ["One size, the medium button’s: 32 high.", "The two parts stand 2 apart. Their outer ends keep the shape; the corners where they face each other are 4 round.", "Each part answers the pointer on its own, with the kind’s hover fill.", "Focus: a 1 point ring in border/focus, standing 2 outside. It goes round the whole button; the keyboard reaches each part in turn. On Danger the ring is border/focus-danger.", "Disabled: the whole of it at opacity/disabled.", "On Outline, each part has its own line."],
+  "parts": [
+    {
+      "name": "Split button",
+      "options": [
+        {
+          "name": "Label",
+          "kind": "words",
+          "what": "The words of the main action.",
+          "default": "Button"
+        },
+        {
+          "name": "Has icon",
+          "kind": "on or off",
+          "what": "Shows an icon before the words.",
+          "default": "off"
+        },
+        {
+          "name": "Icon",
+          "kind": "icon",
+          "what": "Which icon that is."
+        },
+        {
+          "name": "Menu icon",
+          "kind": "icon",
+          "what": "The icon on the menu’s part."
+        },
+        {
+          "name": "Kind",
+          "kind": "choice",
+          "what": "Primary dark is the main action of a view. Primary accent is the one thing that matters most. Secondary dark and Secondary accent are quieter fills. Outline has a line and no fill. Ghost has neither. Danger is for what cannot be undone.",
+          "values": ["Primary dark", "Primary accent", "Secondary dark", "Secondary accent", "Outline", "Ghost", "Danger"],
+          "default": "Primary dark"
+        },
+        {
+          "name": "Shape",
+          "kind": "choice",
+          "what": "Pill, the main one, or Rounded.",
+          "values": ["Pill", "Rounded"],
+          "default": "Pill"
+        },
+        {
+          "name": "State",
+          "kind": "choice",
+          "what": "What is happening to it now. Hover action and Hover menu light one part each.",
+          "values": ["Default", "Hover action", "Hover menu", "Focus", "Disabled"],
+          "default": "Default"
+        }
+      ],
+      "layers": [
+        {
+          "name": "Itself",
+          "values": {
+            "width": "hug",
+            "height": "size/button-m",
+            "layout": "row",
+            "gap": "space/2",
+            "align": "start, start",
+            "radius": [
+              {"when": {"Shape": ["Pill"]}, "value": "radius/pill"},
+              {"when": {"Shape": ["Rounded"]}, "value": "radius/button-m"}
+            ],
+            "opacity": [
+              {"when": {"State": ["Default", "Hover action", "Hover menu", "Focus"]}, "value": "full"},
+              {"when": {"State": ["Disabled"]}, "value": "opacity/disabled"}
+            ]
+          }
+        },
+        {
+          "name": "Action",
+          "values": {
+            "width": "hug",
+            "height": "fill",
+            "layout": "row",
+            "padding": "0, space/6, 0, space/8",
+            "align": "centre, centre",
+            "fill": [
+              {"when": {"Kind": ["Primary dark"], "State": ["Default", "Hover menu", "Focus", "Disabled"]}, "value": "fill/primary"},
+              {"when": {"Kind": ["Primary dark"], "State": ["Hover action"]}, "value": "fill/primary-hover"},
+              {"when": {"Kind": ["Primary accent"], "State": ["Default", "Hover menu", "Focus", "Disabled"]}, "value": "fill/accent"},
+              {"when": {"Kind": ["Primary accent"], "State": ["Hover action"]}, "value": "fill/accent-hover"},
+              {"when": {"Kind": ["Secondary dark"], "State": ["Default", "Hover menu", "Focus", "Disabled"]}, "value": "fill/highlight"},
+              {"when": {"Kind": ["Secondary dark"], "State": ["Hover action"]}, "value": "fill/highlight-strong"},
+              {"when": {"Kind": ["Secondary accent"], "State": ["Default", "Hover menu", "Focus", "Disabled"]}, "value": "fill/accent-highlight"},
+              {"when": {"Kind": ["Secondary accent"], "State": ["Hover action"]}, "value": "fill/accent-highlight-hover"},
+              {"when": {"Kind": ["Outline", "Ghost"], "State": ["Default", "Hover menu", "Focus", "Disabled"]}, "value": "none"},
+              {"when": {"Kind": ["Outline", "Ghost"], "State": ["Hover action"]}, "value": "fill/highlight"},
+              {"when": {"Kind": ["Danger"], "State": ["Default", "Hover menu", "Focus", "Disabled"]}, "value": "fill/danger"},
+              {"when": {"Kind": ["Danger"], "State": ["Hover action"]}, "value": "fill/danger-hover"}
+            ],
+            "radius": [
+              {"when": {"Shape": ["Pill"]}, "value": "radius/pill-m, radius/split, radius/split, radius/pill-m"},
+              {"when": {"Shape": ["Rounded"]}, "value": "radius/button-m, radius/split, radius/split, radius/button-m"}
+            ],
+            "line": [
+              {"when": {"Kind": ["Primary dark", "Primary accent", "Secondary dark", "Secondary accent", "Ghost", "Danger"]}, "value": "none"},
+              {"when": {"Kind": ["Outline"]}, "value": "border/control"}
+            ],
+            "line width": [
+              {"when": {"Kind": ["Primary dark", "Primary accent", "Secondary dark", "Secondary accent", "Ghost", "Danger"]}, "value": "none"},
+              {"when": {"Kind": ["Outline"]}, "value": 0.5}
+            ],
+            "line sits": [
+              {"when": {"Kind": ["Primary dark", "Primary accent", "Secondary dark", "Secondary accent", "Ghost", "Danger"]}, "value": "none"},
+              {"when": {"Kind": ["Outline"]}, "value": "inside"}
+            ]
+          }
+        },
+        {
+          "name": "Action > Icon",
+          "turned on by": "Has icon",
+          "icon from": "Icon",
+          "values": {
+            "icon": "plus",
+            "size": 16,
+            "colour": "the words’ colour"
+          }
+        },
+        {
+          "name": "Action > Label",
+          "values": {
+            "width": "hug",
+            "height": "hug",
+            "layout": "row",
+            "padding": "0, space/6",
+            "align": "start, start"
+          }
+        },
+        {
+          "name": "Action > Label > Words",
+          "words from": "Label",
+          "values": {
+            "width": "hug",
+            "height": "hug",
+            "text style": [
+              {"when": {"Kind": ["Primary dark", "Primary accent", "Danger"]}, "value": "text/label/m-strong"},
+              {"when": {"Kind": ["Secondary dark", "Secondary accent", "Outline", "Ghost"]}, "value": "text/label/m"}
+            ],
+            "colour": [
+              {"when": {"Kind": ["Primary dark"], "State": ["Default", "Hover action", "Hover menu", "Focus", "Disabled"]}, "value": "ink/primary-inverse"},
+              {"when": {"Kind": ["Primary accent", "Danger"], "State": ["Default", "Hover action", "Hover menu", "Focus", "Disabled"]}, "value": "ink/on-accent"},
+              {"when": {"Kind": ["Secondary dark", "Outline"], "State": ["Default", "Hover action", "Hover menu", "Focus", "Disabled"]}, "value": "ink/primary"},
+              {"when": {"Kind": ["Secondary accent"], "State": ["Default", "Hover action", "Hover menu", "Focus", "Disabled"]}, "value": "ink/accent-strong"},
+              {"when": {"Kind": ["Ghost"], "State": ["Default", "Hover menu", "Focus", "Disabled"]}, "value": "ink/secondary"},
+              {"when": {"Kind": ["Ghost"], "State": ["Hover action"]}, "value": "ink/primary"}
+            ]
+          }
+        },
+        {
+          "name": "Menu",
+          "values": {
+            "width": "hug",
+            "height": "fill",
+            "layout": "row",
+            "padding": "0, space/8",
+            "align": "centre, centre",
+            "fill": [
+              {"when": {"Kind": ["Primary dark"], "State": ["Default", "Hover action", "Focus", "Disabled"]}, "value": "fill/primary"},
+              {"when": {"Kind": ["Primary dark"], "State": ["Hover menu"]}, "value": "fill/primary-hover"},
+              {"when": {"Kind": ["Primary accent"], "State": ["Default", "Hover action", "Focus", "Disabled"]}, "value": "fill/accent"},
+              {"when": {"Kind": ["Primary accent"], "State": ["Hover menu"]}, "value": "fill/accent-hover"},
+              {"when": {"Kind": ["Secondary dark"], "State": ["Default", "Hover action", "Focus", "Disabled"]}, "value": "fill/highlight"},
+              {"when": {"Kind": ["Secondary dark"], "State": ["Hover menu"]}, "value": "fill/highlight-strong"},
+              {"when": {"Kind": ["Secondary accent"], "State": ["Default", "Hover action", "Focus", "Disabled"]}, "value": "fill/accent-highlight"},
+              {"when": {"Kind": ["Secondary accent"], "State": ["Hover menu"]}, "value": "fill/accent-highlight-hover"},
+              {"when": {"Kind": ["Outline", "Ghost"], "State": ["Default", "Hover action", "Focus", "Disabled"]}, "value": "none"},
+              {"when": {"Kind": ["Outline", "Ghost"], "State": ["Hover menu"]}, "value": "fill/highlight"},
+              {"when": {"Kind": ["Danger"], "State": ["Default", "Hover action", "Focus", "Disabled"]}, "value": "fill/danger"},
+              {"when": {"Kind": ["Danger"], "State": ["Hover menu"]}, "value": "fill/danger-hover"}
+            ],
+            "radius": [
+              {"when": {"Shape": ["Pill"]}, "value": "radius/split, radius/pill-m, radius/pill-m, radius/split"},
+              {"when": {"Shape": ["Rounded"]}, "value": "radius/split, radius/button-m, radius/button-m, radius/split"}
+            ],
+            "line": [
+              {"when": {"Kind": ["Primary dark", "Primary accent", "Secondary dark", "Secondary accent", "Ghost", "Danger"]}, "value": "none"},
+              {"when": {"Kind": ["Outline"]}, "value": "border/control"}
+            ],
+            "line width": [
+              {"when": {"Kind": ["Primary dark", "Primary accent", "Secondary dark", "Secondary accent", "Ghost", "Danger"]}, "value": "none"},
+              {"when": {"Kind": ["Outline"]}, "value": 0.5}
+            ],
+            "line sits": [
+              {"when": {"Kind": ["Primary dark", "Primary accent", "Secondary dark", "Secondary accent", "Ghost", "Danger"]}, "value": "none"},
+              {"when": {"Kind": ["Outline"]}, "value": "inside"}
+            ]
+          }
+        },
+        {
+          "name": "Menu > Menu icon",
+          "icon from": "Menu icon",
+          "values": {
+            "icon": "chevron-down",
+            "size": 16,
+            "colour": [
+              {"when": {"Kind": ["Primary dark"], "State": ["Default", "Hover action", "Hover menu", "Focus", "Disabled"]}, "value": "ink/primary-inverse"},
+              {"when": {"Kind": ["Primary accent", "Danger"], "State": ["Default", "Hover action", "Hover menu", "Focus", "Disabled"]}, "value": "ink/on-accent"},
+              {"when": {"Kind": ["Secondary dark", "Outline"], "State": ["Default", "Hover action", "Hover menu", "Focus", "Disabled"]}, "value": "ink/primary"},
+              {"when": {"Kind": ["Secondary accent"], "State": ["Default", "Hover action", "Hover menu", "Focus", "Disabled"]}, "value": "ink/accent-strong"},
+              {"when": {"Kind": ["Ghost"], "State": ["Default", "Hover action", "Focus", "Disabled"]}, "value": "ink/secondary"},
+              {"when": {"Kind": ["Ghost"], "State": ["Hover menu"]}, "value": "ink/primary"}
+            ],
+            "line width": 1.3
+          }
+        },
+        {
+          "name": "Focus ring",
+          "shown when": [
+            {
+              "State": ["Focus"]
+            }
+          ],
+          "values": {
+            "placed": "left -3, right -3, top -3, bottom -3",
+            "line": [
+              {"when": {"Kind": ["Primary dark", "Primary accent", "Secondary dark", "Secondary accent", "Outline", "Ghost"]}, "value": "border/focus"},
+              {"when": {"Kind": ["Danger"]}, "value": "border/focus-danger"}
+            ],
+            "line width": 1,
+            "line sits": "inside",
+            "radius": [
+              {"when": {"Shape": ["Pill"]}, "value": "radius/pill"},
+              {"when": {"Shape": ["Rounded"]}, "value": 11}
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "file": "options.png",
+      "title": "Options"
+    },
+    {
+      "file": "every-variant.png",
+      "title": "Every variant",
+      "note": "Each cell: Default, Hover action, Hover menu, Focus, Disabled."
+    }
+  ]
+}

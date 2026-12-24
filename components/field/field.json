@@ -1,0 +1,254 @@
+{
+  "name": "Field",
+  "group": "Fields",
+  "summary": "A number or another short value, with what it is at its start.",
+  "use": ["For numbers and short values in a panel, where many fields stand in columns."],
+  "instead": ["For words, use a [Text field](../text-field/README.md).", "For a rough amount, use a [Slider](../slider/README.md)."],
+  "anatomy": {
+    "picture": "anatomy.png",
+    "scale": "Three times the size.",
+    "notes": ["Identifier: a square as wide as the field is high, 28. Shaded here.", "It holds an icon, 12, or one or two letters in Label M, ink/tertiary. Its tooltip names it.", "Value: Label M, ink/primary. Starts 30 in, whatever the identifier.", "Unit: Label M, ink/tertiary, 8 from the end.", "With no identifier, the value starts 10 in, as in a Text field.", "Error: a light red ground, fill/field-danger, and a 1 point ink/danger line."],
+    "layers": [
+      [0, "Field"],
+      [1, "Identifier"],
+      [2, "Icon"],
+      [1, "Value"],
+      [1, "Unit"]
+    ]
+  },
+  "details": ["An icon or at most two letters say what the value is, never a word, in a square as wide as the field is high. So values in a column all start at the same point.", "Its full name, in one or two words, is its [Tooltip](../tooltip/README.md).", "Hover: the letters or icon turn ink/secondary.", "Focus: its own line turns to a 1 point border/focus line.", "Error: a 1 point ink/danger line on a light red ground, with the reason in a line under the field.", "Empty: the value in ink/tertiary.", "Disabled: the whole of it at opacity/disabled."],
+  "behaviour": [
+    {
+      "when": "Pointer over it",
+      "what": "The pointer turns to the resize arrows over the whole field, identifier included, so it reads as a number that can be dragged. The field takes its Hover look; the identifier turns ink/secondary, and its tooltip names it after a moment.",
+      "pointer": "resize-horizontal"
+    },
+    {
+      "when": "Press and let go",
+      "what": "The field takes the keyboard in its Focus look with the whole value selected, so what is typed replaces it. A press that moves less than 3 points is still a click.",
+      "pointer": "text"
+    },
+    {
+      "when": "Press and drag",
+      "what": "Once the pointer has moved 3 points, the value follows it: 1 for every point moved (a hundredth for seconds), up to the right and down to the left. Each step applies at once, so whatever it changes moves live, and the whole drag is one undo step. The field never takes the keyboard.",
+      "pointer": "resize-horizontal"
+    },
+    {
+      "when": "Shift or Option while dragging",
+      "what": "Shift moves ten times as fast. Option moves a tenth as fast, in steps a tenth as large. Either can be pressed or let go in the middle of a drag.",
+      "pointer": "resize-horizontal"
+    },
+    {
+      "when": "The pointer while dragging",
+      "what": "The real pointer is hidden and held where the drag began, so it never meets the screen’s edge and the drag can go on as far as the number needs. Stand-in arrows follow the mouse and come back in from the opposite edge when they leave one. Letting go shows the real pointer where the stand-in is.",
+      "pointer": "resize-horizontal"
+    },
+    {
+      "when": "Dragging past a limit",
+      "what": "The value stops at the last number the field takes and stays there however far the drag goes. Dragging back moves it again at once, with no distance to make up first.",
+      "pointer": "resize-horizontal"
+    },
+    {
+      "when": "Up and Down while typing",
+      "what": "Up raises the value by 1 (a tenth for seconds) and Down lowers it; with Shift, by 8. Each press applies at once and is its own undo step.",
+      "pointer": "text"
+    },
+    {
+      "when": "Return",
+      "what": "Takes the value and leaves the field. The Focus look goes, nothing stays selected, and the next key pressed is a shortcut again. Return never leaves a field focused, wherever the field is.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Taking the value",
+      "what": "Return, Tab and a click away all take the typed value. A unit is never typed, as it stands fixed at the end, but typing one is accepted. A number outside the field’s limits takes the nearest it allows; with none, the old value stays and the system beeps. The field then shows what was taken. Leaving without changing the words changes nothing, so a rounded value is never rounded again.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Escape",
+      "what": "Puts back the value shown before typing and leaves the field, taking nothing.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Values that differ",
+      "what": "Standing for several things whose values differ, the field reads Mixed. A typed number is given to every one of them.",
+      "pointer": "resize-horizontal"
+    },
+    {
+      "when": "Disabled",
+      "what": "No hover, no drag and no keyboard. The pointer stays the arrow.",
+      "pointer": "arrow"
+    }
+  ],
+  "resizes": "Its width is its place’s: 100 is only the size it is drawn at.",
+  "parts": [
+    {
+      "name": "Field",
+      "options": [
+        {
+          "name": "Letters",
+          "kind": "words",
+          "what": "One or two letters that say what the value is.",
+          "default": "X"
+        },
+        {
+          "name": "Icon",
+          "kind": "icon",
+          "what": "An icon that says it instead."
+        },
+        {
+          "name": "Value",
+          "kind": "words",
+          "what": "The value.",
+          "default": "640"
+        },
+        {
+          "name": "Unit",
+          "kind": "words",
+          "what": "What it is counted in.",
+          "default": "px"
+        },
+        {
+          "name": "Has unit",
+          "kind": "on or off",
+          "what": "Shows the unit.",
+          "default": "on"
+        },
+        {
+          "name": "Identifier",
+          "kind": "choice",
+          "what": "What stands at the start.",
+          "values": ["Letters", "Icon", "None"],
+          "default": "Letters"
+        },
+        {
+          "name": "State",
+          "kind": "choice",
+          "what": "What is happening to it now.",
+          "values": ["Rest", "Hover", "Focus", "Empty", "Disabled", "Error"],
+          "default": "Rest"
+        }
+      ],
+      "layers": [
+        {
+          "name": "Itself",
+          "values": {
+            "width": 100,
+            "height": "size/control",
+            "layout": "row",
+            "gap": "space/2",
+            "padding": [
+              {"when": {"Identifier": ["Letters", "Icon"]}, "value": "0, space/8, 0, 0"},
+              {"when": {"Identifier": ["None"]}, "value": "0, space/8, 0, space/10"}
+            ],
+            "align": "start, centre",
+            "fill": [
+              {"when": {"State": ["Rest", "Hover", "Focus", "Empty", "Disabled"]}, "value": "fill/field"},
+              {"when": {"State": ["Error"]}, "value": "fill/field-danger"}
+            ],
+            "line": [
+              {"when": {"State": ["Rest", "Hover", "Empty", "Disabled"]}, "value": "border/field"},
+              {"when": {"State": ["Focus"]}, "value": "border/focus"},
+              {"when": {"State": ["Error"]}, "value": "ink/danger"}
+            ],
+            "line width": [
+              {"when": {"State": ["Rest", "Hover", "Empty", "Disabled"]}, "value": 0.5},
+              {"when": {"State": ["Focus", "Error"]}, "value": 1}
+            ],
+            "line sits": "inside",
+            "radius": "radius/control",
+            "clips": "yes",
+            "opacity": [
+              {"when": {"State": ["Rest", "Hover", "Focus", "Empty", "Error"]}, "value": "full"},
+              {"when": {"State": ["Disabled"]}, "value": "opacity/disabled"}
+            ]
+          }
+        },
+        {
+          "name": "Identifier",
+          "shown when": [
+            {
+              "Identifier": ["Letters", "Icon"]
+            }
+          ],
+          "values": {
+            "width": "size/control",
+            "height": "fill",
+            "layout": "row",
+            "align": "centre, centre"
+          }
+        },
+        {
+          "name": "Identifier > Letters",
+          "shown when": [
+            {
+              "Identifier": ["Letters"]
+            }
+          ],
+          "words from": "Letters",
+          "values": {
+            "width": "hug",
+            "height": "hug",
+            "text style": "text/label/m",
+            "colour": [
+              {"when": {"State": ["Rest", "Focus", "Empty", "Disabled", "Error"]}, "value": "ink/tertiary"},
+              {"when": {"State": ["Hover"]}, "value": "ink/secondary"}
+            ]
+          }
+        },
+        {
+          "name": "Value",
+          "words from": "Value",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "text style": "text/label/m",
+            "colour": [
+              {"when": {"State": ["Rest", "Hover", "Focus", "Disabled", "Error"]}, "value": "ink/primary"},
+              {"when": {"State": ["Empty"]}, "value": "ink/tertiary"}
+            ]
+          }
+        },
+        {
+          "name": "Unit",
+          "turned on by": "Has unit",
+          "words from": "Unit",
+          "values": {
+            "width": "hug",
+            "height": "hug",
+            "text style": "text/label/m",
+            "colour": "ink/tertiary"
+          }
+        },
+        {
+          "name": "Identifier > Icon",
+          "shown when": [
+            {
+              "Identifier": ["Icon"]
+            }
+          ],
+          "icon from": "Icon",
+          "values": {
+            "icon": "angle",
+            "size": 12,
+            "colour": [
+              {"when": {"State": ["Rest", "Focus", "Empty", "Disabled", "Error"]}, "value": "ink/tertiary"},
+              {"when": {"State": ["Hover"]}, "value": "ink/secondary"}
+            ],
+            "line width": 0.97
+          }
+        }
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "file": "options.png",
+      "title": "Options"
+    },
+    {
+      "file": "every-variant.png",
+      "title": "Every variant",
+      "note": "Each cell: Rest, Hover, Focus, Empty, Disabled, Error."
+    }
+  ]
+}

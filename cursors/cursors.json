@@ -1,157 +1,114 @@
 {
-  "drawn": 32,
-  "shownAt": 1.2,
-  "cursors": [
+  "size": 32,
+  "groups": [
     {
-      "file": "cursor-arrow.svg",
-      "name": "arrow",
-      "hotSpot": [
-        11.5,
-        11.5
+      "name": "Everywhere",
+      "cursors": [
+        {
+          "name": "arrow",
+          "use": "The pointer everywhere nothing else applies: panels, menus, buttons and the canvas.",
+          "hot spot": [11.5, 11.5]
+        },
+        {
+          "name": "text",
+          "use": "Over words that can be typed in: a text field, text area, search field or combo box, and a number field once it is being typed in.",
+          "hot spot": [16, 16]
+        },
+        {
+          "name": "hand",
+          "use": "Over a canvas that can be moved: while Space is held, or over a place that pans when dragged.",
+          "hot spot": [16, 16]
+        },
+        {
+          "name": "hand-grabbed",
+          "use": "While a canvas, a timeline or a ruler is being dragged to move it.",
+          "hot spot": [16, 16]
+        }
       ]
     },
     {
-      "file": "cursor-shape.svg",
-      "name": "crosshair",
-      "hotSpot": [
-        16,
-        16
+      "name": "Tools",
+      "cursors": [
+        {
+          "name": "shape",
+          "use": "A drawing tool over the canvas: a press and drag draws the shape.",
+          "hot spot": [16, 16]
+        },
+        {
+          "name": "pen",
+          "use": "The pen over empty canvas. The hot spot is the nib.",
+          "hot spot": [11, 10]
+        },
+        {
+          "name": "pen-add",
+          "use": "The pen over a line: a press adds a point there.",
+          "hot spot": [11, 10]
+        },
+        {
+          "name": "pen-move",
+          "use": "The pen over a point: a drag moves it.",
+          "hot spot": [11, 10]
+        },
+        {
+          "name": "pen-connect",
+          "use": "The pen over an open end it can join.",
+          "hot spot": [11, 10]
+        },
+        {
+          "name": "comment",
+          "use": "Placing a comment: a press drops a pin there.",
+          "hot spot": [12, 12]
+        }
       ]
     },
     {
-      "file": "cursor-text.svg",
-      "name": "text",
-      "hotSpot": [
-        16,
-        16
-      ]
-    },
-    {
-      "file": "cursor-comment.svg",
-      "name": "comment",
-      "hotSpot": [
-        12,
-        12
-      ]
-    },
-    {
-      "file": "cursor-hand.svg",
-      "name": "hand",
-      "hotSpot": [
-        16,
-        16
-      ]
-    },
-    {
-      "file": "cursor-hand-grabbed.svg",
-      "name": "handGrabbed",
-      "hotSpot": [
-        16,
-        16
-      ]
-    },
-    {
-      "file": "cursor-resize-horizontal.svg",
-      "name": "resizeHorizontal",
-      "hotSpot": [
-        16,
-        16
-      ]
-    },
-    {
-      "file": "cursor-resize-vertical.svg",
-      "name": "resizeVertical",
-      "hotSpot": [
-        16,
-        16
-      ]
-    },
-    {
-      "file": "cursor-resize-nwse.svg",
-      "name": "resizeNWSE",
-      "hotSpot": [
-        16,
-        16
-      ]
-    },
-    {
-      "file": "cursor-resize-nesw.svg",
-      "name": "resizeNESW",
-      "hotSpot": [
-        16,
-        16
-      ]
-    },
-    {
-      "file": "cursor-move-all.svg",
-      "name": "moveAll",
-      "hotSpot": [
-        16,
-        16
-      ]
-    },
-    {
-      "file": "cursor-rotate-top-left.svg",
-      "name": "rotateTopLeft",
-      "hotSpot": [
-        16,
-        16
-      ]
-    },
-    {
-      "file": "cursor-rotate-top-right.svg",
-      "name": "rotateTopRight",
-      "hotSpot": [
-        16,
-        16
-      ]
-    },
-    {
-      "file": "cursor-rotate-bottom-left.svg",
-      "name": "rotateBottomLeft",
-      "hotSpot": [
-        16,
-        16
-      ]
-    },
-    {
-      "file": "cursor-rotate-bottom-right.svg",
-      "name": "rotateBottomRight",
-      "hotSpot": [
-        16,
-        16
-      ]
-    },
-    {
-      "file": "cursor-pen.svg",
-      "name": "pen",
-      "hotSpot": [
-        11,
-        10
-      ]
-    },
-    {
-      "file": "cursor-pen-add.svg",
-      "name": "penAdd",
-      "hotSpot": [
-        11,
-        10
-      ]
-    },
-    {
-      "file": "cursor-pen-move.svg",
-      "name": "penMove",
-      "hotSpot": [
-        11,
-        10
-      ]
-    },
-    {
-      "file": "cursor-pen-connect.svg",
-      "name": "penConnect",
-      "hotSpot": [
-        11,
-        10
+      "name": "Handles",
+      "cursors": [
+        {
+          "name": "resize-horizontal",
+          "use": "Over a number field and all the time it is dragged; over an edge or handle that changes width.",
+          "hot spot": [16, 16]
+        },
+        {
+          "name": "resize-vertical",
+          "use": "Over an edge or handle that changes height, such as a panel’s top edge.",
+          "hot spot": [16, 16]
+        },
+        {
+          "name": "resize-nwse",
+          "use": "Over a corner handle running top left to bottom right, chosen by the corner’s direction on screen, so a turned object gets the right arrows.",
+          "hot spot": [16, 16]
+        },
+        {
+          "name": "resize-nesw",
+          "use": "Over a corner handle running top right to bottom left, chosen the same way.",
+          "hot spot": [16, 16]
+        },
+        {
+          "name": "rotate-top-left",
+          "use": "Just outside a top left corner, where a drag turns the object. Chosen by direction, as the resize arrows are.",
+          "hot spot": [16, 16]
+        },
+        {
+          "name": "rotate-top-right",
+          "use": "Just outside a top right corner, where a drag turns the object.",
+          "hot spot": [16, 16]
+        },
+        {
+          "name": "rotate-bottom-left",
+          "use": "Just outside a bottom left corner, where a drag turns the object.",
+          "hot spot": [16, 16]
+        },
+        {
+          "name": "rotate-bottom-right",
+          "use": "Just outside a bottom right corner, where a drag turns the object.",
+          "hot spot": [16, 16]
+        },
+        {
+          "name": "move-all",
+          "use": "Over a gradient’s ends, handle and stops, and while they are dragged.",
+          "hot spot": [16, 16]
+        }
       ]
     }
   ]

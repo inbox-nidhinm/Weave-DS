@@ -1,0 +1,145 @@
+{
+  "name": "Menu field",
+  "group": "Fields",
+  "summary": "Opens a menu of choices.",
+  "use": ["For one choice out of a list short enough to scan."],
+  "instead": ["For a long list, use a [Combo box](../combo-box/README.md), which narrows as it is typed in.", "For up to five choices worth seeing at once, use a [Segmented button](../segmented-button/README.md)."],
+  "anatomy": {
+    "picture": "anatomy.png",
+    "scale": "Three times the size.",
+    "notes": ["Chevron: 16, ink/secondary, 8 from the end. Shaded here.", "Value: Label M, ink/primary, 10 in.", "Field style: fill/field, 8 round, a 0.5 border/field line.", "Pill style: no fill, a 0.5 border/control line."],
+    "layers": [
+      [0, "Menu field"],
+      [1, "Value"],
+      [1, "Chevron"]
+    ]
+  },
+  "details": ["Its menu looks as the list of a [Combo box](../combo-box/README.md) does. The menu has no page of its own yet.", "Hover: fill/highlight, laid over the field’s own fill.", "Focus, and while its menu is open: a 1 point border/focus line.", "Disabled: the whole of it at opacity/disabled."],
+  "behaviour": [
+    {
+      "when": "Pointer over it",
+      "what": "The pointer stays the arrow: this is a control that is pressed, not typed in. The field takes its Hover look.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Press",
+      "what": "Opens its menu just under the field, at least as wide as it, with the value in use ticked. The field keeps its Focus look while the menu is open.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Choosing",
+      "what": "Rows light under the pointer. A click on one takes it, closes the menu and applies at once.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Keys",
+      "what": "With the field focused, Space, Return or Down opens the menu. Up and Down move the highlight, Return takes it, and a letter jumps to the first choice that starts with it.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Escape or a click outside",
+      "what": "Closes the menu and changes nothing.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Disabled",
+      "what": "No hover and no menu. The pointer stays the arrow.",
+      "pointer": "arrow"
+    }
+  ],
+  "resizes": "Its width is its place’s: 140 is only the size it is drawn at.",
+  "parts": [
+    {
+      "name": "Menu field",
+      "options": [
+        {
+          "name": "Value",
+          "kind": "words",
+          "what": "The choice in use.",
+          "default": "Option"
+        },
+        {
+          "name": "Style",
+          "kind": "choice",
+          "what": "Field, to stand among other fields. Pill, to stand on its own or among buttons.",
+          "values": ["Field", "Pill"],
+          "default": "Field"
+        },
+        {
+          "name": "State",
+          "kind": "choice",
+          "what": "What is happening to it now.",
+          "values": ["Default", "Hover", "Focus", "Disabled"],
+          "default": "Default"
+        }
+      ],
+      "layers": [
+        {
+          "name": "Itself",
+          "values": {
+            "width": 140,
+            "height": "size/control",
+            "layout": "row",
+            "gap": "space/6",
+            "padding": "0, space/8, 0, space/10",
+            "align": "start, centre",
+            "fill": [
+              {"when": {"Style": ["Field"], "State": ["Default", "Focus", "Disabled"]}, "value": "fill/field"},
+              {"when": {"Style": ["Field"], "State": ["Hover"]}, "value": "fill/field + fill/highlight"},
+              {"when": {"Style": ["Pill"], "State": ["Default", "Focus", "Disabled"]}, "value": "none"},
+              {"when": {"Style": ["Pill"], "State": ["Hover"]}, "value": "fill/highlight"}
+            ],
+            "line": [
+              {"when": {"Style": ["Field"], "State": ["Default", "Hover", "Disabled"]}, "value": "border/field"},
+              {"when": {"Style": ["Field", "Pill"], "State": ["Focus"]}, "value": "border/focus"},
+              {"when": {"Style": ["Pill"], "State": ["Default", "Hover", "Disabled"]}, "value": "border/control"}
+            ],
+            "line width": [
+              {"when": {"State": ["Default", "Hover", "Disabled"]}, "value": 0.5},
+              {"when": {"State": ["Focus"]}, "value": 1}
+            ],
+            "line sits": "inside",
+            "radius": [
+              {"when": {"Style": ["Field"]}, "value": "radius/control"},
+              {"when": {"Style": ["Pill"]}, "value": "radius/pill"}
+            ],
+            "opacity": [
+              {"when": {"State": ["Default", "Hover", "Focus"]}, "value": "full"},
+              {"when": {"State": ["Disabled"]}, "value": "opacity/disabled"}
+            ]
+          }
+        },
+        {
+          "name": "Value",
+          "words from": "Value",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "text style": "text/label/m",
+            "colour": "ink/primary"
+          }
+        },
+        {
+          "name": "Chevron",
+          "values": {
+            "icon": "chevron-down",
+            "size": 16,
+            "colour": "ink/secondary",
+            "line width": 1.3
+          }
+        }
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "file": "options.png",
+      "title": "Options"
+    },
+    {
+      "file": "every-variant.png",
+      "title": "Every variant",
+      "note": "Each cell: Default, Hover, Focus, Disabled."
+    }
+  ]
+}

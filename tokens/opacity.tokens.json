@@ -1,0 +1,14 @@
+{
+  "$description": "Weave: how strong a whole control is.",
+  "opacity": {
+    "$type": "number",
+    "disabled": {
+      "$value": 0.4,
+      "$description": "A control that cannot be used: the whole control."
+    },
+    "pressed": {
+      "$value": 0.7,
+      "$description": "A control held down: its hover look."
+    }
+  }
+}

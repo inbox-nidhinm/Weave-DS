@@ -1,0 +1,194 @@
+{
+  "name": "Tooltip",
+  "group": "Status and messages",
+  "summary": "Names a control when the pointer rests on it.",
+  "use": ["On every control with no name beside it: an icon button, a number field.", "With the control’s key after its name, where it has one: Export (⌘E)."],
+  "instead": ["It is not for help, errors or anything that has to be pressed. Help and errors go under a [Form field](../form-field/README.md).", "A control with its name beside it has none, unless it has a key to give."],
+  "anatomy": {
+    "picture": "anatomy.png",
+    "scale": "Three times the size.",
+    "notes": ["Tail, shaded: 10 wide and 5 high, always towards the control. 14 from the end in Start and End.", "Body: 24 high, radius/tooltip corners, surface/tooltip with a 0.5 border/hairline line.", "Padding: 8 at the sides, 5 above and below.", "Words: Label M, ink/on-accent. One or two words, then the key if there is one.", "The same dark in light and dark, with no shadow."],
+    "layers": [
+      [0, "Tooltip"],
+      [1, "Tail"],
+      [2, "Shape"],
+      [2, "Line"],
+      [1, "Body"],
+      [2, "Words"]
+    ]
+  },
+  "details": ["It stands 2 (space/2) from the control and at least 4 (space/4) inside the window.", "It is the same dark in light and dark, with no shadow."],
+  "behaviour": [
+    {
+      "when": "Pointer comes onto a control",
+      "what": "Nothing at first. After half a second (delay/tooltip) the tooltip fades in over 120 milliseconds (duration/quick). A pointer only passing over a control shows nothing.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Pointer leaves the control",
+      "what": "The tooltip goes at once, with no fade.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "On to the next control",
+      "what": "With one tooltip showing, the next control’s shows at once, with no wait and no fade, if the pointer reaches it within half a second. After longer than that, the wait starts again.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "A press, a key or a scroll",
+      "what": "The tooltip goes at once and stays away until the pointer has left the control and come back. Before it has shown, any of these stops it from coming. The next control then waits its own half second.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "A number field",
+      "what": "The pointer anywhere on the field shows its name, with the tail on the identifier. Pressing to type or drag puts it away, as any press does.",
+      "pointer": "resize-horizontal"
+    },
+    {
+      "when": "A control inside another",
+      "what": "Only one tooltip shows at a time: the one for the control the pointer came onto last. A field’s always comes before that of whatever it sits in.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Its words change",
+      "what": "If the name changes by itself while the tooltip shows, such as Pause to Play when the video ends, the new words show at once.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Near an edge",
+      "what": "It goes above the control when it would come nearer than 4 to the bottom of the window or the screen. At the sides it slides to stay 4 inside, and the tail keeps to the control, never nearer than 11 to the tooltip’s own end.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Pointer on the tooltip",
+      "what": "It takes no press and no hover. Both go through to whatever is under it.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Moving by keyboard",
+      "what": "Tab onto a control shows no tooltip. A screen reader reads its words out instead.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Leaving the window",
+      "what": "Going to another window or app, or closing the window, puts it away at once.",
+      "pointer": "arrow"
+    }
+  ],
+  "parts": [
+    {
+      "name": "Tooltip",
+      "options": [
+        {
+          "name": "Words",
+          "kind": "words",
+          "what": "What the control is, in one or two words, never an explanation.",
+          "default": "Width"
+        },
+        {
+          "name": "Side",
+          "kind": "choice",
+          "what": "Below the control, or above it when there is no room below.",
+          "values": ["Below", "Above"],
+          "default": "Below"
+        },
+        {
+          "name": "Align",
+          "kind": "choice",
+          "what": "Where the tail stands. Centre for most controls. Start for a field with a longer name, so tooltip and field start together. End for a control near the right edge.",
+          "values": ["Centre", "Start", "End"],
+          "default": "Centre"
+        }
+      ],
+      "layers": [
+        {
+          "name": "Itself",
+          "values": {
+            "width": "hug",
+            "height": "hug",
+            "layout": "column",
+            "align": [
+              {"when": {"Align": ["Centre"]}, "value": "start, centre"},
+              {"when": {"Align": ["Start"]}, "value": "start, start"},
+              {"when": {"Align": ["End"]}, "value": "start, end"}
+            ]
+          }
+        },
+        {
+          "name": "Tail",
+          "values": {
+            "width": "size/control",
+            "height": 5
+          }
+        },
+        {
+          "name": "Tail > Shape",
+          "values": {
+            "placed": [
+              {"when": {"Side": ["Below"]}, "value": "left 9, top 0.47"},
+              {"when": {"Side": ["Above"]}, "value": "left 9, top -1"}
+            ],
+            "width": 10,
+            "height": 5.53,
+            "fill": "surface/tooltip"
+          }
+        },
+        {
+          "name": "Tail > Line",
+          "values": {
+            "placed": [
+              {"when": {"Side": ["Below"]}, "value": "left 9.6, top 0.47"},
+              {"when": {"Side": ["Above"]}, "value": "left 9.6, top -0.25"}
+            ],
+            "width": 8.8,
+            "height": 4.78,
+            "line": "border/hairline",
+            "line width": 0.5,
+            "line sits": "centre"
+          }
+        },
+        {
+          "name": "Body",
+          "values": {
+            "width": "hug",
+            "height": "hug",
+            "layout": "row",
+            "padding": "space/5, space/8",
+            "align": "start, centre",
+            "fill": "surface/tooltip",
+            "line": "border/hairline",
+            "line width": 0.5,
+            "line sits": "inside",
+            "radius": "radius/tooltip"
+          }
+        },
+        {
+          "name": "Body > Words",
+          "words from": "Words",
+          "values": {
+            "width": "hug",
+            "height": "hug",
+            "text style": "text/label/m",
+            "colour": "ink/on-accent"
+          }
+        }
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "file": "options.png",
+      "title": "Options"
+    },
+    {
+      "file": "every-variant.png",
+      "title": "Every variant",
+      "note": "Each cell: Centre, Start, End."
+    },
+    {
+      "file": "on-a-control.png",
+      "title": "On a control",
+      "note": "Always 2 from the control."
+    }
+  ]
+}

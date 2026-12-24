@@ -1,0 +1,546 @@
+{
+  "$description": "Weave: two faces, and every text style as one token under text. lineHeight there is a multiple of the size, as the format asks; the same height in points is under type/line.",
+  "font": {
+    "display": {
+      "$type": "fontFamily",
+      "$value": ["AA Bridge Slab", "serif"],
+      "$description": "The display face, for titles and big numbers. It is in fonts/."
+    },
+    "interface": {
+      "$type": "fontFamily",
+      "$value": ["SF Pro", "SF Pro Text", "-apple-system", "Inter", "sans-serif"],
+      "$description": "Every word in the interface: SF Pro where the device has it, as Macs do, and Inter everywhere else. Inter is in fonts/."
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "display": {
+        "$value": 300,
+        "$description": "The display face’s weight."
+      },
+      "regular": {
+        "$value": 400,
+        "$description": "Running words and labels at rest."
+      },
+      "medium": {
+        "$value": 500,
+        "$description": "What is current."
+      },
+      "strong": {
+        "$value": 600,
+        "$description": "Titles, headings, filled buttons, emphasis."
+      }
+    }
+  },
+  "type": {
+    "$type": "dimension",
+    "size": {
+      "display-l": {
+        "$value": {
+          "value": 56,
+          "unit": "px"
+        }
+      },
+      "display-m": {
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        }
+      },
+      "display-s": {
+        "$value": {
+          "value": 34,
+          "unit": "px"
+        }
+      },
+      "headline-l": {
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        }
+      },
+      "headline-m": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "headline-s": {
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      },
+      "title-l": {
+        "$value": {
+          "value": 17,
+          "unit": "px"
+        }
+      },
+      "title-m": {
+        "$value": {
+          "value": 15,
+          "unit": "px"
+        }
+      },
+      "title-s": {
+        "$value": {
+          "value": 13,
+          "unit": "px"
+        }
+      },
+      "body-l": {
+        "$value": {
+          "value": 15,
+          "unit": "px"
+        }
+      },
+      "body-m": {
+        "$value": {
+          "value": 13,
+          "unit": "px"
+        }
+      },
+      "body-s": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "label-l": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "label-m": {
+        "$value": {
+          "value": 11,
+          "unit": "px"
+        }
+      },
+      "label-s": {
+        "$value": {
+          "value": 10,
+          "unit": "px"
+        }
+      }
+    },
+    "line": {
+      "display-l": {
+        "$value": {
+          "value": 62,
+          "unit": "px"
+        }
+      },
+      "display-m": {
+        "$value": {
+          "value": 50,
+          "unit": "px"
+        }
+      },
+      "display-s": {
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        }
+      },
+      "headline-l": {
+        "$value": {
+          "value": 34,
+          "unit": "px"
+        }
+      },
+      "headline-m": {
+        "$value": {
+          "value": 30,
+          "unit": "px"
+        }
+      },
+      "headline-s": {
+        "$value": {
+          "value": 26,
+          "unit": "px"
+        }
+      },
+      "title-l": {
+        "$value": {
+          "value": 22,
+          "unit": "px"
+        }
+      },
+      "title-m": {
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      },
+      "title-s": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "body-l": {
+        "$value": {
+          "value": 22,
+          "unit": "px"
+        }
+      },
+      "body-m": {
+        "$value": {
+          "value": 18,
+          "unit": "px"
+        }
+      },
+      "body-s": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "label-l": {
+        "$value": {
+          "value": 14,
+          "unit": "px"
+        }
+      },
+      "label-m": {
+        "$value": {
+          "value": 13,
+          "unit": "px"
+        }
+      },
+      "label-s": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      }
+    }
+  },
+  "text": {
+    "$type": "typography",
+    "display": {
+      "l": {
+        "$value": {
+          "fontFamily": "{font.display}",
+          "fontWeight": "{font.weight.display}",
+          "fontSize": "{type.size.display-l}",
+          "lineHeight": 1.1071,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "The one great title of a page, or a big number."
+      },
+      "m": {
+        "$value": {
+          "fontFamily": "{font.display}",
+          "fontWeight": "{font.weight.display}",
+          "fontSize": "{type.size.display-m}",
+          "lineHeight": 1.1364,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "A large title; the figure that leads a card."
+      },
+      "s": {
+        "$value": {
+          "fontFamily": "{font.display}",
+          "fontWeight": "{font.weight.display}",
+          "fontSize": "{type.size.display-s}",
+          "lineHeight": 1.1765,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "A title that opens a part of a page."
+      }
+    },
+    "headline": {
+      "l": {
+        "$value": {
+          "fontFamily": "{font.display}",
+          "fontWeight": "{font.weight.display}",
+          "fontSize": "{type.size.headline-l}",
+          "lineHeight": 1.2143,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "A page’s title."
+      },
+      "m": {
+        "$value": {
+          "fontFamily": "{font.display}",
+          "fontWeight": "{font.weight.display}",
+          "fontSize": "{type.size.headline-m}",
+          "lineHeight": 1.25,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "A section’s title; the title of a large surface."
+      },
+      "s": {
+        "$value": {
+          "fontFamily": "{font.display}",
+          "fontWeight": "{font.weight.display}",
+          "fontSize": "{type.size.headline-s}",
+          "lineHeight": 1.3,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "A card’s or a panel’s title, in the display face."
+      }
+    },
+    "title": {
+      "l": {
+        "$value": {
+          "fontFamily": "{font.interface}",
+          "fontWeight": "{font.weight.strong}",
+          "fontSize": "{type.size.title-l}",
+          "lineHeight": 1.2941,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "A page’s title in the interface face."
+      },
+      "m": {
+        "$value": {
+          "fontFamily": "{font.interface}",
+          "fontWeight": "{font.weight.strong}",
+          "fontSize": "{type.size.title-m}",
+          "lineHeight": 1.3333,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "A dialog’s, a sheet’s or a section’s title."
+      },
+      "s": {
+        "$value": {
+          "fontFamily": "{font.interface}",
+          "fontWeight": "{font.weight.strong}",
+          "fontSize": "{type.size.title-s}",
+          "lineHeight": 1.2308,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "The name of the thing in view, where room is tight."
+      }
+    },
+    "body": {
+      "l": {
+        "$value": {
+          "fontFamily": "{font.interface}",
+          "fontWeight": "{font.weight.regular}",
+          "fontSize": "{type.size.body-l}",
+          "lineHeight": 1.4667,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "An opening paragraph; words meant to be read first."
+      },
+      "l-strong": {
+        "$value": {
+          "fontFamily": "{font.interface}",
+          "fontWeight": "{font.weight.strong}",
+          "fontSize": "{type.size.body-l}",
+          "lineHeight": 1.4667,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Emphasis inside Body L."
+      },
+      "m": {
+        "$value": {
+          "fontFamily": "{font.interface}",
+          "fontWeight": "{font.weight.regular}",
+          "fontSize": "{type.size.body-m}",
+          "lineHeight": 1.3846,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Running words: notes, descriptions, messages."
+      },
+      "m-strong": {
+        "$value": {
+          "fontFamily": "{font.interface}",
+          "fontWeight": "{font.weight.strong}",
+          "fontSize": "{type.size.body-m}",
+          "lineHeight": 1.3846,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Emphasis inside Body M."
+      },
+      "s": {
+        "$value": {
+          "fontFamily": "{font.interface}",
+          "fontWeight": "{font.weight.regular}",
+          "fontSize": "{type.size.body-s}",
+          "lineHeight": 1.3333,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Running words where room is tight: a table, a side panel."
+      },
+      "s-strong": {
+        "$value": {
+          "fontFamily": "{font.interface}",
+          "fontWeight": "{font.weight.strong}",
+          "fontSize": "{type.size.body-s}",
+          "lineHeight": 1.3333,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Emphasis inside Body S."
+      }
+    },
+    "label": {
+      "l": {
+        "$value": {
+          "fontFamily": "{font.interface}",
+          "fontWeight": "{font.weight.regular}",
+          "fontSize": "{type.size.label-l}",
+          "lineHeight": 1.1667,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Controls and rows at a roomier size."
+      },
+      "l-medium": {
+        "$value": {
+          "fontFamily": "{font.interface}",
+          "fontWeight": "{font.weight.medium}",
+          "fontSize": "{type.size.label-l}",
+          "lineHeight": 1.1667,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "What is current, at the roomier size."
+      },
+      "l-strong": {
+        "$value": {
+          "fontFamily": "{font.interface}",
+          "fontWeight": "{font.weight.strong}",
+          "fontSize": "{type.size.label-l}",
+          "lineHeight": 1.1667,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Headings and filled buttons, at the roomier size."
+      },
+      "m": {
+        "$value": {
+          "fontFamily": "{font.interface}",
+          "fontWeight": "{font.weight.regular}",
+          "fontSize": "{type.size.label-m}",
+          "lineHeight": 1.1818,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Labels, values, menu rows; outline, soft and ghost buttons."
+      },
+      "m-medium": {
+        "$value": {
+          "fontFamily": "{font.interface}",
+          "fontWeight": "{font.weight.medium}",
+          "fontSize": "{type.size.label-m}",
+          "lineHeight": 1.1818,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "What is current in a list."
+      },
+      "m-strong": {
+        "$value": {
+          "fontFamily": "{font.interface}",
+          "fontWeight": "{font.weight.strong}",
+          "fontSize": "{type.size.label-m}",
+          "lineHeight": 1.1818,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Section headings, card titles, filled buttons."
+      },
+      "s": {
+        "$value": {
+          "fontFamily": "{font.interface}",
+          "fontWeight": "{font.weight.regular}",
+          "fontSize": "{type.size.label-s}",
+          "lineHeight": 1.2,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Small print: readouts, second lines, group labels, the help under a field."
+      },
+      "s-medium": {
+        "$value": {
+          "fontFamily": "{font.interface}",
+          "fontWeight": "{font.weight.medium}",
+          "fontSize": "{type.size.label-s}",
+          "lineHeight": 1.2,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "The count on a badge, the initial in a round."
+      },
+      "s-strong": {
+        "$value": {
+          "fontFamily": "{font.interface}",
+          "fontWeight": "{font.weight.strong}",
+          "fontSize": "{type.size.label-s}",
+          "lineHeight": 1.2,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "A small heading over a group."
+      }
+    }
+  }
+}

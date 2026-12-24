@@ -1,0 +1,433 @@
+{
+  "name": "Dialog",
+  "group": "Surfaces",
+  "summary": "A question or a short task that has to be dealt with before going back to the page.",
+  "use": ["Alert, for a question or bad news: Save changes?, Leave without saving?", "Form, for a short task: Rename, New folder, Invite people.", "Content, for reading or browsing: What’s new, terms, shortcuts."],
+  "instead": ["For a message that needs no answer, use a [Banner](../banner/README.md).", "For a panel that stays open beside the page, a dialog is the wrong part. Weave has no drawer yet."],
+  "anatomy": {
+    "picture": "anatomy.png",
+    "scale": "One and a half times the size.",
+    "notes": ["Frame: 480 wide (width/dialog-m), 16 round (radius/dialog), surface/elevated, solid, with the shadow/dialog shadow.", "Padding, shaded: 20 at every edge (space/20).", "Icon: 24, ink/secondary-strong; ink/danger on Danger. 12 above the title (space/12). Off by default; Has icon turns it on.", "Title: Title M, ink/primary.", "Description: Body M, ink/secondary, 6 under the title (space/6). On by default.", "Content: a place 16 under the header (space/16), for fields or reading. It shows at most 320 (height/dialog-body), then scrolls.", "Footer: 20 under the content. Buttons M, 8 apart (space/8), the main one last. Has check adds a checkbox at the left; Three adds a Link.", "Close: a Ghost icon button, 16 from the top and the right. Form and Content only; on by default."],
+    "layers": [
+      [0, "Dialog"],
+      [1, "Dialog Header"],
+      [2, "Icon"],
+      [2, "Heading"],
+      [3, "Title row"],
+      [4, "Title"],
+      [3, "Description"],
+      [1, "Dialog Body"],
+      [2, "Content"],
+      [3, "Field"],
+      [1, "Dialog Footer"],
+      [2, "Check"],
+      [2, "Quiet"],
+      [2, "Cancel"],
+      [2, "Main"],
+      [1, "Close"]
+    ]
+  },
+  "details": ["It stands over the page, which is dimmed with overlay/scrim.", "Its height follows what is inside. The middle shows at most 320 (height/dialog-body), then scrolls.", "Buttons stand at the right, the main one last. Name them by what they do, Save or Delete, never Yes or OK.", "Content has a line under the header and another above the foot."],
+  "parts": [
+    {
+      "name": "Dialog",
+      "options": [
+        {
+          "name": "Content",
+          "kind": "place",
+          "what": "What the middle holds: fields, or words to read."
+        },
+        {
+          "name": "Title",
+          "kind": "words",
+          "what": "The question, or the name of the task.",
+          "default": "Save changes to Launch film?"
+        },
+        {
+          "name": "Description",
+          "kind": "words",
+          "what": "One line under it.",
+          "default": "Your edits will be lost if you don’t save them."
+        },
+        {
+          "name": "Has icon",
+          "kind": "on or off",
+          "what": "Shows an icon above the title.",
+          "default": "off"
+        },
+        {
+          "name": "Has description",
+          "kind": "on or off",
+          "what": "Shows the line.",
+          "default": "on"
+        },
+        {
+          "name": "Has check",
+          "kind": "on or off",
+          "what": "Shows a checkbox at the foot’s left, such as Don’t ask again.",
+          "default": "off"
+        },
+        {
+          "name": "Has close",
+          "kind": "on or off",
+          "what": "Shows the close cross. Form and Content only.",
+          "default": "on"
+        },
+        {
+          "name": "Type",
+          "kind": "choice",
+          "what": "What it is for. An alert has no close cross, since it has to be answered.",
+          "values": ["Alert", "Form", "Content"],
+          "default": "Alert"
+        },
+        {
+          "name": "Tone",
+          "kind": "choice",
+          "what": "Danger is for what cannot be undone: the main button is a Danger button, and the icon turns ink/danger.",
+          "values": ["Default", "Danger"],
+          "default": "Default"
+        },
+        {
+          "name": "Size",
+          "kind": "choice",
+          "what": "384 wide for alerts, 480 for forms, 640 for reading.",
+          "values": ["S", "M", "L"],
+          "default": "S"
+        },
+        {
+          "name": "Actions",
+          "kind": "choice",
+          "what": "One is the main button. Two adds Cancel before it. Three adds a Link at the left as well, such as Don’t save.",
+          "values": ["Two", "One", "Three"],
+          "default": "Two"
+        }
+      ],
+      "layers": [
+        {
+          "name": "Itself",
+          "values": {
+            "width": [
+              {"when": {"Size": ["S"]}, "value": "width/dialog-s"},
+              {"when": {"Size": ["M"]}, "value": "width/dialog-m"},
+              {"when": {"Size": ["L"]}, "value": "width/dialog-l"}
+            ],
+            "height": "hug",
+            "layout": "column",
+            "align": "start, start",
+            "fill": "surface/elevated",
+            "radius": "radius/dialog",
+            "clips": "yes",
+            "shadow": "shadow/dialog"
+          }
+        },
+        {
+          "name": "Dialog Header",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "layout": "column",
+            "gap": "space/12",
+            "padding": [
+              {"when": {"Type": ["Alert", "Form"]}, "value": "space/20, space/20, 0, space/20"},
+              {"when": {"Type": ["Content"]}, "value": "space/20, space/20, space/16, space/20"}
+            ],
+            "align": "start, start"
+          }
+        },
+        {
+          "name": "Dialog Header > Icon",
+          "turned on by": "Has icon",
+          "values": {
+            "icon": [
+              {"when": {"Tone": ["Default"]}, "value": "info"},
+              {"when": {"Tone": ["Danger"]}, "value": "warning"}
+            ],
+            "size": 24,
+            "colour": [
+              {"when": {"Tone": ["Default"]}, "value": "ink/secondary-strong"},
+              {"when": {"Tone": ["Danger"]}, "value": "ink/danger"}
+            ]
+          }
+        },
+        {
+          "name": "Dialog Header > Heading",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "layout": "column",
+            "gap": "space/6",
+            "align": "start, start"
+          }
+        },
+        {
+          "name": "Dialog Header > Heading > Title row",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "layout": "row",
+            "align": "start, start",
+            "padding": [
+              {"when": {"Type": ["Alert"]}, "value": "none"},
+              {"when": {"Type": ["Form", "Content"]}, "value": "0, space/20, 0, 0"}
+            ]
+          }
+        },
+        {
+          "name": "Dialog Header > Heading > Title row > Title",
+          "words from": "Title",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "text style": "text/title/m",
+            "colour": "ink/primary"
+          }
+        },
+        {
+          "name": "Dialog Header > Heading > Description",
+          "turned on by": "Has description",
+          "words from": "Description",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "text style": "text/body/m",
+            "colour": "ink/secondary"
+          }
+        },
+        {
+          "name": "Dialog Footer",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "layout": "row",
+            "gap": "space/8",
+            "padding": [
+              {"when": {"Type": ["Alert", "Form"]}, "value": "space/20"},
+              {"when": {"Type": ["Content"]}, "value": "space/16, space/20, space/20, space/20"}
+            ],
+            "align": "start, centre"
+          }
+        },
+        {
+          "name": "Dialog Footer > Check",
+          "turned on by": "Has check",
+          "holds": "Checkbox",
+          "set to": {
+            "On": "No",
+            "State": "Default"
+          },
+          "values": {
+            "width": "hug",
+            "height": "size/panel-row"
+          }
+        },
+        {
+          "name": "Dialog Footer > Spacer",
+          "values": {
+            "width": "fill",
+            "height": 1,
+            "layout": "row",
+            "align": "start, start"
+          }
+        },
+        {
+          "name": "Dialog Footer > Cancel",
+          "shown when": [
+            {
+              "Actions": ["Two", "Three"]
+            }
+          ],
+          "holds": "Button",
+          "set to": {
+            "Kind": "Secondary dark",
+            "Size": "M",
+            "Shape": "Pill",
+            "State": "Default"
+          },
+          "values": {
+            "width": "hug",
+            "height": "size/button-m"
+          }
+        },
+        {
+          "name": "Dialog Footer > Main",
+          "holds": "Button",
+          "set to": {
+            "Kind": [
+              {"when": {"Tone": ["Default"]}, "value": "Primary dark"},
+              {"when": {"Tone": ["Danger"]}, "value": "Danger"}
+            ],
+            "Size": "M",
+            "Shape": "Pill",
+            "State": "Default"
+          },
+          "values": {
+            "width": "hug",
+            "height": "size/button-m"
+          }
+        },
+        {
+          "name": "Dialog Footer > Quiet",
+          "shown when": [
+            {
+              "Actions": ["Three"]
+            }
+          ],
+          "holds": "Button",
+          "set to": {
+            "Kind": "Link",
+            "Size": "M",
+            "Shape": "Pill",
+            "State": "Default"
+          },
+          "values": {
+            "width": "hug",
+            "height": "hug"
+          }
+        },
+        {
+          "name": "Dialog Body",
+          "shown when": [
+            {
+              "Type": ["Form", "Content"]
+            }
+          ],
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "most height": "height/dialog-body",
+            "layout": "column",
+            "padding": [
+              {"when": {"Type": ["Form"]}, "value": "space/16, space/20, 0, space/20"},
+              {"when": {"Type": ["Content"]}, "value": "space/16, space/20"}
+            ],
+            "align": "start, start",
+            "clips": "yes"
+          }
+        },
+        {
+          "name": "Dialog Body > Content",
+          "shown when": [
+            {
+              "Type": ["Form", "Content"]
+            }
+          ],
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "layout": "column",
+            "gap": [
+              {"when": {"Type": ["Form"]}, "value": "space/16"},
+              {"when": {"Type": ["Content"]}, "value": "space/12"}
+            ],
+            "align": "start, start",
+            "clips": "yes"
+          }
+        },
+        {
+          "name": "Dialog Body > Content > Field",
+          "shown when": [
+            {
+              "Type": ["Form"]
+            }
+          ],
+          "holds": "Form field",
+          "set to": {
+            "Layout": "Stacked",
+            "State": "Default"
+          },
+          "values": {
+            "width": "fill",
+            "height": "hug"
+          }
+        },
+        {
+          "name": "Close",
+          "shown when": [
+            {
+              "Type": ["Form", "Content"]
+            }
+          ],
+          "turned on by": "Has close",
+          "holds": "Button",
+          "set to": {
+            "Kind": "Ghost",
+            "Size": "S",
+            "Shape": "Pill",
+            "State": "Default"
+          },
+          "values": {
+            "placed": "right 16, top 16",
+            "width": "hug",
+            "height": "size/button-s"
+          }
+        },
+        {
+          "name": "Divider",
+          "shown when": [
+            {
+              "Type": ["Content"]
+            }
+          ],
+          "values": {
+            "width": "fill",
+            "height": "line/hairline",
+            "fill": "border/hairline"
+          }
+        },
+        {
+          "name": "Dialog Body > Content > Paragraph",
+          "shown when": [
+            {
+              "Type": ["Content"]
+            }
+          ],
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "text style": "text/body/m",
+            "colour": "ink/primary"
+          }
+        },
+        {
+          "name": "Divider 2",
+          "shown when": [
+            {
+              "Type": ["Content"]
+            }
+          ],
+          "values": {
+            "width": "fill",
+            "height": "line/hairline",
+            "fill": "border/hairline"
+          }
+        }
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "file": "dialog-in-place.png",
+      "title": "In place",
+      "note": "Over the page, dimmed."
+    },
+    {
+      "file": "options.png",
+      "title": "Options"
+    },
+    {
+      "file": "every-variant-alert.png",
+      "title": "Every variant, alert",
+      "note": "Size S. Each cell: Default, Danger."
+    },
+    {
+      "file": "every-variant-form.png",
+      "title": "Every variant, form",
+      "note": "Size M. Each cell: Default, Danger."
+    },
+    {
+      "file": "every-variant-content.png",
+      "title": "Every variant, content",
+      "note": "Size L. Each cell: Default, Danger."
+    }
+  ]
+}

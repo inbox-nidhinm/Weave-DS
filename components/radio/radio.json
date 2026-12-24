@@ -1,0 +1,129 @@
+{
+  "name": "Radio",
+  "group": "Selection controls",
+  "summary": "One choice out of a few, all of them in view.",
+  "use": ["For two to five choices in a form, each on its own row."],
+  "instead": ["For on or off, use a [Switch](../switch/README.md).", "For more than five choices, use a [Menu field](../menu-field/README.md)."],
+  "details": ["One in a group is always chosen, and choosing another takes the choice from it.", "Hover: the line turns ink/tertiary, a chosen circle takes fill/accent-hover, and the label turns ink/primary.", "Focus: a 1 point ring in border/focus, standing 2 outside the circle. The arrow keys then move the choice.", "Disabled: the whole of it at opacity/disabled."],
+  "parts": [
+    {
+      "name": "Radio",
+      "options": [
+        {
+          "name": "Label",
+          "kind": "words",
+          "what": "The words beside it.",
+          "default": "Option"
+        },
+        {
+          "name": "On",
+          "kind": "choice",
+          "what": "Whether it is the one chosen.",
+          "values": ["Yes", "No"],
+          "default": "Yes"
+        },
+        {
+          "name": "State",
+          "kind": "choice",
+          "what": "What is happening to it now.",
+          "values": ["Default", "Hover", "Focus", "Disabled"],
+          "default": "Default"
+        }
+      ],
+      "layers": [
+        {
+          "name": "Itself",
+          "values": {
+            "width": "hug",
+            "height": "size/panel-row",
+            "layout": "row",
+            "gap": "space/8",
+            "align": "start, centre",
+            "opacity": [
+              {"when": {"State": ["Default", "Hover", "Focus"]}, "value": "full"},
+              {"when": {"State": ["Disabled"]}, "value": "opacity/disabled"}
+            ]
+          }
+        },
+        {
+          "name": "Circle",
+          "values": {
+            "width": "size/checkbox",
+            "height": "size/checkbox",
+            "fill": [
+              {"when": {"On": ["Yes"], "State": ["Default", "Focus", "Disabled"]}, "value": "fill/accent"},
+              {"when": {"On": ["Yes"], "State": ["Hover"]}, "value": "fill/accent-hover"},
+              {"when": {"On": ["No"], "State": ["Default", "Hover", "Focus", "Disabled"]}, "value": "surface/elevated"}
+            ],
+            "radius": "radius/pill",
+            "line": [
+              {"when": {"On": ["Yes"], "State": ["Default", "Hover", "Focus", "Disabled"]}, "value": "none"},
+              {"when": {"On": ["No"], "State": ["Default", "Focus", "Disabled"]}, "value": "border/control"},
+              {"when": {"On": ["No"], "State": ["Hover"]}, "value": "ink/tertiary"}
+            ],
+            "line width": [
+              {"when": {"On": ["Yes"]}, "value": "none"},
+              {"when": {"On": ["No"]}, "value": 0.5}
+            ],
+            "line sits": [
+              {"when": {"On": ["Yes"]}, "value": "none"},
+              {"when": {"On": ["No"]}, "value": "inside"}
+            ]
+          }
+        },
+        {
+          "name": "Circle > Dot",
+          "shown when": [
+            {
+              "On": ["Yes"]
+            }
+          ],
+          "values": {
+            "placed": "centred across, centred down",
+            "width": 6,
+            "height": 6,
+            "fill": "fill/knob"
+          }
+        },
+        {
+          "name": "Label",
+          "words from": "Label",
+          "values": {
+            "width": "hug",
+            "height": "hug",
+            "text style": "text/label/m",
+            "colour": [
+              {"when": {"State": ["Default", "Focus", "Disabled"]}, "value": "ink/secondary"},
+              {"when": {"State": ["Hover"]}, "value": "ink/primary"}
+            ]
+          }
+        },
+        {
+          "name": "Circle > Focus ring",
+          "shown when": [
+            {
+              "State": ["Focus"]
+            }
+          ],
+          "values": {
+            "placed": "left -3, right -3, top -3, bottom -3",
+            "line": "border/focus",
+            "line width": 1,
+            "line sits": "inside",
+            "radius": "radius/pill"
+          }
+        }
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "file": "light.png",
+      "title": "In light"
+    },
+    {
+      "file": "dark.png",
+      "title": "In dark"
+    }
+  ]
+}

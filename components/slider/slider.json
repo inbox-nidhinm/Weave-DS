@@ -1,0 +1,109 @@
+{
+  "name": "Slider",
+  "group": "Selection controls",
+  "summary": "How much, by dragging.",
+  "use": ["For an amount judged by eye: strength, volume, quality."],
+  "instead": ["For an exact number, use a [Field](../field/README.md)."],
+  "details": ["The value is a pill that fills the track from the left, with a small grip near its end that says it drags.", "The readout stands at the right and turns control/text-on-fill once the fill reaches it.", "Focus: a 1 point ring in border/focus, standing 2 outside. The arrow keys then move the value.", "Disabled: the whole of it at opacity/disabled."],
+  "resizes": "Its width is its place’s: 208 is only the size it is drawn at. The fill is as wide as the value says; 110 is the example, 50%.",
+  "parts": [
+    {
+      "name": "Slider",
+      "options": [
+        {
+          "name": "Value",
+          "kind": "words",
+          "what": "The amount, as words.",
+          "default": "50%"
+        },
+        {
+          "name": "State",
+          "kind": "choice",
+          "what": "What is happening to it now.",
+          "values": ["Default", "Focus", "Disabled"],
+          "default": "Default"
+        }
+      ],
+      "layers": [
+        {
+          "name": "Itself",
+          "values": {
+            "width": 208,
+            "height": "size/track",
+            "fill": "surface/sunken",
+            "line": "border/control",
+            "line width": 0.5,
+            "line sits": "inside",
+            "radius": "radius/pill",
+            "clips": [
+              {"when": {"State": ["Default", "Disabled"]}, "value": "yes"},
+              {"when": {"State": ["Focus"]}, "value": "none"}
+            ],
+            "opacity": [
+              {"when": {"State": ["Default", "Focus"]}, "value": "full"},
+              {"when": {"State": ["Disabled"]}, "value": "opacity/disabled"}
+            ]
+          }
+        },
+        {
+          "name": "Fill",
+          "values": {
+            "placed": "left 2, top 2, bottom 2",
+            "width": "as far as the value says",
+            "fill": "fill/knob",
+            "radius": "radius/pill",
+            "clips": "yes",
+            "shadow": "shadow/knob"
+          }
+        },
+        {
+          "name": "Fill > Grip",
+          "values": {
+            "placed": "right 10, centred down",
+            "width": "size/grip-width",
+            "height": "size/grip-height",
+            "fill": "control/grip",
+            "radius": 1
+          }
+        },
+        {
+          "name": "Value",
+          "words from": "Value",
+          "values": {
+            "placed": "right 10, centred down",
+            "width": "hug",
+            "height": "hug",
+            "text style": "text/label/m",
+            "colour": "ink/secondary",
+            "text align": "right"
+          }
+        },
+        {
+          "name": "Focus ring",
+          "shown when": [
+            {
+              "State": ["Focus"]
+            }
+          ],
+          "values": {
+            "placed": "left -3, right -3, top -3, bottom -3",
+            "line": "border/focus",
+            "line width": 1,
+            "line sits": "inside",
+            "radius": "radius/pill"
+          }
+        }
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "file": "light.png",
+      "title": "In light"
+    },
+    {
+      "file": "dark.png",
+      "title": "In dark"
+    }
+  ]
+}

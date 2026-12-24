@@ -1,0 +1,236 @@
+{
+  "name": "Filter chip",
+  "group": "Chips",
+  "summary": "Turns on and off to narrow what a list shows, such as Videos or This week. Several can be on at once.",
+  "use": ["Over a list or a grid, a few of them in a row, each one a plain yes or no."],
+  "instead": ["For one choice out of a few, use a [Segmented button](../segmented-button/README.md).", "For a filter that opens a menu of choices, use a [Button](../button/README.md) with a chevron at its end.", "For a suggested reply or a small action, use an Outline [Button](../button/README.md). Weave has no chips for those."],
+  "anatomy": {
+    "picture": "anatomy.png",
+    "scale": "Three times the size.",
+    "notes": ["Frame: 28 high (size/chip-m), ends of radius/pill-s, 7 in at the ends (space/7); off, no fill and a 0.5 border/control line; on, fill/accent-highlight and no line.", "Tick, shaded: 14, ink/accent-strong, shown only when on, in place of the start icon (off by default; Has icon turns it on, Icon chooses it).", "Label: 5 either side of the words (space/5), so words stand 12 from an end with no icon and 5 from an icon.", "Words: Label M, ink/primary; on, Label M Medium, ink/accent-strong."],
+    "layers": [
+      [0, "Filter chip"],
+      [1, "Tick"],
+      [1, "Label"],
+      [2, "Words"]
+    ]
+  },
+  "details": ["On: a pale olive fill with no line, a tick at the start in place of the icon, and the words in the medium weight.", "Words stand 10, 12 and 14 in from an end with no icon, from S to L. An icon stands 6, 7 and 8 in, and 4, 5 and 6 from the words.", "Hover: fill/highlight, or fill/accent-highlight-hover when on.", "Pressed: the hover look at opacity/pressed.", "Focus: a 1 point ring in border/focus, standing 2 outside.", "Disabled: the whole of it at opacity/disabled."],
+  "parts": [
+    {
+      "name": "Filter chip",
+      "options": [
+        {
+          "name": "Label",
+          "kind": "words",
+          "what": "The words.",
+          "default": "Videos"
+        },
+        {
+          "name": "Has icon",
+          "kind": "on or off",
+          "what": "Shows an icon before the words while the chip is off.",
+          "default": "off"
+        },
+        {
+          "name": "Icon",
+          "kind": "icon",
+          "what": "Which icon that is."
+        },
+        {
+          "name": "Size",
+          "kind": "choice",
+          "what": "24, 28 and 32 high.",
+          "values": ["S", "M", "L"],
+          "default": "M"
+        },
+        {
+          "name": "Shape",
+          "kind": "choice",
+          "what": "Round ends, or corners of 6, 8 and 8.",
+          "values": ["Pill", "Rounded"],
+          "default": "Pill"
+        },
+        {
+          "name": "Selected",
+          "kind": "choice",
+          "what": "Whether the filter is on.",
+          "values": ["Off", "On"],
+          "default": "Off"
+        },
+        {
+          "name": "State",
+          "kind": "choice",
+          "what": "What is happening to it now.",
+          "values": ["Rest", "Hover", "Pressed", "Focus", "Disabled"],
+          "default": "Rest"
+        }
+      ],
+      "layers": [
+        {
+          "name": "Itself",
+          "values": {
+            "width": "hug",
+            "height": [
+              {"when": {"Size": ["S"]}, "value": "size/chip-s"},
+              {"when": {"Size": ["M"]}, "value": "size/chip-m"},
+              {"when": {"Size": ["L"]}, "value": "size/chip-l"}
+            ],
+            "layout": "row",
+            "padding": [
+              {"when": {"Size": ["S"]}, "value": "0, space/6"},
+              {"when": {"Size": ["M"]}, "value": "0, space/7"},
+              {"when": {"Size": ["L"]}, "value": "0, space/8"}
+            ],
+            "align": "start, centre",
+            "line": [
+              {"when": {"Selected": ["Off"]}, "value": "border/control"},
+              {"when": {"Selected": ["On"]}, "value": "none"}
+            ],
+            "line width": [
+              {"when": {"Selected": ["Off"]}, "value": 0.5},
+              {"when": {"Selected": ["On"]}, "value": "none"}
+            ],
+            "line sits": [
+              {"when": {"Selected": ["Off"]}, "value": "inside"},
+              {"when": {"Selected": ["On"]}, "value": "none"}
+            ],
+            "radius": [
+              {"when": {"Size": ["S"], "Shape": ["Pill"]}, "value": "radius/pill-xs"},
+              {"when": {"Size": ["S"], "Shape": ["Rounded"]}, "value": "radius/chip-s"},
+              {"when": {"Size": ["M"], "Shape": ["Pill"]}, "value": "radius/pill-s"},
+              {"when": {"Size": ["M"], "Shape": ["Rounded"]}, "value": "radius/chip-m"},
+              {"when": {"Size": ["L"], "Shape": ["Pill"]}, "value": "radius/pill-m"},
+              {"when": {"Size": ["L"], "Shape": ["Rounded"]}, "value": "radius/chip-l"}
+            ],
+            "fill": [
+              {"when": {"Selected": ["Off"], "State": ["Rest", "Focus", "Disabled"]}, "value": "none"},
+              {"when": {"Selected": ["Off"], "State": ["Hover", "Pressed"]}, "value": "fill/highlight"},
+              {"when": {"Selected": ["On"], "State": ["Rest", "Focus", "Disabled"]}, "value": "fill/accent-highlight"},
+              {"when": {"Selected": ["On"], "State": ["Hover", "Pressed"]}, "value": "fill/accent-highlight-hover"}
+            ],
+            "opacity": [
+              {"when": {"State": ["Rest", "Hover", "Focus"]}, "value": "full"},
+              {"when": {"State": ["Pressed"]}, "value": "opacity/pressed"},
+              {"when": {"State": ["Disabled"]}, "value": "opacity/disabled"}
+            ]
+          }
+        },
+        {
+          "name": "Start icon",
+          "shown when": [
+            {
+              "Selected": ["Off"]
+            }
+          ],
+          "turned on by": "Has icon",
+          "icon from": "Icon",
+          "values": {
+            "icon": "image",
+            "size": [
+              {"when": {"Size": ["S"]}, "value": 12},
+              {"when": {"Size": ["M"]}, "value": 14},
+              {"when": {"Size": ["L"]}, "value": 16}
+            ],
+            "colour": "ink/secondary-strong",
+            "line width": [
+              {"when": {"Size": ["S"]}, "value": 0.97},
+              {"when": {"Size": ["M"]}, "value": 1.14},
+              {"when": {"Size": ["L"]}, "value": 1.3}
+            ]
+          }
+        },
+        {
+          "name": "Label",
+          "values": {
+            "width": "hug",
+            "height": "hug",
+            "layout": "row",
+            "padding": [
+              {"when": {"Size": ["S"]}, "value": "0, space/4, space/1, space/4"},
+              {"when": {"Size": ["M"]}, "value": "0, space/5"},
+              {"when": {"Size": ["L"]}, "value": "0, space/6"}
+            ],
+            "align": "start, start",
+            "clips": "yes"
+          }
+        },
+        {
+          "name": "Label > Words",
+          "words from": "Label",
+          "values": {
+            "width": "hug",
+            "height": "hug",
+            "text style": [
+              {"when": {"Size": ["S"], "Selected": ["Off"]}, "value": "text/label/s"},
+              {"when": {"Size": ["S"], "Selected": ["On"]}, "value": "text/label/s-medium"},
+              {"when": {"Size": ["M", "L"], "Selected": ["Off"]}, "value": "text/label/m"},
+              {"when": {"Size": ["M", "L"], "Selected": ["On"]}, "value": "text/label/m-medium"}
+            ],
+            "colour": [
+              {"when": {"Selected": ["Off"]}, "value": "ink/primary"},
+              {"when": {"Selected": ["On"]}, "value": "ink/accent-strong"}
+            ]
+          }
+        },
+        {
+          "name": "Focus ring",
+          "shown when": [
+            {
+              "State": ["Focus"]
+            }
+          ],
+          "values": {
+            "placed": "left -3, right -3, top -3, bottom -3",
+            "line": "border/focus",
+            "line width": 1,
+            "line sits": "inside",
+            "radius": [
+              {"when": {"Size": ["S", "M", "L"], "Shape": ["Pill"]}, "value": "radius/pill"},
+              {"when": {"Size": ["S"], "Shape": ["Rounded"]}, "value": 9},
+              {"when": {"Size": ["M", "L"], "Shape": ["Rounded"]}, "value": 11}
+            ]
+          }
+        },
+        {
+          "name": "Tick",
+          "shown when": [
+            {
+              "Selected": ["On"]
+            }
+          ],
+          "values": {
+            "icon": "check",
+            "size": [
+              {"when": {"Size": ["S"]}, "value": 12},
+              {"when": {"Size": ["M"]}, "value": 14},
+              {"when": {"Size": ["L"]}, "value": 16}
+            ],
+            "colour": "ink/accent-strong",
+            "line width": [
+              {"when": {"Size": ["S"]}, "value": 0.97},
+              {"when": {"Size": ["M"]}, "value": 1.14},
+              {"when": {"Size": ["L"]}, "value": 1.3}
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "file": "options.png",
+      "title": "Options"
+    },
+    {
+      "file": "every-variant-pill.png",
+      "title": "Every variant, pill",
+      "note": "Each cell: S, M, L."
+    },
+    {
+      "file": "every-variant-rounded.png",
+      "title": "Every variant, rounded",
+      "note": "Each cell: S, M, L."
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "name": "Badge",
+  "group": "Status and messages",
+  "summary": "A small mark on another part: a count, a dot that says something is new, or a word beside text.",
+  "use": ["To count what is waiting: Number, which shows 99+ past 99.", "To say something is new without counting it: Dot.", "To name a state beside text, such as New or Beta: Word."],
+  "instead": ["For how a row in a table stands, use the Status dot in [Table](../table/README.md)."],
+  "details": ["A number badge is as wide as it is high at the least, and grows with its number.", "On an icon, it sits at the icon’s top right corner. Beside a label, it follows the words."],
+  "parts": [
+    {
+      "name": "Badge",
+      "options": [
+        {
+          "name": "Count",
+          "kind": "words",
+          "what": "The number shown, in the Number form.",
+          "default": "3"
+        },
+        {
+          "name": "Word",
+          "kind": "words",
+          "what": "The word shown, in the Word form.",
+          "default": "New"
+        },
+        {
+          "name": "Form",
+          "kind": "choice",
+          "what": "What kind of mark it is.",
+          "values": ["Number", "Dot", "Word"],
+          "default": "Number"
+        },
+        {
+          "name": "Tone",
+          "kind": "choice",
+          "what": "Notification for what is waiting for someone, Accent for news, Neutral for quiet counts.",
+          "values": ["Notification", "Accent", "Neutral"],
+          "default": "Notification"
+        }
+      ],
+      "layers": [
+        {
+          "name": "Itself",
+          "values": {
+            "width": [
+              {"when": {"Form": ["Number", "Word"]}, "value": "hug"},
+              {"when": {"Form": ["Dot"]}, "value": "size/badge-dot"}
+            ],
+            "height": [
+              {"when": {"Form": ["Number", "Word"]}, "value": "size/badge"},
+              {"when": {"Form": ["Dot"]}, "value": "size/badge-dot"}
+            ],
+            "least width": [
+              {"when": {"Form": ["Number", "Word"]}, "value": "size/badge"},
+              {"when": {"Form": ["Dot"]}, "value": "none"}
+            ],
+            "layout": [
+              {"when": {"Form": ["Number", "Word"]}, "value": "row"},
+              {"when": {"Form": ["Dot"]}, "value": "none"}
+            ],
+            "padding": [
+              {"when": {"Form": ["Number"]}, "value": "0, space/4, 1, space/4"},
+              {"when": {"Form": ["Dot"]}, "value": "none"},
+              {"when": {"Form": ["Word"]}, "value": "0, space/6, 1, space/6"}
+            ],
+            "align": [
+              {"when": {"Form": ["Number", "Word"]}, "value": "centre, centre"},
+              {"when": {"Form": ["Dot"]}, "value": "none"}
+            ],
+            "fill": [
+              {"when": {"Form": ["Number", "Dot"], "Tone": ["Notification"]}, "value": "fill/notification"},
+              {"when": {"Form": ["Number", "Dot"], "Tone": ["Accent"]}, "value": "fill/accent"},
+              {"when": {"Form": ["Number", "Dot"], "Tone": ["Neutral"]}, "value": "fill/neutral"},
+              {"when": {"Form": ["Word"], "Tone": ["Notification"]}, "value": "fill/notification-highlight"},
+              {"when": {"Form": ["Word"], "Tone": ["Accent"]}, "value": "fill/accent-highlight"},
+              {"when": {"Form": ["Word"], "Tone": ["Neutral"]}, "value": "fill/highlight-strong"}
+            ],
+            "radius": "radius/pill"
+          }
+        },
+        {
+          "name": "Count",
+          "shown when": [
+            {
+              "Form": ["Number"]
+            }
+          ],
+          "words from": "Count",
+          "values": {
+            "width": "hug",
+            "height": "hug",
+            "text style": "text/label/s-medium",
+            "colour": [
+              {"when": {"Tone": ["Notification"]}, "value": "ink/on-notification"},
+              {"when": {"Tone": ["Accent"]}, "value": "ink/on-accent"},
+              {"when": {"Tone": ["Neutral"]}, "value": "ink/primary"}
+            ],
+            "text align": "centre"
+          }
+        },
+        {
+          "name": "Word",
+          "shown when": [
+            {
+              "Form": ["Word"]
+            }
+          ],
+          "words from": "Word",
+          "values": {
+            "width": "hug",
+            "height": "hug",
+            "text style": "text/label/s-medium",
+            "colour": [
+              {"when": {"Tone": ["Notification"]}, "value": "ink/notification"},
+              {"when": {"Tone": ["Accent"]}, "value": "ink/accent-strong"},
+              {"when": {"Tone": ["Neutral"]}, "value": "ink/secondary-strong"}
+            ],
+            "text align": "centre"
+          }
+        }
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "file": "options.png",
+      "title": "Options"
+    },
+    {
+      "file": "every-variant.png",
+      "title": "Every variant",
+      "note": "Each cell: Notification, Accent, Neutral."
+    }
+  ]
+}

@@ -1,0 +1,614 @@
+{
+  "name": "Button group",
+  "group": "Buttons",
+  "summary": "Two to four buttons that belong together, in a row or a stack: spaced apart, or joined with a small gap.",
+  "use": ["Spaced, for actions that sit together: Cancel and Save.", "Joined, for actions of one kind on one thing: copy, link, delete."],
+  "instead": ["For a choice, where one stays chosen, use a [Segmented button](../segmented-button/README.md)."],
+  "anatomy": {
+    "picture": "anatomy.png",
+    "scale": "Twice the size.",
+    "notes": ["Gaps, shaded: joined buttons stand 2 apart. A spaced group keeps 8.", "Each part is a Button: change its kind, words and icons on the button itself.", "Joined: the corners where buttons meet are small; the two outer ends keep the shape.", "Row or Stack, two to four buttons, in any of the five sizes.", "Focus: in a joined group, the group’s Focus options show it, not the button’s own."],
+    "layers": [
+      [0, "Button group"],
+      [1, "Holder 1"],
+      [2, "Button 1"],
+      [1, "Holder 2"],
+      [2, "Button 2"],
+      [1, "Holder 3"],
+      [2, "Button 3"]
+    ]
+  },
+  "details": ["Each part is a [Button](../button/README.md). Its kind, words and icons are its own; the kinds in the values below are only examples.", "Joined: the corners where buttons meet are 4 round (radius/split), and the two outer ends keep the shape.", "In a joined group the focus ring follows each button’s own corners, standing 1 outside it so it fits the gap. In a spaced group it is the Button’s own ring."],
+  "parts": [
+    {
+      "name": "Button group",
+      "options": [
+        {
+          "name": "Focus first",
+          "kind": "on or off",
+          "what": "Shows the focus ring on the first button of a joined group.",
+          "default": "off"
+        },
+        {
+          "name": "Focus second",
+          "kind": "on or off",
+          "what": "The same, on the second.",
+          "default": "off"
+        },
+        {
+          "name": "Focus third",
+          "kind": "on or off",
+          "what": "The same, on the third.",
+          "default": "off"
+        },
+        {
+          "name": "Focus fourth",
+          "kind": "on or off",
+          "what": "The same, on the fourth.",
+          "default": "off"
+        },
+        {
+          "name": "Type",
+          "kind": "choice",
+          "what": "Spaced keeps a gap between the buttons. Joined sets them 2 apart with small corners where they meet.",
+          "values": ["Spaced", "Joined"],
+          "default": "Spaced"
+        },
+        {
+          "name": "Direction",
+          "kind": "choice",
+          "what": "Side by side, or one over another. In a stack every button takes the full width.",
+          "values": ["Row", "Stack"],
+          "default": "Row"
+        },
+        {
+          "name": "Size",
+          "kind": "choice",
+          "what": "The size of every button in it.",
+          "values": ["XS", "S", "M", "L", "XL"],
+          "default": "M"
+        },
+        {
+          "name": "Shape",
+          "kind": "choice",
+          "what": "The shape of every button in it.",
+          "values": ["Pill", "Rounded"],
+          "default": "Pill"
+        },
+        {
+          "name": "Buttons",
+          "kind": "choice",
+          "what": "How many.",
+          "values": ["2", "3", "4"],
+          "default": "2"
+        }
+      ],
+      "layers": [
+        {
+          "name": "Itself",
+          "values": {
+            "width": [
+              {"when": {"Direction": ["Row"], "Size": ["XS", "S", "M", "L", "XL"]}, "value": "hug"},
+              {"when": {"Direction": ["Stack"], "Size": ["XS"]}, "value": 160},
+              {"when": {"Direction": ["Stack"], "Size": ["S"]}, "value": 180},
+              {"when": {"Direction": ["Stack"], "Size": ["M"]}, "value": 200},
+              {"when": {"Direction": ["Stack"], "Size": ["L"]}, "value": 240},
+              {"when": {"Direction": ["Stack"], "Size": ["XL"]}, "value": 280}
+            ],
+            "height": "hug",
+            "layout": [
+              {"when": {"Direction": ["Row"]}, "value": "row"},
+              {"when": {"Direction": ["Stack"]}, "value": "column"}
+            ],
+            "gap": [
+              {"when": {"Type": ["Spaced"], "Size": ["XS"]}, "value": "space/6"},
+              {"when": {"Type": ["Spaced"], "Size": ["S", "M"]}, "value": "space/8"},
+              {"when": {"Type": ["Spaced"], "Size": ["L", "XL"]}, "value": "space/12"},
+              {"when": {"Type": ["Joined"], "Size": ["XS", "S", "M", "L", "XL"]}, "value": "space/2"}
+            ],
+            "align": "start, start"
+          }
+        },
+        {
+          "name": "Button 1",
+          "shown when": [
+            {
+              "Type": ["Spaced"]
+            }
+          ],
+          "holds": "Button",
+          "set to": {
+            "Kind": [
+              {"when": {"Direction": ["Row"]}, "value": "Outline"},
+              {"when": {"Direction": ["Stack"]}, "value": "Primary dark"}
+            ],
+            "Size": {
+              "same as": "Size"
+            },
+            "Shape": {
+              "same as": "Shape"
+            },
+            "State": "Default"
+          },
+          "values": {
+            "width": [
+              {"when": {"Direction": ["Row"]}, "value": "hug"},
+              {"when": {"Direction": ["Stack"]}, "value": "fill"}
+            ],
+            "height": [
+              {"when": {"Size": ["XS"]}, "value": "size/button-xs"},
+              {"when": {"Size": ["S"]}, "value": "size/button-s"},
+              {"when": {"Size": ["M"]}, "value": "size/button-m"},
+              {"when": {"Size": ["L"]}, "value": "size/button-l"},
+              {"when": {"Size": ["XL"]}, "value": "size/button-xl"}
+            ]
+          }
+        },
+        {
+          "name": "Button 2",
+          "shown when": [
+            {
+              "Type": ["Spaced"]
+            }
+          ],
+          "holds": "Button",
+          "set to": {
+            "Kind": [
+              {"when": {"Direction": ["Row"], "Buttons": ["2"]}, "value": "Primary dark"},
+              {"when": {"Direction": ["Row", "Stack"], "Buttons": ["3", "4"]}, "value": "Outline"},
+              {"when": {"Direction": ["Stack"], "Buttons": ["2"]}, "value": "Outline"}
+            ],
+            "Size": {
+              "same as": "Size"
+            },
+            "Shape": {
+              "same as": "Shape"
+            },
+            "State": "Default"
+          },
+          "values": {
+            "width": [
+              {"when": {"Direction": ["Row"]}, "value": "hug"},
+              {"when": {"Direction": ["Stack"]}, "value": "fill"}
+            ],
+            "height": [
+              {"when": {"Size": ["XS"]}, "value": "size/button-xs"},
+              {"when": {"Size": ["S"]}, "value": "size/button-s"},
+              {"when": {"Size": ["M"]}, "value": "size/button-m"},
+              {"when": {"Size": ["L"]}, "value": "size/button-l"},
+              {"when": {"Size": ["XL"]}, "value": "size/button-xl"}
+            ]
+          }
+        },
+        {
+          "name": "Button 3",
+          "shown when": [
+            {
+              "Type": ["Spaced"],
+              "Buttons": ["3", "4"]
+            }
+          ],
+          "holds": "Button",
+          "set to": {
+            "Kind": [
+              {"when": {"Direction": ["Row"], "Buttons": ["3"]}, "value": "Primary dark"},
+              {"when": {"Direction": ["Row", "Stack"], "Buttons": ["4"]}, "value": "Outline"},
+              {"when": {"Direction": ["Stack"], "Buttons": ["3"]}, "value": "Outline"}
+            ],
+            "Size": {
+              "same as": "Size"
+            },
+            "Shape": {
+              "same as": "Shape"
+            },
+            "State": "Default"
+          },
+          "values": {
+            "width": [
+              {"when": {"Direction": ["Row"]}, "value": "hug"},
+              {"when": {"Direction": ["Stack"]}, "value": "fill"}
+            ],
+            "height": [
+              {"when": {"Size": ["XS"]}, "value": "size/button-xs"},
+              {"when": {"Size": ["S"]}, "value": "size/button-s"},
+              {"when": {"Size": ["M"]}, "value": "size/button-m"},
+              {"when": {"Size": ["L"]}, "value": "size/button-l"},
+              {"when": {"Size": ["XL"]}, "value": "size/button-xl"}
+            ]
+          }
+        },
+        {
+          "name": "Button 4",
+          "shown when": [
+            {
+              "Type": ["Spaced"],
+              "Buttons": ["4"]
+            }
+          ],
+          "holds": "Button",
+          "set to": {
+            "Kind": [
+              {"when": {"Direction": ["Row"]}, "value": "Primary dark"},
+              {"when": {"Direction": ["Stack"]}, "value": "Outline"}
+            ],
+            "Size": {
+              "same as": "Size"
+            },
+            "Shape": {
+              "same as": "Shape"
+            },
+            "State": "Default"
+          },
+          "values": {
+            "width": [
+              {"when": {"Direction": ["Row"]}, "value": "hug"},
+              {"when": {"Direction": ["Stack"]}, "value": "fill"}
+            ],
+            "height": [
+              {"when": {"Size": ["XS"]}, "value": "size/button-xs"},
+              {"when": {"Size": ["S"]}, "value": "size/button-s"},
+              {"when": {"Size": ["M"]}, "value": "size/button-m"},
+              {"when": {"Size": ["L"]}, "value": "size/button-l"},
+              {"when": {"Size": ["XL"]}, "value": "size/button-xl"}
+            ]
+          }
+        },
+        {
+          "name": "Holder 1",
+          "shown when": [
+            {
+              "Type": ["Joined"]
+            }
+          ],
+          "values": {
+            "width": [
+              {"when": {"Direction": ["Row"]}, "value": "hug"},
+              {"when": {"Direction": ["Stack"]}, "value": "fill"}
+            ],
+            "height": "hug",
+            "layout": "row",
+            "align": "start, start"
+          }
+        },
+        {
+          "name": "Holder 1 > Button 1",
+          "shown when": [
+            {
+              "Type": ["Joined"]
+            }
+          ],
+          "holds": "Button",
+          "set to": {
+            "Kind": "Secondary dark",
+            "Size": {
+              "same as": "Size"
+            },
+            "Shape": {
+              "same as": "Shape"
+            },
+            "State": "Default"
+          },
+          "values": {
+            "width": [
+              {"when": {"Direction": ["Row"]}, "value": "hug"},
+              {"when": {"Direction": ["Stack"]}, "value": "fill"}
+            ],
+            "height": [
+              {"when": {"Size": ["XS"]}, "value": "size/button-xs"},
+              {"when": {"Size": ["S"]}, "value": "size/button-s"},
+              {"when": {"Size": ["M"]}, "value": "size/button-m"},
+              {"when": {"Size": ["L"]}, "value": "size/button-l"},
+              {"when": {"Size": ["XL"]}, "value": "size/button-xl"}
+            ]
+          }
+        },
+        {
+          "name": "Holder 1 > Focus ring",
+          "shown when": [
+            {
+              "Type": ["Joined"]
+            }
+          ],
+          "turned on by": "Focus first",
+          "values": {
+            "placed": "left -2, right -2, top -2, bottom -2",
+            "line": "border/focus",
+            "line width": 1,
+            "line sits": "inside",
+            "radius": [
+              {"when": {"Direction": ["Row"], "Size": ["XS"], "Shape": ["Pill"]}, "value": "14, 6, 6, 14"},
+              {"when": {"Direction": ["Row"], "Size": ["XS"], "Shape": ["Rounded"]}, "value": "8, 6, 6, 8"},
+              {"when": {"Direction": ["Row"], "Size": ["S"], "Shape": ["Pill"]}, "value": "16, 6, 6, 16"},
+              {"when": {"Direction": ["Row"], "Size": ["S", "M"], "Shape": ["Rounded"]}, "value": "10, 6, 6, 10"},
+              {"when": {"Direction": ["Row"], "Size": ["M"], "Shape": ["Pill"]}, "value": "18, 6, 6, 18"},
+              {"when": {"Direction": ["Row"], "Size": ["L"], "Shape": ["Pill"]}, "value": "22, 6, 6, 22"},
+              {"when": {"Direction": ["Row"], "Size": ["L"], "Shape": ["Rounded"]}, "value": "12, 6, 6, 12"},
+              {"when": {"Direction": ["Row"], "Size": ["XL"], "Shape": ["Pill"]}, "value": "26, 6, 6, 26"},
+              {"when": {"Direction": ["Row"], "Size": ["XL"], "Shape": ["Rounded"]}, "value": "14, 6, 6, 14"},
+              {"when": {"Direction": ["Stack"], "Size": ["XS"], "Shape": ["Pill"]}, "value": "14, 14, 6, 6"},
+              {"when": {"Direction": ["Stack"], "Size": ["XS"], "Shape": ["Rounded"]}, "value": "8, 8, 6, 6"},
+              {"when": {"Direction": ["Stack"], "Size": ["S"], "Shape": ["Pill"]}, "value": "16, 16, 6, 6"},
+              {"when": {"Direction": ["Stack"], "Size": ["S", "M"], "Shape": ["Rounded"]}, "value": "10, 10, 6, 6"},
+              {"when": {"Direction": ["Stack"], "Size": ["M"], "Shape": ["Pill"]}, "value": "18, 18, 6, 6"},
+              {"when": {"Direction": ["Stack"], "Size": ["L"], "Shape": ["Pill"]}, "value": "22, 22, 6, 6"},
+              {"when": {"Direction": ["Stack"], "Size": ["L"], "Shape": ["Rounded"]}, "value": "12, 12, 6, 6"},
+              {"when": {"Direction": ["Stack"], "Size": ["XL"], "Shape": ["Pill"]}, "value": "26, 26, 6, 6"},
+              {"when": {"Direction": ["Stack"], "Size": ["XL"], "Shape": ["Rounded"]}, "value": "14, 14, 6, 6"}
+            ]
+          }
+        },
+        {
+          "name": "Holder 2",
+          "shown when": [
+            {
+              "Type": ["Joined"]
+            }
+          ],
+          "values": {
+            "width": [
+              {"when": {"Direction": ["Row"]}, "value": "hug"},
+              {"when": {"Direction": ["Stack"]}, "value": "fill"}
+            ],
+            "height": "hug",
+            "layout": "row",
+            "align": "start, start"
+          }
+        },
+        {
+          "name": "Holder 2 > Button 2",
+          "shown when": [
+            {
+              "Type": ["Joined"]
+            }
+          ],
+          "holds": "Button",
+          "set to": {
+            "Kind": "Secondary dark",
+            "Size": {
+              "same as": "Size"
+            },
+            "Shape": {
+              "same as": "Shape"
+            },
+            "State": "Default"
+          },
+          "values": {
+            "width": [
+              {"when": {"Direction": ["Row"]}, "value": "hug"},
+              {"when": {"Direction": ["Stack"]}, "value": "fill"}
+            ],
+            "height": [
+              {"when": {"Size": ["XS"]}, "value": "size/button-xs"},
+              {"when": {"Size": ["S"]}, "value": "size/button-s"},
+              {"when": {"Size": ["M"]}, "value": "size/button-m"},
+              {"when": {"Size": ["L"]}, "value": "size/button-l"},
+              {"when": {"Size": ["XL"]}, "value": "size/button-xl"}
+            ]
+          }
+        },
+        {
+          "name": "Holder 2 > Focus ring",
+          "shown when": [
+            {
+              "Type": ["Joined"]
+            }
+          ],
+          "turned on by": "Focus second",
+          "values": {
+            "placed": "left -2, right -2, top -2, bottom -2",
+            "line": "border/focus",
+            "line width": 1,
+            "line sits": "inside",
+            "radius": [
+              {"when": {"Direction": ["Row"], "Size": ["XS"], "Shape": ["Pill"], "Buttons": ["2"]}, "value": "6, 14, 14, 6"},
+              {"when": {"Direction": ["Row", "Stack"], "Size": ["XS", "S", "M", "L", "XL"], "Shape": ["Pill", "Rounded"], "Buttons": ["3", "4"]}, "value": 6},
+              {"when": {"Direction": ["Row"], "Size": ["XS"], "Shape": ["Rounded"], "Buttons": ["2"]}, "value": "6, 8, 8, 6"},
+              {"when": {"Direction": ["Row"], "Size": ["S"], "Shape": ["Pill"], "Buttons": ["2"]}, "value": "6, 16, 16, 6"},
+              {"when": {"Direction": ["Row"], "Size": ["S", "M"], "Shape": ["Rounded"], "Buttons": ["2"]}, "value": "6, 10, 10, 6"},
+              {"when": {"Direction": ["Row"], "Size": ["M"], "Shape": ["Pill"], "Buttons": ["2"]}, "value": "6, 18, 18, 6"},
+              {"when": {"Direction": ["Row"], "Size": ["L"], "Shape": ["Pill"], "Buttons": ["2"]}, "value": "6, 22, 22, 6"},
+              {"when": {"Direction": ["Row"], "Size": ["L"], "Shape": ["Rounded"], "Buttons": ["2"]}, "value": "6, 12, 12, 6"},
+              {"when": {"Direction": ["Row"], "Size": ["XL"], "Shape": ["Pill"], "Buttons": ["2"]}, "value": "6, 26, 26, 6"},
+              {"when": {"Direction": ["Row"], "Size": ["XL"], "Shape": ["Rounded"], "Buttons": ["2"]}, "value": "6, 14, 14, 6"},
+              {"when": {"Direction": ["Stack"], "Size": ["XS"], "Shape": ["Pill"], "Buttons": ["2"]}, "value": "6, 6, 14, 14"},
+              {"when": {"Direction": ["Stack"], "Size": ["XS"], "Shape": ["Rounded"], "Buttons": ["2"]}, "value": "6, 6, 8, 8"},
+              {"when": {"Direction": ["Stack"], "Size": ["S"], "Shape": ["Pill"], "Buttons": ["2"]}, "value": "6, 6, 16, 16"},
+              {"when": {"Direction": ["Stack"], "Size": ["S", "M"], "Shape": ["Rounded"], "Buttons": ["2"]}, "value": "6, 6, 10, 10"},
+              {"when": {"Direction": ["Stack"], "Size": ["M"], "Shape": ["Pill"], "Buttons": ["2"]}, "value": "6, 6, 18, 18"},
+              {"when": {"Direction": ["Stack"], "Size": ["L"], "Shape": ["Pill"], "Buttons": ["2"]}, "value": "6, 6, 22, 22"},
+              {"when": {"Direction": ["Stack"], "Size": ["L"], "Shape": ["Rounded"], "Buttons": ["2"]}, "value": "6, 6, 12, 12"},
+              {"when": {"Direction": ["Stack"], "Size": ["XL"], "Shape": ["Pill"], "Buttons": ["2"]}, "value": "6, 6, 26, 26"},
+              {"when": {"Direction": ["Stack"], "Size": ["XL"], "Shape": ["Rounded"], "Buttons": ["2"]}, "value": "6, 6, 14, 14"}
+            ]
+          }
+        },
+        {
+          "name": "Holder 3",
+          "shown when": [
+            {
+              "Type": ["Joined"],
+              "Buttons": ["3", "4"]
+            }
+          ],
+          "values": {
+            "width": [
+              {"when": {"Direction": ["Row"]}, "value": "hug"},
+              {"when": {"Direction": ["Stack"]}, "value": "fill"}
+            ],
+            "height": "hug",
+            "layout": "row",
+            "align": "start, start"
+          }
+        },
+        {
+          "name": "Holder 3 > Button 3",
+          "shown when": [
+            {
+              "Type": ["Joined"],
+              "Buttons": ["3", "4"]
+            }
+          ],
+          "holds": "Button",
+          "set to": {
+            "Kind": "Secondary dark",
+            "Size": {
+              "same as": "Size"
+            },
+            "Shape": {
+              "same as": "Shape"
+            },
+            "State": "Default"
+          },
+          "values": {
+            "width": [
+              {"when": {"Direction": ["Row"]}, "value": "hug"},
+              {"when": {"Direction": ["Stack"]}, "value": "fill"}
+            ],
+            "height": [
+              {"when": {"Size": ["XS"]}, "value": "size/button-xs"},
+              {"when": {"Size": ["S"]}, "value": "size/button-s"},
+              {"when": {"Size": ["M"]}, "value": "size/button-m"},
+              {"when": {"Size": ["L"]}, "value": "size/button-l"},
+              {"when": {"Size": ["XL"]}, "value": "size/button-xl"}
+            ]
+          }
+        },
+        {
+          "name": "Holder 3 > Focus ring",
+          "shown when": [
+            {
+              "Type": ["Joined"],
+              "Buttons": ["3", "4"]
+            }
+          ],
+          "turned on by": "Focus third",
+          "values": {
+            "placed": "left -2, right -2, top -2, bottom -2",
+            "line": "border/focus",
+            "line width": 1,
+            "line sits": "inside",
+            "radius": [
+              {"when": {"Direction": ["Row"], "Size": ["XS"], "Shape": ["Pill"], "Buttons": ["3"]}, "value": "6, 14, 14, 6"},
+              {"when": {"Direction": ["Row", "Stack"], "Size": ["XS", "S", "M", "L", "XL"], "Shape": ["Pill", "Rounded"], "Buttons": ["4"]}, "value": 6},
+              {"when": {"Direction": ["Row"], "Size": ["XS"], "Shape": ["Rounded"], "Buttons": ["3"]}, "value": "6, 8, 8, 6"},
+              {"when": {"Direction": ["Row"], "Size": ["S"], "Shape": ["Pill"], "Buttons": ["3"]}, "value": "6, 16, 16, 6"},
+              {"when": {"Direction": ["Row"], "Size": ["S", "M"], "Shape": ["Rounded"], "Buttons": ["3"]}, "value": "6, 10, 10, 6"},
+              {"when": {"Direction": ["Row"], "Size": ["M"], "Shape": ["Pill"], "Buttons": ["3"]}, "value": "6, 18, 18, 6"},
+              {"when": {"Direction": ["Row"], "Size": ["L"], "Shape": ["Pill"], "Buttons": ["3"]}, "value": "6, 22, 22, 6"},
+              {"when": {"Direction": ["Row"], "Size": ["L"], "Shape": ["Rounded"], "Buttons": ["3"]}, "value": "6, 12, 12, 6"},
+              {"when": {"Direction": ["Row"], "Size": ["XL"], "Shape": ["Pill"], "Buttons": ["3"]}, "value": "6, 26, 26, 6"},
+              {"when": {"Direction": ["Row"], "Size": ["XL"], "Shape": ["Rounded"], "Buttons": ["3"]}, "value": "6, 14, 14, 6"},
+              {"when": {"Direction": ["Stack"], "Size": ["XS"], "Shape": ["Pill"], "Buttons": ["3"]}, "value": "6, 6, 14, 14"},
+              {"when": {"Direction": ["Stack"], "Size": ["XS"], "Shape": ["Rounded"], "Buttons": ["3"]}, "value": "6, 6, 8, 8"},
+              {"when": {"Direction": ["Stack"], "Size": ["S"], "Shape": ["Pill"], "Buttons": ["3"]}, "value": "6, 6, 16, 16"},
+              {"when": {"Direction": ["Stack"], "Size": ["S", "M"], "Shape": ["Rounded"], "Buttons": ["3"]}, "value": "6, 6, 10, 10"},
+              {"when": {"Direction": ["Stack"], "Size": ["M"], "Shape": ["Pill"], "Buttons": ["3"]}, "value": "6, 6, 18, 18"},
+              {"when": {"Direction": ["Stack"], "Size": ["L"], "Shape": ["Pill"], "Buttons": ["3"]}, "value": "6, 6, 22, 22"},
+              {"when": {"Direction": ["Stack"], "Size": ["L"], "Shape": ["Rounded"], "Buttons": ["3"]}, "value": "6, 6, 12, 12"},
+              {"when": {"Direction": ["Stack"], "Size": ["XL"], "Shape": ["Pill"], "Buttons": ["3"]}, "value": "6, 6, 26, 26"},
+              {"when": {"Direction": ["Stack"], "Size": ["XL"], "Shape": ["Rounded"], "Buttons": ["3"]}, "value": "6, 6, 14, 14"}
+            ]
+          }
+        },
+        {
+          "name": "Holder 4",
+          "shown when": [
+            {
+              "Type": ["Joined"],
+              "Buttons": ["4"]
+            }
+          ],
+          "values": {
+            "width": [
+              {"when": {"Direction": ["Row"]}, "value": "hug"},
+              {"when": {"Direction": ["Stack"]}, "value": "fill"}
+            ],
+            "height": "hug",
+            "layout": "row",
+            "align": "start, start"
+          }
+        },
+        {
+          "name": "Holder 4 > Button 4",
+          "shown when": [
+            {
+              "Type": ["Joined"],
+              "Buttons": ["4"]
+            }
+          ],
+          "holds": "Button",
+          "set to": {
+            "Kind": "Secondary dark",
+            "Size": {
+              "same as": "Size"
+            },
+            "Shape": {
+              "same as": "Shape"
+            },
+            "State": "Default"
+          },
+          "values": {
+            "width": [
+              {"when": {"Direction": ["Row"]}, "value": "hug"},
+              {"when": {"Direction": ["Stack"]}, "value": "fill"}
+            ],
+            "height": [
+              {"when": {"Size": ["XS"]}, "value": "size/button-xs"},
+              {"when": {"Size": ["S"]}, "value": "size/button-s"},
+              {"when": {"Size": ["M"]}, "value": "size/button-m"},
+              {"when": {"Size": ["L"]}, "value": "size/button-l"},
+              {"when": {"Size": ["XL"]}, "value": "size/button-xl"}
+            ]
+          }
+        },
+        {
+          "name": "Holder 4 > Focus ring",
+          "shown when": [
+            {
+              "Type": ["Joined"],
+              "Buttons": ["4"]
+            }
+          ],
+          "turned on by": "Focus fourth",
+          "values": {
+            "placed": "left -2, right -2, top -2, bottom -2",
+            "line": "border/focus",
+            "line width": 1,
+            "line sits": "inside",
+            "radius": [
+              {"when": {"Direction": ["Row"], "Size": ["XS"], "Shape": ["Pill"]}, "value": "6, 14, 14, 6"},
+              {"when": {"Direction": ["Row"], "Size": ["XS"], "Shape": ["Rounded"]}, "value": "6, 8, 8, 6"},
+              {"when": {"Direction": ["Row"], "Size": ["S"], "Shape": ["Pill"]}, "value": "6, 16, 16, 6"},
+              {"when": {"Direction": ["Row"], "Size": ["S", "M"], "Shape": ["Rounded"]}, "value": "6, 10, 10, 6"},
+              {"when": {"Direction": ["Row"], "Size": ["M"], "Shape": ["Pill"]}, "value": "6, 18, 18, 6"},
+              {"when": {"Direction": ["Row"], "Size": ["L"], "Shape": ["Pill"]}, "value": "6, 22, 22, 6"},
+              {"when": {"Direction": ["Row"], "Size": ["L"], "Shape": ["Rounded"]}, "value": "6, 12, 12, 6"},
+              {"when": {"Direction": ["Row"], "Size": ["XL"], "Shape": ["Pill"]}, "value": "6, 26, 26, 6"},
+              {"when": {"Direction": ["Row"], "Size": ["XL"], "Shape": ["Rounded"]}, "value": "6, 14, 14, 6"},
+              {"when": {"Direction": ["Stack"], "Size": ["XS"], "Shape": ["Pill"]}, "value": "6, 6, 14, 14"},
+              {"when": {"Direction": ["Stack"], "Size": ["XS"], "Shape": ["Rounded"]}, "value": "6, 6, 8, 8"},
+              {"when": {"Direction": ["Stack"], "Size": ["S"], "Shape": ["Pill"]}, "value": "6, 6, 16, 16"},
+              {"when": {"Direction": ["Stack"], "Size": ["S", "M"], "Shape": ["Rounded"]}, "value": "6, 6, 10, 10"},
+              {"when": {"Direction": ["Stack"], "Size": ["M"], "Shape": ["Pill"]}, "value": "6, 6, 18, 18"},
+              {"when": {"Direction": ["Stack"], "Size": ["L"], "Shape": ["Pill"]}, "value": "6, 6, 22, 22"},
+              {"when": {"Direction": ["Stack"], "Size": ["L"], "Shape": ["Rounded"]}, "value": "6, 6, 12, 12"},
+              {"when": {"Direction": ["Stack"], "Size": ["XL"], "Shape": ["Pill"]}, "value": "6, 6, 26, 26"},
+              {"when": {"Direction": ["Stack"], "Size": ["XL"], "Shape": ["Rounded"]}, "value": "6, 6, 14, 14"}
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "file": "options.png",
+      "title": "Options"
+    },
+    {
+      "file": "every-variant.png",
+      "title": "Every variant",
+      "note": "Each cell: two, three and four buttons."
+    }
+  ]
+}

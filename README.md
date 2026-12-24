@@ -1,66 +1,65 @@
 # Weave Design System
 
-A design system for apps, in light and dark: colours, type, sizes, components, icons and cursors, as plain files.
+The colours, type, sizes and components for desktop software: calm, warm and dense enough to work in all day, in light and in dark.
 
-It stands on its own. Any app can take it up, and none is its source.
-
-The same system is drawn in Figma, in the Weave DS file. The names and values there match the ones here; change the two together.
+![A dialog over a page, in light and in dark](components/dialog/dialog-in-place.png)
 
 ## What is here
 
 | Folder | What it holds |
-|---|---|
-| `tokens/colours.json` | Every colour, with its light and dark value |
-| `tokens/sizes.json` | Heights, widths and line weights |
-| `tokens/radii.json` | Corner radii |
-| `tokens/spacing.json` | The spacing scale and the named gaps |
-| `tokens/type.json` | The two fonts and every text style |
-| `tokens/effects.json` | The four shadows |
-| `tokens/tokens.css` | The colours, sizes, radii and gaps as CSS variables, for web pages |
-| `components/` | Every component: a picture, its states and the tokens it uses. Start at its `README.md` |
-| `icons/` | The icons as SVGs, in groups, listed in `index.json` |
-| `cursors/` | The pointers as SVGs, with their hot spots in `cursors.json` |
-| `fonts/` | AA Bridge Slab, the display face, with its licence |
-| `textures/` | The grain |
+| --- | --- |
+| [`components/`](components/README.md) | One folder for each component: what it is for, its options, how it behaves, every value, and pictures |
+| [`tokens/`](tokens/README.md) | Every colour, size, letter size, shadow and timing, by name |
+| [`icons/`](icons/README.md) | The icons, as SVG |
+| [`cursors/`](cursors/README.md) | The pointers, as SVG, with where each one presses |
+| [`fonts/`](fonts/README.md) | The faces, with their licences |
+| [`tools/`](tools/build.py) | The one script that checks everything and writes the pages |
 
-## Names
+The version is in [`VERSION`](VERSION), and [what changed in each](CHANGELOG.md) is beside it.
 
-A token is named role/name, as its variable is in Figma: `fill/highlight`. In CSS it is `--fill-highlight`.
+## How to use it
 
-Text and shadow styles are `Weave/Name`. Components are `Weave / Name` in Figma, and plain names here.
+**To read it**, start with [the components](components/README.md). Every page stands alone, and its pictures are beside it.
 
-## Rules
+**To build with it on the web**, copy `tokens/` and `fonts/` side by side and add `tokens/tokens.css` to the page. Then use the names:
 
-1. Every colour has a light and a dark value. Nothing picks one by hand.
-2. Lines are half a point, never one. Focus is a one point ring in `ink/accent`.
-3. Fields and menu items are 28 high and 8 round. Buttons are pills, 32 high. List rows are 32.
-4. A field says what it is with an icon or at most two letters, never a word, in a square at its start, so every value in a column starts at the same point. Its tooltip is its name, in one or two words, never an explanation.
-5. Interface type is SF Pro at the sizes in `type.json`. Titles are AA Bridge Slab Light on 130% leading.
-6. Icons are Hugeicons, stroke rounded, drawn on a 24 grid and shown at 16 with a 1.3 line.
-7. Nothing writes a bare value. A value that is missing becomes a token first.
+```css
+.button {
+  height: var(--size-button-m);
+  border-radius: var(--radius-pill);
+  background: var(--fill-primary);
+  color: var(--ink-primary-inverse);
+  font: var(--text-label-m-strong);
+}
+```
 
-## Using it
+It follows the device’s light or dark. To hold one, set `data-theme="light"` or `data-theme="dark"` on the page or on any part of it.
 
-On a web page, link `tokens/tokens.css`. It follows the device's appearance; set `data-theme="light"` or `data-theme="dark"` on the page to hold one.
+**To build with it anywhere else**, read the `.tokens.json` files, which follow the Design Tokens Community Group’s format, and the `.json` file beside each component, which holds the same values as its page.
 
-Anywhere else, read the JSON files. Each token is one entry with its name, its value and a short note.
+## The rules
+
+- Every colour has a value for light and one for dark. A part is not done until it is right in both.
+- No part writes a bare colour: it names a token. Sizes, gaps and corners do the same, but for a few small ones given as plain numbers.
+- Colour means something: olive is what is chosen or matters most, red is what cannot be undone or has failed. Everything else is grey.
+- One Primary button in a view.
+- Ordinary lines are half a point, never one. The one-point line is for focus and errors.
+- The keyboard’s place always shows, as a ring or a line in `border/focus`.
+- A part says what it is with an icon, one or two letters or a word. Anything longer goes in a tooltip.
+- Nothing explains itself in small print on the screen. States are shown.
 
 ## Changing it
 
-The JSON files in `tokens/` and `components/components.json` are the source. Change them by hand, then run
+The JSON files are the source, and the pages are made from them:
 
 ```bash
 python3 tools/build.py
 ```
 
-It checks that everything agrees (every component cites tokens and styles that exist) and makes `tokens/tokens.css`, `components/README.md` and `icons/index.json` again.
+It needs Python 3 and nothing else. It writes the pages and `tokens.css`, and stops with a list if anything is out of step: a token that does not exist, a picture that is missing, an option with two values.
 
-The components' pictures are cut from the Figma boards. Export each component page's board as a PNG, named as the page is in small letters with hyphens, then
+Every commit raises `VERSION` by one and adds an entry to `CHANGELOG.md`.
 
-```bash
-swift tools/crop-pictures.swift "/folder/of/boards"
-```
+## Licences
 
-## Credits
-
-Icons are from [Hugeicons](https://hugeicons.com), the free set, under the MIT licence. AA Bridge Slab is under the SIL Open Font Licence, in `fonts/`.
+The two faces are under the SIL Open Font License, and the icons, from Hugeicons, under the MIT licence. Each licence is in the folder it covers.

@@ -1,0 +1,183 @@
+{
+  "name": "Search field",
+  "group": "Fields",
+  "summary": "Finds things as it is typed in.",
+  "use": ["Over a list, a menu or a library, narrowing it with every letter."],
+  "instead": ["For choosing one thing from a list and keeping it, use a [Combo box](../combo-box/README.md)."],
+  "anatomy": {
+    "picture": "anatomy.png",
+    "scale": "Three times the size.",
+    "notes": ["Identifier: the search icon, 12, in a square as wide as the field is high. Shaded here.", "Words: Label M, 2 after the square. Empty, it says Search in ink/tertiary.", "Clear: a 13 cross in ink/secondary, 8 from the end, only while there are words."],
+    "layers": [
+      [0, "Search field"],
+      [1, "Identifier"],
+      [2, "Icon"],
+      [1, "Value"],
+      [1, "Clear"]
+    ]
+  },
+  "details": ["The search icon stands in a square as wide as the field is high, as the letters do in a [Field](../field/README.md).", "With words in it, a cross at the end clears them. Escape clears them too.", "Hover: the search icon turns ink/secondary.", "Focus: its own line turns to a 1 point border/focus line.", "Disabled: the whole of it at opacity/disabled."],
+  "behaviour": [
+    {
+      "when": "Pointer over it",
+      "what": "The pointer is the text cursor over the field. Under the pointer the search icon turns ink/secondary.",
+      "pointer": "text"
+    },
+    {
+      "when": "Click",
+      "what": "The field takes the keyboard in its Focus look, with any words in it selected.",
+      "pointer": "text"
+    },
+    {
+      "when": "Typing",
+      "what": "What it searches narrows with every letter, with no need to press Return. The clear cross appears with the first letter.",
+      "pointer": "text"
+    },
+    {
+      "when": "Up and Down",
+      "what": "When the results are a list, Up and Down move the highlight through it while the field keeps the keyboard; Return takes the highlighted result.",
+      "pointer": "text"
+    },
+    {
+      "when": "The clear cross",
+      "what": "Empties the field and keeps the keyboard in it. The pointer is the arrow over the cross.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Escape",
+      "what": "With words in the field, clears them. Pressed again on an empty field, leaves it.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Disabled",
+      "what": "No hover and no keyboard. The pointer stays the arrow.",
+      "pointer": "arrow"
+    }
+  ],
+  "resizes": "Its width is its place’s: 200 is only the size it is drawn at.",
+  "parts": [
+    {
+      "name": "Search field",
+      "options": [
+        {
+          "name": "Value",
+          "kind": "words",
+          "what": "The words typed.",
+          "default": "launch"
+        },
+        {
+          "name": "Placeholder",
+          "kind": "words",
+          "what": "What it says while empty.",
+          "default": "Search"
+        },
+        {
+          "name": "State",
+          "kind": "choice",
+          "what": "What is happening to it now.",
+          "values": ["Empty", "Hover", "Focus", "Filled", "Disabled"],
+          "default": "Empty"
+        }
+      ],
+      "layers": [
+        {
+          "name": "Itself",
+          "values": {
+            "width": 200,
+            "height": "size/control",
+            "layout": "row",
+            "gap": "space/2",
+            "padding": "0, space/8, 0, 0",
+            "align": "start, centre",
+            "fill": "fill/field",
+            "line": [
+              {"when": {"State": ["Empty", "Hover", "Filled", "Disabled"]}, "value": "border/field"},
+              {"when": {"State": ["Focus"]}, "value": "border/focus"}
+            ],
+            "line width": [
+              {"when": {"State": ["Empty", "Hover", "Filled", "Disabled"]}, "value": 0.5},
+              {"when": {"State": ["Focus"]}, "value": 1}
+            ],
+            "line sits": "inside",
+            "radius": "radius/control",
+            "opacity": [
+              {"when": {"State": ["Empty", "Hover", "Focus", "Filled"]}, "value": "full"},
+              {"when": {"State": ["Disabled"]}, "value": "opacity/disabled"}
+            ]
+          }
+        },
+        {
+          "name": "Identifier",
+          "values": {
+            "width": "size/control",
+            "height": "size/control",
+            "layout": "row",
+            "align": "centre, centre"
+          }
+        },
+        {
+          "name": "Identifier > Icon",
+          "values": {
+            "icon": "search",
+            "size": 12,
+            "colour": [
+              {"when": {"State": ["Empty", "Focus", "Filled", "Disabled"]}, "value": "ink/tertiary"},
+              {"when": {"State": ["Hover"]}, "value": "ink/secondary"}
+            ],
+            "line width": 0.97
+          }
+        },
+        {
+          "name": "Placeholder",
+          "shown when": [
+            {
+              "State": ["Empty", "Hover", "Disabled"]
+            }
+          ],
+          "words from": "Placeholder",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "text style": "text/label/m",
+            "colour": "ink/tertiary"
+          }
+        },
+        {
+          "name": "Value",
+          "shown when": [
+            {
+              "State": ["Focus", "Filled"]
+            }
+          ],
+          "words from": "Value",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "text style": "text/label/m",
+            "colour": "ink/primary"
+          }
+        },
+        {
+          "name": "Clear",
+          "shown when": [
+            {
+              "State": ["Focus", "Filled"]
+            }
+          ],
+          "values": {
+            "icon": "close",
+            "size": 13,
+            "colour": "ink/secondary",
+            "line width": 1.06
+          }
+        }
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "file": "options.png",
+      "title": "Options"
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "name": "Checkbox",
+  "group": "Selection controls",
+  "summary": "One of several things that can each be on.",
+  "use": ["For several choices of which any number may be on.", "For one yes or no in a form."],
+  "instead": ["For a setting that takes effect at once, use a [Switch](../switch/README.md).", "For one choice out of a few, use a [Radio](../radio/README.md)."],
+  "details": ["Hover: an off box’s line turns ink/tertiary, an on box takes fill/accent-hover, and the label turns ink/primary.", "Focus: a 1 point ring in border/focus, standing 2 outside the box.", "Pressing the label works as pressing the box does.", "Disabled: the whole of it at opacity/disabled."],
+  "parts": [
+    {
+      "name": "Checkbox",
+      "options": [
+        {
+          "name": "Label",
+          "kind": "words",
+          "what": "The words beside it.",
+          "default": "Label"
+        },
+        {
+          "name": "Has label",
+          "kind": "on or off",
+          "what": "Shows them.",
+          "default": "on"
+        },
+        {
+          "name": "On",
+          "kind": "choice",
+          "what": "On, off, or Mixed when what it stands for is partly on.",
+          "values": ["Yes", "No", "Mixed"],
+          "default": "Yes"
+        },
+        {
+          "name": "State",
+          "kind": "choice",
+          "what": "What is happening to it now.",
+          "values": ["Default", "Hover", "Focus", "Disabled"],
+          "default": "Default"
+        }
+      ],
+      "layers": [
+        {
+          "name": "Itself",
+          "values": {
+            "width": "hug",
+            "height": "size/panel-row",
+            "layout": "row",
+            "gap": "space/8",
+            "align": "start, centre",
+            "opacity": [
+              {"when": {"State": ["Default", "Hover", "Focus"]}, "value": "full"},
+              {"when": {"State": ["Disabled"]}, "value": "opacity/disabled"}
+            ]
+          }
+        },
+        {
+          "name": "Box",
+          "values": {
+            "width": "size/checkbox",
+            "height": "size/checkbox",
+            "layout": "row",
+            "align": "centre, centre",
+            "fill": [
+              {"when": {"On": ["Yes", "Mixed"], "State": ["Default", "Focus", "Disabled"]}, "value": "fill/accent"},
+              {"when": {"On": ["Yes", "Mixed"], "State": ["Hover"]}, "value": "fill/accent-hover"},
+              {"when": {"On": ["No"], "State": ["Default", "Hover", "Focus", "Disabled"]}, "value": "surface/elevated"}
+            ],
+            "radius": 4,
+            "line": [
+              {"when": {"On": ["Yes", "Mixed"], "State": ["Default", "Hover", "Focus", "Disabled"]}, "value": "none"},
+              {"when": {"On": ["No"], "State": ["Default", "Focus", "Disabled"]}, "value": "border/control"},
+              {"when": {"On": ["No"], "State": ["Hover"]}, "value": "ink/tertiary"}
+            ],
+            "line width": [
+              {"when": {"On": ["Yes", "Mixed"]}, "value": "none"},
+              {"when": {"On": ["No"]}, "value": 0.5}
+            ],
+            "line sits": [
+              {"when": {"On": ["Yes", "Mixed"]}, "value": "none"},
+              {"when": {"On": ["No"]}, "value": "inside"}
+            ]
+          }
+        },
+        {
+          "name": "Box > Mark",
+          "shown when": [
+            {
+              "On": ["Yes", "Mixed"]
+            }
+          ],
+          "values": {
+            "icon": [
+              {"when": {"On": ["Yes"]}, "value": "check"},
+              {"when": {"On": ["Mixed"]}, "value": "minus"}
+            ],
+            "size": 11,
+            "colour": "ink/on-accent",
+            "line width": 1.2
+          }
+        },
+        {
+          "name": "Label",
+          "turned on by": "Has label",
+          "words from": "Label",
+          "values": {
+            "width": "hug",
+            "height": "hug",
+            "text style": "text/label/m",
+            "colour": [
+              {"when": {"State": ["Default", "Focus", "Disabled"]}, "value": "ink/secondary"},
+              {"when": {"State": ["Hover"]}, "value": "ink/primary"}
+            ]
+          }
+        },
+        {
+          "name": "Box > Focus ring",
+          "shown when": [
+            {
+              "State": ["Focus"]
+            }
+          ],
+          "values": {
+            "placed": "left -3, right -3, top -3, bottom -3",
+            "line": "border/focus",
+            "line width": 1,
+            "line sits": "inside",
+            "radius": 7
+          }
+        }
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "file": "light.png",
+      "title": "In light"
+    },
+    {
+      "file": "dark.png",
+      "title": "In dark"
+    }
+  ]
+}

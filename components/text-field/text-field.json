@@ -1,0 +1,155 @@
+{
+  "name": "Text field",
+  "group": "Fields",
+  "summary": "One line of words.",
+  "use": ["For a name, an email, a title: anything short, typed freely."],
+  "instead": ["For several lines, use a [Text area](../text-area/README.md).", "For a number, use a [Field](../field/README.md).", "For one of a list, use a [Combo box](../combo-box/README.md) or a [Menu field](../menu-field/README.md)."],
+  "anatomy": {
+    "picture": "anatomy.png",
+    "scale": "Three times the size.",
+    "notes": ["Padding, shaded: 10 at the start, 8 at the end.", "Frame: 28 high, 8 round, fill/field with a 0.5 border/field line.", "Value: Label M, ink/primary, as wide as the field allows.", "Placeholder: an example in ink/tertiary, never the field’s name.", "Error: a light red ground, fill/field-danger, and a 1 point ink/danger line."],
+    "layers": [
+      [0, "Text field"],
+      [1, "Value"]
+    ]
+  },
+  "details": ["Its name stands above or beside it, in a [Form field](../form-field/README.md).", "Hover: the line turns ink/tertiary.", "Focus: its own line turns to a 1 point border/focus line.", "Error: a 1 point ink/danger line on a light red ground, with the reason in a line under the field.", "Disabled: the whole of it at opacity/disabled."],
+  "behaviour": [
+    {
+      "when": "Pointer over it",
+      "what": "The pointer is the text cursor over the whole field. The field takes its Hover look: its line turns ink/tertiary.",
+      "pointer": "text"
+    },
+    {
+      "when": "Click",
+      "what": "The field takes the keyboard in its Focus look with all its words selected, so what is typed replaces them. A second click places the caret.",
+      "pointer": "text"
+    },
+    {
+      "when": "Typing",
+      "what": "Words are edited as in any text field. Nothing is applied until the words are taken. The placeholder goes with the first letter.",
+      "pointer": "text"
+    },
+    {
+      "when": "Return",
+      "what": "Takes the words and leaves the field, as in a Field: the Focus look goes, nothing stays selected, and the next key pressed is a shortcut again.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Tab or a click away",
+      "what": "Takes the words too. Leaving with the words as they were changes nothing.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Escape",
+      "what": "Puts back the words from before and leaves the field, taking nothing.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Error",
+      "what": "The light red ground and the reason under the field stay while the words are edited, and clear once words that can be used are taken.",
+      "pointer": "text"
+    },
+    {
+      "when": "Disabled",
+      "what": "No hover and no keyboard. The pointer stays the arrow.",
+      "pointer": "arrow"
+    }
+  ],
+  "resizes": "Its width is its place’s: 200 is only the size it is drawn at.",
+  "parts": [
+    {
+      "name": "Text field",
+      "options": [
+        {
+          "name": "Value",
+          "kind": "words",
+          "what": "The words typed.",
+          "default": "Text"
+        },
+        {
+          "name": "Placeholder",
+          "kind": "words",
+          "what": "An example of what to type, never the field’s name.",
+          "default": "Placeholder"
+        },
+        {
+          "name": "State",
+          "kind": "choice",
+          "what": "What is happening to it now.",
+          "values": ["Rest", "Placeholder", "Hover", "Focus", "Disabled", "Error"],
+          "default": "Rest"
+        }
+      ],
+      "layers": [
+        {
+          "name": "Itself",
+          "values": {
+            "width": 200,
+            "height": "size/control",
+            "layout": "row",
+            "gap": "space/6",
+            "padding": "0, space/8, 0, space/10",
+            "align": "start, centre",
+            "fill": [
+              {"when": {"State": ["Rest", "Placeholder", "Hover", "Focus", "Disabled"]}, "value": "fill/field"},
+              {"when": {"State": ["Error"]}, "value": "fill/field-danger"}
+            ],
+            "line": [
+              {"when": {"State": ["Rest", "Placeholder", "Disabled"]}, "value": "border/field"},
+              {"when": {"State": ["Hover"]}, "value": "ink/tertiary"},
+              {"when": {"State": ["Focus"]}, "value": "border/focus"},
+              {"when": {"State": ["Error"]}, "value": "ink/danger"}
+            ],
+            "line width": [
+              {"when": {"State": ["Rest", "Placeholder", "Hover", "Disabled"]}, "value": 0.5},
+              {"when": {"State": ["Focus", "Error"]}, "value": 1}
+            ],
+            "line sits": "inside",
+            "radius": "radius/control",
+            "opacity": [
+              {"when": {"State": ["Rest", "Placeholder", "Hover", "Focus", "Error"]}, "value": "full"},
+              {"when": {"State": ["Disabled"]}, "value": "opacity/disabled"}
+            ]
+          }
+        },
+        {
+          "name": "Value",
+          "shown when": [
+            {
+              "State": ["Rest", "Hover", "Focus", "Disabled", "Error"]
+            }
+          ],
+          "words from": "Value",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "text style": "text/label/m",
+            "colour": "ink/primary"
+          }
+        },
+        {
+          "name": "Placeholder",
+          "shown when": [
+            {
+              "State": ["Placeholder"]
+            }
+          ],
+          "words from": "Placeholder",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "text style": "text/label/m",
+            "colour": "ink/tertiary"
+          }
+        }
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "file": "options.png",
+      "title": "Options"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "name": "Switch",
+  "group": "Selection controls",
+  "summary": "On or off, taking effect at once.",
+  "use": ["For a setting that changes the moment it is pressed."],
+  "instead": ["For a choice that waits for a Save, or any form sent with a button, use a [Checkbox](../checkbox/README.md)."],
+  "details": ["In a row, its label is Label M in ink/secondary, and the row is 28 high.", "Hover: fill/accent-hover when on. Off, it does not change.", "Focus: a 1 point ring in border/focus, standing 2 outside.", "Disabled: the whole of it at opacity/disabled."],
+  "parts": [
+    {
+      "name": "Switch",
+      "options": [
+        {
+          "name": "On",
+          "kind": "choice",
+          "what": "Whether it is on.",
+          "values": ["No", "Yes"],
+          "default": "No"
+        },
+        {
+          "name": "State",
+          "kind": "choice",
+          "what": "What is happening to it now.",
+          "values": ["Default", "Hover", "Focus", "Disabled"],
+          "default": "Default"
+        }
+      ],
+      "layers": [
+        {
+          "name": "Itself",
+          "values": {
+            "width": "size/switch-width",
+            "height": "size/switch-height",
+            "layout": "row",
+            "padding": "0, space/2",
+            "align": [
+              {"when": {"On": ["No"]}, "value": "start, centre"},
+              {"when": {"On": ["Yes"]}, "value": "end, centre"}
+            ],
+            "fill": [
+              {"when": {"On": ["No"], "State": ["Default", "Hover", "Focus", "Disabled"]}, "value": "fill/neutral"},
+              {"when": {"On": ["Yes"], "State": ["Default", "Focus", "Disabled"]}, "value": "fill/accent"},
+              {"when": {"On": ["Yes"], "State": ["Hover"]}, "value": "fill/accent-hover"}
+            ],
+            "radius": "radius/pill",
+            "opacity": [
+              {"when": {"State": ["Default", "Hover", "Focus"]}, "value": "full"},
+              {"when": {"State": ["Disabled"]}, "value": "opacity/disabled"}
+            ]
+          }
+        },
+        {
+          "name": "Knob",
+          "values": {
+            "width": "size/switch-knob",
+            "height": "size/switch-knob",
+            "fill": "fill/knob",
+            "shadow": "shadow/knob"
+          }
+        },
+        {
+          "name": "Focus ring",
+          "shown when": [
+            {
+              "State": ["Focus"]
+            }
+          ],
+          "values": {
+            "placed": "left -3, right -3, top -3, bottom -3",
+            "line": "border/focus",
+            "line width": 1,
+            "line sits": "inside",
+            "radius": "radius/pill"
+          }
+        }
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "file": "light.png",
+      "title": "In light"
+    },
+    {
+      "file": "dark.png",
+      "title": "In dark"
+    }
+  ]
+}

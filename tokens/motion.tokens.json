@@ -1,0 +1,80 @@
+{
+  "$description": "Weave: how long things take, and the curve they follow.",
+  "duration": {
+    "quick": {
+      "$type": "duration",
+      "$value": {
+        "value": 120,
+        "unit": "ms"
+      },
+      "$description": "Hover and press answers, and tooltips fading in."
+    },
+    "base": {
+      "$type": "duration",
+      "$value": {
+        "value": 180,
+        "unit": "ms"
+      },
+      "$description": "Menus and pop-ups coming and going."
+    },
+    "glide": {
+      "$type": "duration",
+      "$value": {
+        "value": 280,
+        "unit": "ms"
+      },
+      "$description": "A highlight gliding from one item to the next."
+    },
+    "slow": {
+      "$type": "duration",
+      "$value": {
+        "value": 400,
+        "unit": "ms"
+      },
+      "$description": "Dialogs and sheets, a notice arriving."
+    },
+    "turn": {
+      "$type": "duration",
+      "$value": {
+        "value": 900,
+        "unit": "ms"
+      },
+      "$description": "One turn of a loader."
+    }
+  },
+  "delay": {
+    "tooltip": {
+      "$type": "duration",
+      "$value": {
+        "value": 500,
+        "unit": "ms"
+      },
+      "$description": "The wait before a tooltip shows."
+    },
+    "linger": {
+      "$type": "duration",
+      "$value": {
+        "value": 60,
+        "unit": "ms"
+      },
+      "$description": "How long a hover highlight stays once the pointer has left."
+    }
+  },
+  "easing": {
+    "out": {
+      "$type": "cubicBezier",
+      "$value": [0.0, 0.0, 0.58, 1.0],
+      "$description": "What arrives: quick, then settling."
+    },
+    "in": {
+      "$type": "cubicBezier",
+      "$value": [0.42, 0.0, 1.0, 1.0],
+      "$description": "What leaves: slow, then gone."
+    },
+    "glide": {
+      "$type": "cubicBezier",
+      "$value": [0.5, 0.0, 0.0, 1.0],
+      "$description": "What moves from place to place."
+    }
+  }
+}
