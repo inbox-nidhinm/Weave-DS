@@ -2,6 +2,15 @@
 
 Every commit raises the version by one. After v0.0.99 comes v0.1.00.
 
+## v0.0.12
+
+25 December 2026
+
+- Banner: one neutral colour, so Tone is gone. Close is no longer a button in the row: a round close button shows at the top left corner when the pointer is on the banner, and a two-finger swipe off the nearest side dismisses it. A banner has one action or none.
+- Dialog: no icon above the title.
+- Input chip: initials are in AA Bridge Slab, and there is a new lead for two of them, in a pill.
+- The Info, Success, Warning and Danger banner colours are still in the tokens. No component uses them now.
+
 ## v0.0.11
 
 24 December 2026

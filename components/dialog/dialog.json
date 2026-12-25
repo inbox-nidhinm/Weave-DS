@@ -7,11 +7,10 @@
   "anatomy": {
     "picture": "anatomy.png",
     "scale": "One and a half times the size.",
-    "notes": ["Frame: 480 wide (width/dialog-m), 16 round (radius/dialog), surface/elevated, solid, with the shadow/dialog shadow.", "Padding, shaded: 20 at every edge (space/20).", "Icon: 24, ink/secondary-strong; ink/danger on Danger. 12 above the title (space/12). Off by default; Has icon turns it on.", "Title: Title M, ink/primary.", "Description: Body M, ink/secondary, 6 under the title (space/6). On by default.", "Content: a place 16 under the header (space/16), for fields or reading. It shows at most 320 (height/dialog-body), then scrolls.", "Footer: 20 under the content. Buttons M, 8 apart (space/8), the main one last. Has check adds a checkbox at the left; Three adds a Link.", "Close: a Ghost icon button, 16 from the top and the right. Form and Content only; on by default."],
+    "notes": ["Frame: 480 wide (width/dialog-m), 16 round (radius/dialog), surface/elevated, solid, with the shadow/dialog shadow.", "Padding, shaded: 20 at every edge (space/20).", "Title: Title M, ink/primary.", "Description: Body M, ink/secondary, 6 under the title (space/6). On by default.", "Content: a place 16 under the header (space/16), for fields or reading. It shows at most 320 (height/dialog-body), then scrolls.", "Footer: 20 under the content. Buttons M, 8 apart (space/8), the main one last. Has check adds a checkbox at the left; Three adds a Link.", "Close: a Ghost icon button, 16 from the top and the right. Form and Content only; on by default."],
     "layers": [
       [0, "Dialog"],
       [1, "Dialog Header"],
-      [2, "Icon"],
       [2, "Heading"],
       [3, "Title row"],
       [4, "Title"],
@@ -50,12 +49,6 @@
           "default": "Your edits will be lost if you don’t save them."
         },
         {
-          "name": "Has icon",
-          "kind": "on or off",
-          "what": "Shows an icon above the title.",
-          "default": "off"
-        },
-        {
           "name": "Has description",
           "kind": "on or off",
           "what": "Shows the line.",
@@ -83,7 +76,7 @@
         {
           "name": "Tone",
           "kind": "choice",
-          "what": "Danger is for what cannot be undone: the main button is a Danger button, and the icon turns ink/danger.",
+          "what": "Danger is for what cannot be undone: the main button is a Danger button.",
           "values": ["Default", "Danger"],
           "default": "Default"
         },
@@ -132,21 +125,6 @@
               {"when": {"Type": ["Content"]}, "value": "space/20, space/20, space/16, space/20"}
             ],
             "align": "start, start"
-          }
-        },
-        {
-          "name": "Dialog Header > Icon",
-          "turned on by": "Has icon",
-          "values": {
-            "icon": [
-              {"when": {"Tone": ["Default"]}, "value": "info"},
-              {"when": {"Tone": ["Danger"]}, "value": "warning"}
-            ],
-            "size": 24,
-            "colour": [
-              {"when": {"Tone": ["Default"]}, "value": "ink/secondary-strong"},
-              {"when": {"Tone": ["Danger"]}, "value": "ink/danger"}
-            ]
           }
         },
         {

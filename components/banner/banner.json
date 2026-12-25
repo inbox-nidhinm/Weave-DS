@@ -1,10 +1,18 @@
 {
   "name": "Banner",
   "group": "Status and messages",
-  "summary": "A message that stays in place until it is dealt with, about the page, the panel or the work in it. Every banner can be closed.",
+  "summary": "A message that stays in place until it is dealt with, about the page, the panel or the work in it. Pointing at it shows a round button that closes it.",
   "use": ["For something that stays true until someone acts on it: a failed sync, a plan about to end, a new way of doing something."],
   "instead": ["For a question that has to be answered before going on, use a [Dialog](../dialog/README.md).", "For a passing note that leaves by itself, a banner is too much. Weave has no part for that yet."],
-  "details": ["The ground is the tone’s own colour, solid, so nothing behind the banner shows through.", "There is no icon: the colour alone says the tone, so the title should say it too.", "Close is an Outline small button. The action before it is a Primary dark small button."],
+  "details": ["The ground is fill/banner-neutral, solid, so nothing behind the banner shows through. There is one colour and no icon, so the words have to say what kind of message it is.", "Its one button, when it has one, is the main action: a Primary dark small button, 12 under the words. Closing is never one of the buttons in the row.", "Hover: a round close button, 24 across, shows. On an inline banner its centre is on the banner’s top left corner, a quarter of it inside. On a page banner that corner is the window’s own, so the button is inside at the right, 20 from the edge.", "The close button never shows at rest."],
+  "behaviour": [
+    {"when": "Pointer over the banner", "what": "The round close button shows at the top left, its centre on the banner’s corner: a quarter of it inside the banner, the rest out. It shows only on hover, never at rest.", "pointer": "arrow"},
+    {"when": "Pointer leaves the banner", "what": "The close button goes. The part of the button outside the banner counts as the banner, so moving onto it keeps the button there.", "pointer": "arrow"},
+    {"when": "Click on the close button", "what": "Dismisses the banner.", "pointer": "arrow"},
+    {"when": "Two-finger swipe left", "what": "Dismisses a banner on the left part of the screen, off the left edge.", "pointer": "arrow"},
+    {"when": "Two-finger swipe right", "what": "Dismisses a banner on the right part of the screen, off the right edge.", "pointer": "arrow"},
+    {"when": "Page banner", "what": "Its corner is the window’s own, so the close button shows inside at the right, 20 from the edge. It runs the whole width, so a swipe either way dismisses it.", "pointer": "arrow"}
+  ],
   "resizes": "Its width is its place’s: 480 and 960 are only the sizes it is drawn at.",
   "parts": [
     {
@@ -31,15 +39,8 @@
         {
           "name": "Has outline",
           "kind": "on or off",
-          "what": "Adds a 0.5 line in the tone’s border colour (border/control on Neutral).",
+          "what": "Adds a 0.5 line in border/control.",
           "default": "off"
-        },
-        {
-          "name": "Tone",
-          "kind": "choice",
-          "what": "Neutral for general notes, Info for something worth knowing, Success when something worked, Warning when something needs care, Danger when something failed.",
-          "values": ["Neutral", "Info", "Success", "Warning", "Danger"],
-          "default": "Neutral"
         },
         {
           "name": "Placement",
@@ -51,9 +52,16 @@
         {
           "name": "Actions",
           "kind": "choice",
-          "what": "Close alone, or a main action before it.",
-          "values": ["Close", "Action and close"],
-          "default": "Close"
+          "what": "No button, or one main action under the words.",
+          "values": ["None", "Action"],
+          "default": "None"
+        },
+        {
+          "name": "State",
+          "kind": "choice",
+          "what": "Hover shows the round close button.",
+          "values": ["Rest", "Hover"],
+          "default": "Rest"
         }
       ],
       "layers": [
@@ -69,13 +77,7 @@
             "gap": "space/12",
             "padding": "space/14, space/20",
             "align": "start, start",
-            "fill": [
-              {"when": {"Tone": ["Neutral"]}, "value": "fill/banner-neutral"},
-              {"when": {"Tone": ["Info"]}, "value": "fill/banner-info"},
-              {"when": {"Tone": ["Success"]}, "value": "fill/banner-success"},
-              {"when": {"Tone": ["Warning"]}, "value": "fill/banner-warning"},
-              {"when": {"Tone": ["Danger"]}, "value": "fill/banner-danger"}
-            ],
+            "fill": "fill/banner-neutral",
             "radius": [
               {"when": {"Placement": ["Inline"]}, "value": "radius/card"},
               {"when": {"Placement": ["Page"]}, "value": "none"}
@@ -127,27 +129,17 @@
         },
         {
           "name": "Words > Actions",
+          "shown when": [
+            {
+              "Actions": ["Action"]
+            }
+          ],
           "values": {
             "width": "hug",
             "height": "hug",
             "layout": "row",
-            "gap": "space/8",
             "padding": "space/12, 0, 0, 0",
             "align": "start, start"
-          }
-        },
-        {
-          "name": "Words > Actions > Secondary",
-          "holds": "Button",
-          "set to": {
-            "Kind": "Outline",
-            "Size": "S",
-            "Shape": "Pill",
-            "State": "Default"
-          },
-          "values": {
-            "width": "hug",
-            "height": "size/button-s"
           }
         },
         {
@@ -155,13 +147,7 @@
           "turned on by": "Has outline",
           "values": {
             "placed": "left 0, right 0, top 0, bottom 0",
-            "line": [
-              {"when": {"Tone": ["Neutral"]}, "value": "border/control"},
-              {"when": {"Tone": ["Info"]}, "value": "border/info"},
-              {"when": {"Tone": ["Success"]}, "value": "border/success"},
-              {"when": {"Tone": ["Warning"]}, "value": "border/warning"},
-              {"when": {"Tone": ["Danger"]}, "value": "border/danger"}
-            ],
+            "line": "border/control",
             "line width": 0.5,
             "line sits": "inside",
             "radius": [
@@ -174,7 +160,7 @@
           "name": "Words > Actions > Primary",
           "shown when": [
             {
-              "Actions": ["Action and close"]
+              "Actions": ["Action"]
             }
           ],
           "holds": "Button",
@@ -188,6 +174,34 @@
             "width": "hug",
             "height": "size/button-s"
           }
+        },
+        {
+          "name": "Close",
+          "shown when": [
+            {
+              "State": ["Hover"]
+            }
+          ],
+          "holds": "Button",
+          "set to": {
+            "Has label": "off",
+            "Has start icon": "on",
+            "Start icon": "close",
+            "Kind": "Outline",
+            "Size": "XS",
+            "Shape": "Pill",
+            "State": "Default"
+          },
+          "values": {
+            "placed": [
+              {"when": {"Placement": ["Inline"]}, "value": "left -12, top -12"},
+              {"when": {"Placement": ["Page"]}, "value": "right 20, centred down"}
+            ],
+            "width": "size/button-xs",
+            "height": "size/button-xs",
+            "fill": "surface/elevated",
+            "shadow": "shadow/card"
+          }
         }
       ]
     }
@@ -198,14 +212,9 @@
       "title": "Options"
     },
     {
-      "file": "every-variant-inline.png",
-      "title": "Every variant, inline",
-      "note": "Each cell: Close, then Action and close."
-    },
-    {
-      "file": "every-variant-page.png",
-      "title": "Every variant, page",
-      "note": "Each cell: Close, then Action and close."
+      "file": "every-variant.png",
+      "title": "Every variant",
+      "note": "Each cell: no action, then an action."
     }
   ]
 }

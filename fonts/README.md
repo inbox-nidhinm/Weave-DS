@@ -2,7 +2,7 @@
 
 | Face | File | Weight | For |
 | --- | --- | --- | --- |
-| AA Bridge Slab | [`AABridgeSlab.ttf`](AABridgeSlab.ttf) | Every weight in one file. Weave uses Light, 300 | Display and headlines |
+| AA Bridge Slab | [`AABridgeSlab.ttf`](AABridgeSlab.ttf) | Every weight in one file. Weave uses Light, 300, and Medium, 500, for initials | Display, headlines and the initials in an input chip |
 | Inter | [`Inter-Regular.ttf`](Inter-Regular.ttf) | Regular, 400 | The interface, where there is no SF Pro |
 | Inter | [`Inter-Medium.ttf`](Inter-Medium.ttf) | Medium, 500 | The same |
 | Inter | [`Inter-SemiBold.ttf`](Inter-SemiBold.ttf) | Semibold, 600 | The same |

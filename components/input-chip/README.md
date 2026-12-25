@@ -22,7 +22,8 @@ Three times the size.
 ![Anatomy](anatomy.png)
 
 - Frame: 28 high (size/chip-m), ends of `radius/pill-s`, 7 in at the ends (space/7), 4 at the start beside an avatar (space/4); no fill and a 0.5 `border/control` line.
-- Avatar: 20 round (size/avatar-s) on `fill/highlight-strong`, its initial in Label S Medium, `ink/secondary-strong`. Lead can also be None or Icon.
+- Avatar: 20 round (size/avatar-s) on `fill/highlight-strong`, its initial in the display face (font/display), Medium, `ink/secondary-strong`. Lead can also be None or Icon.
+- Two initials: the same holder, as wide as its letters need, 5 either side (space/5), so the round becomes a pill of the same height.
 - Label: 5 either side of the words (space/5).
 - Words: Label M, `ink/primary`.
 - Remove icon, shaded: a cross, 14, `ink/secondary-strong`, 7 from the end. Always there: it is how the chip is taken away.
@@ -45,15 +46,18 @@ Input chip
 | Label | Any words | Maya Rao | The words. |
 | Icon | Any [icon](../../icons/README.md) |  | Which icon leads, when Lead is Icon. |
 | Initial | Any words | M | The letter in the round, when Lead is Avatar. |
+| Initials | Any words | MR | The two letters, when Lead is Two initials. |
 | Size | S, M, L | M | 24, 28 and 32 high. |
 | Shape | Pill, Rounded | Pill | Round ends, or corners of 6, 8 and 8. |
-| Lead | None, Icon, Avatar | None | What stands before the words: nothing, an icon, or a round initial. |
+| Lead | None, Icon, Avatar, Two initials | None | What stands before the words: nothing, an icon, one initial in a round, or two in a pill. |
 | State | Rest, Hover, Pressed, Focus, Disabled | Rest | What is happening to it now. |
 
 ## How it looks and behaves
 
 - The cross is always there: it is how the chip is taken away.
 - The round initial is 16, 20 and 24 from S to L, standing 4 from the start so it sits evenly in the chip.
+- With two initials the round is as wide as its letters need, 4, 5 and 6 either side of them from S to L, so it becomes a pill of the same height.
+- Initials are in the display face, AA Bridge Slab, at weight 500: 10 on S and M, 11 on L. Everything else in the chip is in the interface face.
 - Words stand 4, 5 and 6 from the lead and from the cross, which stands 6, 7 and 8 from the end.
 - Hover: `fill/highlight`.
 - Pressed: the hover look at `opacity/pressed`.
@@ -92,11 +96,11 @@ Each part, from the outside in, with what it is made of. [Reading the values](..
 |  | Size L | `size/chip-l` |
 | Layout |  | row |
 | Padding | Size S, Lead None or Icon | 0, `space/6` |
-|  | Size S, Lead Avatar | 0, `space/6`, 0, `space/4` |
+|  | Size S, Lead Avatar or Two initials | 0, `space/6`, 0, `space/4` |
 |  | Size M, Lead None or Icon | 0, `space/7` |
-|  | Size M, Lead Avatar | 0, `space/7`, 0, `space/4` |
+|  | Size M, Lead Avatar or Two initials | 0, `space/7`, 0, `space/4` |
 |  | Size L, Lead None or Icon | 0, `space/8` |
-|  | Size L, Lead Avatar | 0, `space/8`, 0, `space/4` |
+|  | Size L, Lead Avatar or Two initials | 0, `space/8`, 0, `space/4` |
 | Align |  | start, centre |
 | Line |  | `border/control` |
 | Line width |  | 0.5 |
@@ -182,17 +186,22 @@ Shown when Lead Icon. *Icon* chooses the icon.
 
 #### Avatar
 
-Shown when Lead Avatar.
+Shown when Lead Avatar or Two initials.
 
 |  | When | Value |
 | --- | --- | --- |
-| Width | Size S | `size/avatar-xs` |
-|  | Size M | `size/avatar-s` |
-|  | Size L | `size/avatar-m` |
+| Width | Size S, Lead Avatar | `size/avatar-xs` |
+|  | Size M, Lead Avatar | `size/avatar-s` |
+|  | Size L, Lead Avatar | `size/avatar-m` |
+|  | Lead Two initials | hug, never less than its height |
 | Height | Size S | `size/avatar-xs` |
 |  | Size M | `size/avatar-s` |
 |  | Size L | `size/avatar-m` |
 | Layout |  | row |
+| Padding | Lead Avatar | none |
+|  | Size S, Lead Two initials | 0, `space/4` |
+|  | Size M, Lead Two initials | 0, `space/5` |
+|  | Size L, Lead Two initials | 0, `space/6` |
 | Align |  | centre, centre |
 | Fill |  | `fill/highlight-strong` |
 | Radius |  | `radius/pill` |
@@ -206,6 +215,26 @@ Shown when Lead Avatar. Its words are *Initial*.
 | --- | --- | --- |
 | Width |  | hug |
 | Height |  | hug |
-| Text style | Size S or M | `text/label/s-medium` |
-|  | Size L | `text/label/m-medium` |
+| Face |  | `font/display` |
+| Weight |  | `font/weight/medium` |
+| Size | Size S or M | `type/size/label-s` |
+|  | Size L | `type/size/label-m` |
+| Line height | Size S or M | `type/line/label-s` |
+|  | Size L | `type/line/label-m` |
+| Colour |  | `ink/secondary-strong` |
+
+#### Avatar > Initials
+
+Shown when Lead Two initials. Its words are *Initials*.
+
+|  | When | Value |
+| --- | --- | --- |
+| Width |  | hug |
+| Height |  | hug |
+| Face |  | `font/display` |
+| Weight |  | `font/weight/medium` |
+| Size | Size S or M | `type/size/label-s` |
+|  | Size L | `type/size/label-m` |
+| Line height | Size S or M | `type/line/label-s` |
+|  | Size L | `type/line/label-m` |
 | Colour |  | `ink/secondary-strong` |

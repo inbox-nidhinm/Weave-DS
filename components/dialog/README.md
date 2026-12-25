@@ -25,7 +25,6 @@ One and a half times the size.
 
 - Frame: 480 wide (width/dialog-m), 16 round (radius/dialog), `surface/elevated`, solid, with the `shadow/dialog` shadow.
 - Padding, shaded: 20 at every edge (space/20).
-- Icon: 24, `ink/secondary-strong`; `ink/danger` on Danger. 12 above the title (space/12). Off by default; Has icon turns it on.
 - Title: Title M, `ink/primary`.
 - Description: Body M, `ink/secondary`, 6 under the title (space/6). On by default.
 - Content: a place 16 under the header (space/16), for fields or reading. It shows at most 320 (height/dialog-body), then scrolls.
@@ -37,7 +36,6 @@ What is inside what:
 ```text
 Dialog
 ├─ Dialog Header
-│  ├─ Icon
 │  └─ Heading
 │     ├─ Title row
 │     │  └─ Title
@@ -60,12 +58,11 @@ Dialog
 | Content | Anything |  | What the middle holds: fields, or words to read. |
 | Title | Any words | Save changes to Launch film? | The question, or the name of the task. |
 | Description | Any words | Your edits will be lost if you don’t save them. | One line under it. |
-| Has icon | On, off | Off | Shows an icon above the title. |
 | Has description | On, off | On | Shows the line. |
 | Has check | On, off | Off | Shows a checkbox at the foot’s left, such as Don’t ask again. |
 | Has close | On, off | On | Shows the close cross. Form and Content only. |
 | Type | Alert, Form, Content | Alert | What it is for. An alert has no close cross, since it has to be answered. |
-| Tone | Default, Danger | Default | Danger is for what cannot be undone: the main button is a Danger button, and the icon turns ink/danger. |
+| Tone | Default, Danger | Default | Danger is for what cannot be undone: the main button is a Danger button. |
 | Size | S, M, L | S | 384 wide for alerts, 480 for forms, 640 for reading. |
 | Actions | Two, One, Three | Two | One is the main button. Two adds Cancel before it. Three adds a Link at the left as well, such as Don’t save. |
 
@@ -134,18 +131,6 @@ Each part, from the outside in, with what it is made of. [Reading the values](..
 | Padding | Type Alert or Form | `space/20`, `space/20`, 0, `space/20` |
 |  | Type Content | `space/20`, `space/20`, `space/16`, `space/20` |
 | Align |  | start, start |
-
-#### Dialog Header > Icon
-
-Turned on by *Has icon*.
-
-|  | When | Value |
-| --- | --- | --- |
-| Icon | Tone Default | info |
-|  | Tone Danger | warning |
-| Size |  | 24 |
-| Colour | Tone Default | `ink/secondary-strong` |
-|  | Tone Danger | `ink/danger` |
 
 #### Dialog Header > Heading
 

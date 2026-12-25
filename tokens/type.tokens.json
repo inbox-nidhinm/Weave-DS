@@ -4,7 +4,7 @@
     "display": {
       "$type": "fontFamily",
       "$value": ["AA Bridge Slab", "serif"],
-      "$description": "The display face, for titles and big numbers. It is in fonts/."
+      "$description": "The display face, for titles, big numbers and the initials in an input chip. It is in fonts/."
     },
     "interface": {
       "$type": "fontFamily",
