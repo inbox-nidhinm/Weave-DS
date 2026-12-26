@@ -162,6 +162,13 @@
         "unit": "px"
       },
       "$description": "The corners of a tooltip."
+    },
+    "key": {
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$description": "The corners of a key cap."
     }
   }
 }

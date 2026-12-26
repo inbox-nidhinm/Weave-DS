@@ -2,6 +2,14 @@
 
 Every commit raises the version by one. After v0.0.99 comes v0.1.00.
 
+## v0.0.13
+
+26 December 2026
+
+- Key cap, new: the key that does the same thing, at the end of a menu item or in a list of shortcuts, and a plain word for what the mouse does.
+- In a menu, a key cap stands 3 from the right of its row, the same as above and below. A row that ends in words, a tick or an arrow keeps 8.
+- Two new tokens, `size/key-cap` and `radius/key`. Key caps are on `fill/highlight`: the colour notes said `fill/highlight-strong`.
+
 ## v0.0.12
 
 25 December 2026

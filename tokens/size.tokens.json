@@ -232,6 +232,13 @@
         "unit": "px"
       },
       "$description": "The least height of a card’s picture, which takes the height the card’s words leave."
+    },
+    "key-cap": {
+      "$value": {
+        "value": 22,
+        "unit": "px"
+      },
+      "$description": "The height and least width of a key cap."
     }
   },
   "width": {

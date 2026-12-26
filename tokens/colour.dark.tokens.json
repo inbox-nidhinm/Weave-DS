@@ -171,7 +171,7 @@
         "alpha": 0.06,
         "hex": "#ffffff"
       },
-      "$description": "Hover and selection: rows, menu items, soft buttons."
+      "$description": "Hover and selection: rows, menu items, soft buttons. Key caps."
     },
     "highlight-strong": {
       "$value": {
@@ -180,7 +180,7 @@
         "alpha": 0.15,
         "hex": "#ffffff"
       },
-      "$description": "Chips, key caps, what is current or held on."
+      "$description": "Chips, what is current or held on."
     },
     "highlight-strong-inverse": {
       "$value": {

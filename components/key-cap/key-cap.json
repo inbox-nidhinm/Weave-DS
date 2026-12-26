@@ -1,0 +1,145 @@
+{
+  "name": "Key cap",
+  "group": "Status and messages",
+  "summary": "Shows the key that does the same thing.",
+  "use": ["At the end of a menu item, for its shortcut.", "In a list of shortcuts, at the end of each row.", "Gesture, in the same list, for what the mouse does: click, drag, scroll."],
+  "instead": ["In a [Tooltip](../tooltip/README.md) the key is plain words after the name: Export (⌘E).", "To mark or count something, use a [Badge](../badge/README.md).", "For something to press, use a [Button](../button/README.md). A key cap is only a label."],
+  "anatomy": {
+    "picture": "anatomy.png",
+    "scale": "Four times the size.",
+    "notes": ["Cap: 22 high and at least 22 wide, 6 round, fill/highlight with a 0.5 border/hairline line.", "Padding, shaded: 6 at each side. A cap with one letter keeps the least width, so it is square.", "Key: Label S in ink/secondary-strong. One cap holds the whole shortcut."],
+    "layers": [
+      [0, "Key cap"],
+      [1, "Key"]
+    ]
+  },
+  "details": ["A whole shortcut sits on one cap: ⇧⌘E, not three caps.", "Modifiers come first, in the Mac’s order: ⌃ ⌥ ⇧ ⌘.", "Return, Space, Tab and Esc are written out. Delete and the arrows are signs: ⌫ ↑ ↓.", "Side by side, they stand 6 (space/6) apart. Two caps are two shortcuts. A cap and a word are done together: ⌥ drag.", "In a menu it stands 3 (space/3) from the right of its row, the same as above and below: the row is 28 high (size/control) and the cap 22. A row that ends in words, a tick or an arrow keeps 8 (space/8).", "In a list of shortcuts the rows have no ground of their own, so the keys end level at the right edge."],
+  "behaviour": [
+    {
+      "when": "Pointer comes onto a cap",
+      "what": "Nothing of its own. The row it sits on takes the hover and the press.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Its key is pressed",
+      "what": "The command runs. The cap stays as it is: it does not light or move.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Its row cannot be used",
+      "what": "The cap fades with the row, to 40% (opacity/disabled).",
+      "pointer": "arrow"
+    },
+    {
+      "when": "There is no key for it",
+      "what": "No cap, and no empty space kept for one.",
+      "pointer": "arrow"
+    }
+  ],
+  "parts": [
+    {
+      "name": "Key cap",
+      "options": [
+        {
+          "name": "Key",
+          "kind": "words",
+          "what": "The key or the whole shortcut, in the Key kind.",
+          "default": "R"
+        },
+        {
+          "name": "Word",
+          "kind": "words",
+          "what": "What the mouse does, in lower case, in the Gesture kind.",
+          "default": "drag"
+        },
+        {
+          "name": "Kind",
+          "kind": "choice",
+          "what": "Key for a key on the keyboard, on a cap. Gesture for what the mouse does, a word with no cap.",
+          "values": ["Key", "Gesture"],
+          "default": "Key"
+        }
+      ],
+      "layers": [
+        {
+          "name": "Itself",
+          "values": {
+            "width": "hug",
+            "height": "size/key-cap",
+            "least width": [
+              {"when": {"Kind": ["Key"]}, "value": "size/key-cap"},
+              {"when": {"Kind": ["Gesture"]}, "value": "none"}
+            ],
+            "layout": "row",
+            "padding": [
+              {"when": {"Kind": ["Key"]}, "value": "0, space/6"},
+              {"when": {"Kind": ["Gesture"]}, "value": "none"}
+            ],
+            "align": "centre, centre",
+            "fill": [
+              {"when": {"Kind": ["Key"]}, "value": "fill/highlight"},
+              {"when": {"Kind": ["Gesture"]}, "value": "none"}
+            ],
+            "line": [
+              {"when": {"Kind": ["Key"]}, "value": "border/hairline"},
+              {"when": {"Kind": ["Gesture"]}, "value": "none"}
+            ],
+            "line width": [
+              {"when": {"Kind": ["Key"]}, "value": 0.5},
+              {"when": {"Kind": ["Gesture"]}, "value": "none"}
+            ],
+            "line sits": [
+              {"when": {"Kind": ["Key"]}, "value": "inside"},
+              {"when": {"Kind": ["Gesture"]}, "value": "none"}
+            ],
+            "radius": [
+              {"when": {"Kind": ["Key"]}, "value": "radius/key"},
+              {"when": {"Kind": ["Gesture"]}, "value": "none"}
+            ]
+          }
+        },
+        {
+          "name": "Key",
+          "shown when": [
+            {
+              "Kind": ["Key"]
+            }
+          ],
+          "words from": "Key",
+          "values": {
+            "width": "hug",
+            "height": "hug",
+            "text style": "text/label/s",
+            "colour": "ink/secondary-strong"
+          }
+        },
+        {
+          "name": "Word",
+          "shown when": [
+            {
+              "Kind": ["Gesture"]
+            }
+          ],
+          "words from": "Word",
+          "values": {
+            "width": "hug",
+            "height": "hug",
+            "text style": "text/label/s",
+            "colour": "ink/tertiary"
+          }
+        }
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "file": "options.png",
+      "title": "Options"
+    },
+    {
+      "file": "in-place.png",
+      "title": "In place",
+      "note": "Always at the end of its row. In a menu, 3 in from the right, the same as above and below."
+    }
+  ]
+}

@@ -78,8 +78,8 @@ Hover, selection and the filled controls.
 
 | Light,&nbsp;dark | Token | For | Light | Dark |
 | --- | --- | --- | --- | --- |
-| ![](pictures/fill-highlight.svg) | `fill/highlight` | Hover and selection: rows, menu items, soft buttons. | #625A22 at 6% | #FFFFFF at 6% |
-| ![](pictures/fill-highlight-strong.svg) | `fill/highlight-strong` | Chips, key caps, what is current or held on. | #56512E at 12% | #FFFFFF at 15% |
+| ![](pictures/fill-highlight.svg) | `fill/highlight` | Hover and selection: rows, menu items, soft buttons. Key caps. | #625A22 at 6% | #FFFFFF at 6% |
+| ![](pictures/fill-highlight-strong.svg) | `fill/highlight-strong` | Chips, what is current or held on. | #56512E at 12% | #FFFFFF at 15% |
 | ![](pictures/fill-highlight-strong-inverse.svg) | `fill/highlight-strong-inverse` | A divider inside a primary button. | #FFFFFF at 15% | #56512E at 12% |
 | ![](pictures/fill-primary.svg) | `fill/primary` | The primary button. | #292929 | #EAEBE5 |
 | ![](pictures/fill-primary-hover.svg) | `fill/primary-hover` | The primary button under the pointer. | #3F3F3E | #D6D7D0 |
@@ -253,6 +253,7 @@ How round corners are.
 | `radius/chip-m` | 8 | The corners of a Rounded chip, size M. |
 | `radius/chip-l` | 8 | The corners of a Rounded chip, size L. |
 | `radius/tooltip` | 6 | The corners of a tooltip. |
+| `radius/key` | 6 | The corners of a key cap. |
 
 ## Sizes
 
@@ -293,6 +294,7 @@ Heights, widths and line weights.
 | `size/chip-l` | 32 | The height of a chip, size L. |
 | `size/avatar-xs` | 16 | The round initial in an input chip, size S. |
 | `size/card-image-min` | 96 | The least height of a card’s picture, which takes the height the card’s words leave. |
+| `size/key-cap` | 22 | The height and least width of a key cap. |
 | `width/label` | 58 | The column a field’s name stands in, beside the field. |
 | `width/dialog-s` | 384 | A dialog that asks one thing: alerts. |
 | `width/dialog-m` | 480 | A dialog that holds a short form. |
