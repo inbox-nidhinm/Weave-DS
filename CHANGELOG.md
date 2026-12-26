@@ -2,6 +2,13 @@
 
 Every commit raises the version by one. After v0.0.99 comes v0.1.00.
 
+## v0.0.17
+
+27 December 2026
+
+- Divider, new: a line that parts one group from the next, lying down or standing up. It is always 0.5, and what holds it gives the space around it.
+- Card and Dialog: their lines are the Divider now. They look as they did.
+
 ## v0.0.16
 
 26 December 2026

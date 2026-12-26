@@ -1,0 +1,94 @@
+{
+  "name": "Divider",
+  "group": "Surfaces",
+  "summary": "A line that parts one group from the next, where space alone does not.",
+  "use": ["Between the sections of a panel, from edge to edge.", "Between groups of controls in a row, standing up.", "Between two panels side by side, or one above the other.", "Under the header and above the foot of a [Card](../card/README.md) or a [Dialog](../dialog/README.md), which have it built in."],
+  "instead": ["Try space first. Use a line only where space alone does not part the groups.", "In a [Menu](../menu/README.md), use the Menu divider, which is 8 in at the sides and brings its own space.", "The outline of a card or a field is its own line, not dividers put together."],
+  "anatomy": {
+    "picture": "anatomy.png",
+    "scale": "Twice the size, between two groups of rows.",
+    "notes": ["Line: 0.5 (line/hairline) in border/hairline, in both directions. Never thicker.", "Length: as wide as what it parts, or as tall as the row or the panels it stands between.", "Space, shaded: not part of the divider. What holds it gives the space, here 8, the same on both sides."],
+    "layers": [
+      [0, "Divider"]
+    ]
+  },
+  "details": ["Between the sections of a panel: edge to edge, with 8 (space/8) above and below. In a card, 16 (space/16).", "Between controls: as tall as the controls, with 8 (space/8) on each side.", "Between panels: edge to edge, with no space.", "It is never first, never last and never beside another divider."],
+  "behaviour": [
+    {
+      "when": "Pointer over the line",
+      "what": "Nothing. The line is not a thing to press.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Pointer over a line between two panels side by side that can be resized",
+      "what": "The pointer changes within 3 of the line on either side, so it is easy to catch. The line looks the same.",
+      "pointer": "resize-horizontal"
+    },
+    {
+      "when": "The same, one panel above the other",
+      "what": "The pointer changes within 3 of the line above and below.",
+      "pointer": "resize-vertical"
+    },
+    {
+      "when": "A drag there",
+      "what": "The panels on either side grow and shrink with the pointer, and stop at their smallest and largest sizes. The size is kept for next time. The pointer stays the one for its direction.",
+      "pointer": "resize-horizontal"
+    },
+    {
+      "when": "What it parts changes size",
+      "what": "The line follows, so edge to edge stays edge to edge. It is 0.5 at every size.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "The group on one side is hidden",
+      "what": "The line goes with it.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Tab and the arrow keys",
+      "what": "Pass over it.",
+      "pointer": "arrow"
+    }
+  ],
+  "parts": [
+    {
+      "name": "Divider",
+      "options": [
+        {
+          "name": "Direction",
+          "kind": "choice",
+          "what": "Horizontal lies between things one above the other. Vertical stands between things side by side.",
+          "values": ["Horizontal", "Vertical"],
+          "default": "Horizontal"
+        }
+      ],
+      "layers": [
+        {
+          "name": "Itself",
+          "values": {
+            "width": [
+              {"when": {"Direction": ["Horizontal"]}, "value": "fill"},
+              {"when": {"Direction": ["Vertical"]}, "value": "line/hairline"}
+            ],
+            "height": [
+              {"when": {"Direction": ["Horizontal"]}, "value": "line/hairline"},
+              {"when": {"Direction": ["Vertical"]}, "value": "fill"}
+            ],
+            "fill": "border/hairline"
+          }
+        }
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "file": "options.png",
+      "title": "Options"
+    },
+    {
+      "file": "in-place.png",
+      "title": "In place",
+      "note": "What holds the line gives the space, the same on both sides."
+    }
+  ]
+}

@@ -71,7 +71,7 @@ Dialog
 - It stands over the page, which is dimmed with `overlay/scrim`.
 - Its height follows what is inside. The middle shows at most 320 (height/dialog-body), then scrolls.
 - Buttons stand at the right, the main one last. Name them by what they do, Save or Delete, never Yes or OK.
-- Content has a line under the header and another above the foot.
+- Content has a [Divider](../divider/README.md) under the header and another above the foot.
 
 ## Pictures
 
@@ -303,13 +303,13 @@ Shown when Type Form or Content. Turned on by *Has close*. A [Button](../button/
 
 #### Divider
 
-Shown when Type Content.
+Shown when Type Content. A [Divider](../divider/README.md).
 
 |  | When | Value |
 | --- | --- | --- |
+| Its Direction |  | Horizontal |
 | Width |  | fill |
 | Height |  | `line/hairline` |
-| Fill |  | `border/hairline` |
 
 #### Dialog Body > Content > Paragraph
 
@@ -324,10 +324,10 @@ Shown when Type Content.
 
 #### Divider 2
 
-Shown when Type Content.
+Shown when Type Content. A [Divider](../divider/README.md).
 
 |  | When | Value |
 | --- | --- | --- |
+| Its Direction |  | Horizontal |
 | Width |  | fill |
 | Height |  | `line/hairline` |
-| Fill |  | `border/hairline` |

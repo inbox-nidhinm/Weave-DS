@@ -74,7 +74,7 @@
         {
           "name": "Has dividers",
           "kind": "on or off",
-          "what": "Adds a line across the whole card under the header and above the foot, with 16 on each side.",
+          "what": "Adds a [Divider](../divider/README.md) across the whole card under the header and above the foot, with 16 on each side.",
           "default": "off"
         },
         {
@@ -210,10 +210,13 @@
         },
         {
           "name": "Divider > Line",
+          "holds": "Divider",
+          "set to": {
+            "Direction": "Horizontal"
+          },
           "values": {
             "placed": "left -6, right -6, top 16",
-            "height": "line/hairline",
-            "fill": "border/hairline"
+            "height": "line/hairline"
           }
         },
         {
@@ -256,10 +259,13 @@
         },
         {
           "name": "Divider 2 > Line",
+          "holds": "Divider",
+          "set to": {
+            "Direction": "Horizontal"
+          },
           "values": {
             "placed": "left -6, right -6, top 16",
-            "height": "line/hairline",
-            "fill": "border/hairline"
+            "height": "line/hairline"
           }
         },
         {

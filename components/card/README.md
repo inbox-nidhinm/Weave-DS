@@ -54,7 +54,7 @@ Card
 | Has content | On, off | Off | Shows the content. |
 | Has footer | On, off | Off | Shows the foot. |
 | Content | Anything |  | A few words by default, or anything else, 16 apart. A form puts its fields here. |
-| Has dividers | On, off | Off | Adds a line across the whole card under the header and above the foot, with 16 on each side. |
+| Has dividers | On, off | Off | Adds a [Divider](../divider/README.md) across the whole card under the header and above the foot, with 16 on each side. |
 | Actions | Anything |  | Two small buttons in a row by default, or any buttons. |
 | Kind | Elevated, Filled, Outlined | Elevated | Elevated, the main one, is raised with a shadow. Filled is sunk into the page. Outlined has only a line. |
 | State | Rest, Hover, Selected | Rest | What is happening to it now. A card that only holds things stays at Rest. |
@@ -183,11 +183,13 @@ Turned on by *Has dividers*.
 
 #### Divider > Line
 
+A [Divider](../divider/README.md).
+
 |  | When | Value |
 | --- | --- | --- |
+| Its Direction |  | Horizontal |
 | Placed |  | left -6, right -6, top 16 |
 | Height |  | `line/hairline` |
-| Fill |  | `border/hairline` |
 
 #### Card Content
 
@@ -231,11 +233,13 @@ Turned on by *Has dividers*.
 
 #### Divider 2 > Line
 
+A [Divider](../divider/README.md).
+
 |  | When | Value |
 | --- | --- | --- |
+| Its Direction |  | Horizontal |
 | Placed |  | left -6, right -6, top 16 |
 | Height |  | `line/hairline` |
-| Fill |  | `border/hairline` |
 
 #### Card Footer
 

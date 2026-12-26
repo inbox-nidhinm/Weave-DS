@@ -26,7 +26,7 @@
       [1, "Close"]
     ]
   },
-  "details": ["It stands over the page, which is dimmed with overlay/scrim.", "Its height follows what is inside. The middle shows at most 320 (height/dialog-body), then scrolls.", "Buttons stand at the right, the main one last. Name them by what they do, Save or Delete, never Yes or OK.", "Content has a line under the header and another above the foot."],
+  "details": ["It stands over the page, which is dimmed with overlay/scrim.", "Its height follows what is inside. The middle shows at most 320 (height/dialog-body), then scrolls.", "Buttons stand at the right, the main one last. Name them by what they do, Save or Delete, never Yes or OK.", "Content has a [Divider](../divider/README.md) under the header and another above the foot."],
   "parts": [
     {
       "name": "Dialog",
@@ -346,10 +346,13 @@
               "Type": ["Content"]
             }
           ],
+          "holds": "Divider",
+          "set to": {
+            "Direction": "Horizontal"
+          },
           "values": {
             "width": "fill",
-            "height": "line/hairline",
-            "fill": "border/hairline"
+            "height": "line/hairline"
           }
         },
         {
@@ -373,10 +376,13 @@
               "Type": ["Content"]
             }
           ],
+          "holds": "Divider",
+          "set to": {
+            "Direction": "Horizontal"
+          },
           "values": {
             "width": "fill",
-            "height": "line/hairline",
-            "fill": "border/hairline"
+            "height": "line/hairline"
           }
         }
       ]
