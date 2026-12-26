@@ -44,7 +44,7 @@ Menu field
 
 ## How it looks and behaves
 
-- Its menu looks as the list of a [Combo box](../combo-box/README.md) does. The menu has no page of its own yet.
+- What it opens is a [Menu](../menu/README.md), with a tick on the value in use.
 - Hover: `fill/highlight`, laid over the field’s own fill.
 - Focus, and while its menu is open: a 1 point `border/focus` line.
 - Disabled: the whole of it at `opacity/disabled`.

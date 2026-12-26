@@ -96,10 +96,12 @@
   --size-avatar-xs: 16px;
   --size-card-image-min: 96px;
   --size-key-cap: 22px;
+  --size-menu-heading: 26px;
   --width-label: 58px;
   --width-dialog-s: 384px;
   --width-dialog-m: 480px;
   --width-dialog-l: 640px;
+  --width-menu: 168px;
   --line-hairline: 0.5px;
   --line-line: 1.5px;
   --line-heavy: 2px;

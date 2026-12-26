@@ -48,6 +48,7 @@ Each folder holds one component: a `README.md` to read, a `.json` file with the 
 | --- | --- |
 | [Card](card/README.md) | A card for one thing to open: a picture, its name and a line about it. |
 | [Dialog](dialog/README.md) | A question or a short task that has to be dealt with before going back to the page. |
+| [Menu](menu/README.md) | A short list of things to do or choose, which goes away when one is picked. |
 
 ## Status and messages
 
@@ -72,7 +73,7 @@ Each folder holds one component: a `README.md` to read, a `.json` file with the 
 
 ## Not made yet
 
-Weave is still being made. There is no menu on its own (its look is given with the [Combo box](combo-box/README.md)), and no tabs, drawer, or passing message that leaves by itself.
+Weave is still being made. There are no tabs, no drawer, and no passing message that leaves by itself.
 
 ## Reading the values
 

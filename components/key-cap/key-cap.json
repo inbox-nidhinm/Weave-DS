@@ -2,7 +2,7 @@
   "name": "Key cap",
   "group": "Status and messages",
   "summary": "Shows the key that does the same thing.",
-  "use": ["At the end of a menu item, for its shortcut.", "In a list of shortcuts, at the end of each row.", "Gesture, in the same list, for what the mouse does: click, drag, scroll."],
+  "use": ["At the end of an item in a [Menu](../menu/README.md), for its shortcut.", "In a list of shortcuts, at the end of each row.", "Gesture, in the same list, for what the mouse does: click, drag, scroll."],
   "instead": ["In a [Tooltip](../tooltip/README.md) the key is plain words after the name: Export (⌘E).", "To mark or count something, use a [Badge](../badge/README.md).", "For something to press, use a [Button](../button/README.md). A key cap is only a label."],
   "anatomy": {
     "picture": "anatomy.png",

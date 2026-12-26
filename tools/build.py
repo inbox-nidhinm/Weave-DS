@@ -504,7 +504,7 @@ for folder_name, c in sources.items():
         out.append(anatomy_page(c["anatomy"], where, "##"))
         used.add(c["anatomy"]["picture"])
     if parts and any(p["options"] for p in parts):
-        out.append("## Options" + "".join(f"\n\n### {p['name']}\n\n{options_page(p)}" if len(parts) > 1 else f"\n\n{options_page(p)}" for p in parts))
+        out.append("## Options" + "".join(f"\n\n### {p['name']}\n\n{options_page(p)}" if len(parts) > 1 else f"\n\n{options_page(p)}" for p in parts if p["options"]))
     out.append("## How it looks and behaves\n\n" + bullets(c["details"], where))
     if "behaviour" in c:
         for row in c["behaviour"]:
@@ -532,7 +532,7 @@ if stray := {c["group"] for c in sources.values()} - set(re.findall(r"^## (.+)$"
     faults.append(f"components: no place on the page for {stray}")
 index.append("""## Not made yet
 
-Weave is still being made. There is no menu on its own (its look is given with the [Combo box](combo-box/README.md)), and no tabs, drawer, or passing message that leaves by itself.
+Weave is still being made. There are no tabs, no drawer, and no passing message that leaves by itself.
 
 ## Reading the values
 

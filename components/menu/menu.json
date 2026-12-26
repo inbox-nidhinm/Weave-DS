@@ -1,0 +1,400 @@
+{
+  "name": "Menu",
+  "group": "Surfaces",
+  "summary": "A short list of things to do or choose, which goes away when one is picked.",
+  "use": ["On a right-click, for what can be done with the thing under the pointer.", "Under a control, for more than fits on it: a button with a chevron, a [Menu field](../menu-field/README.md), a [Split button](../split-button/README.md).", "Beside an item of another menu, as its submenu."],
+  "instead": ["To choose a value in a form, use a [Menu field](../menu-field/README.md), which opens a menu.", "For a long list that is searched by typing, use a [Combo box](../combo-box/README.md).", "For up to five choices worth seeing at once, use a [Segmented button](../segmented-button/README.md).", "For something to read or fill in, use a [Dialog](../dialog/README.md)."],
+  "anatomy": {
+    "picture": "anatomy.png",
+    "scale": "Twice the size.",
+    "notes": ["Frame: 12 round, surface/elevated, solid, with a 0.5 border/hairline line and the shadow/floating shadow. As wide as its longest item, and at least 168.", "Padding, shaded: 4 on every side, so the 8 round items follow the 12 round menu.", "Items: 28 high, one under the other with no gap.", "Divider: a 0.5 border/hairline line, 8 in at the sides, 4 above and below. It sets apart kinds of thing, and always what cannot be undone."],
+    "layers": [
+      [0, "Menu"],
+      [1, "Items"],
+      [2, "Copy"],
+      [2, "Paste"],
+      [2, "Duplicate"],
+      [2, "Divider"],
+      [2, "Delete"]
+    ]
+  },
+  "details": ["A menu is made of menu items, menu headings and menu dividers, one under the other.", "It is as wide as its longest item needs, and at least width/menu. No item’s words are cut short.", "A menu keeps to one kind of end, so its right edge stays level. An item with nothing to show there ends in nothing.", "Give an icon to every item in a menu, or to none.", "The choice in force has a tick. Where the items show their keys, a key stands in the tick’s place, so it is Current instead: on fill/highlight-strong.", "What cannot easily be undone is a Danger item, last, after a divider.", "It opens 4 (space/4) under its control, level with its start. A submenu stands 2 (space/2) beside its menu, with its first item level with the item that opened it.", "It stays 8 (space/8) inside the window, and shows and goes at once, with no fade."],
+  "behaviour": [
+    {
+      "when": "Right-click",
+      "what": "The thing under the pointer is picked, and its menu shows at once, with its corner at the pointer. On an empty place, the menu is for the place itself.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "A click on a control that has a menu",
+      "what": "The menu shows 4 below the control, level with its start. From a bar along the bottom of the window, it goes up instead.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Near an edge",
+      "what": "The menu moves to stay 8 inside the window.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Pointer comes onto an item",
+      "what": "It lights. The arrow keys light an item in the same way, and only one is lit at a time.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "A click on an item",
+      "what": "The menu goes, then the command runs. Where the items are choices, that one is now in force.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "An item that cannot be used",
+      "what": "It does not light, a click on it does nothing and the menu stays.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "An item that opens a submenu",
+      "what": "The submenu opens as soon as the pointer is on it: to the right, or to the left when there is no room. The item stays lit while the submenu is out. A submenu never opens another.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Pointer goes on to another item",
+      "what": "The submenu goes. On the way from its item to the submenu, it stays.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "A click anywhere else",
+      "what": "The menu goes, and the click does nothing more. Over a pop-up, only the menu goes and the pop-up stays.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Up and Down",
+      "what": "Light the next item that can be used, going round from the last to the first. Headings, dividers and disabled items are passed over.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Return or Space",
+      "what": "Picks the lit item. On an item with a submenu, opens it and lights its first item.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Right and Left",
+      "what": "Right opens the lit item’s submenu and goes into it. Left comes back out.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "A letter",
+      "what": "Lights the next item that starts with it.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Escape",
+      "what": "The menu goes, with its submenu, and nothing is picked.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Any other key",
+      "what": "Nothing. While a menu is up, every key is the menu’s.",
+      "pointer": "arrow"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Menu item",
+      "summary": "One thing a menu offers. Only inside a menu: it is not a row of a list or a table.",
+      "anatomy": {
+        "picture": "item-anatomy.png",
+        "scale": "Three times the size.",
+        "notes": ["Frame: 28 high, 8 round, as wide as the menu. It has no ground until it is lit.", "Padding, shaded: 8 at the start. At the end, 3 beside a key cap, the same as above and below it, and 8 beside anything else.", "Icon: 16 in ink/secondary, softer than the words, if there is one, 8 before them. In ink/danger on a Danger item.", "Label: Label M in ink/primary, on one line and never cut short.", "Key cap: the shortcut. A tick or an arrow, 16 in ink/secondary, can stand here instead, or nothing."],
+        "layers": [
+          [0, "Menu item"],
+          [1, "Icon"],
+          [1, "Label"],
+          [1, "Key cap"]
+        ]
+      },
+      "forms": [
+        {
+          "name": "None",
+          "shows": "Only its words."
+        },
+        {
+          "name": "Key cap",
+          "shows": "Its shortcut, on a [Key cap](../key-cap/README.md)."
+        },
+        {
+          "name": "Tick",
+          "shows": "That it is the choice in force."
+        },
+        {
+          "name": "Arrow",
+          "shows": "That it opens a submenu."
+        }
+      ],
+      "picture": "item-options.png"
+    }
+  ],
+  "resizes": "A menu’s width is set by its longest item: 200 is only the size it is drawn at.",
+  "parts": [
+    {
+      "name": "Menu",
+      "options": [
+        {
+          "name": "Items",
+          "kind": "place",
+          "what": "Its menu items, headings and dividers, one under the other with no gap, each as wide as the menu."
+        }
+      ],
+      "layers": [
+        {
+          "name": "Itself",
+          "values": {
+            "width": 200,
+            "least width": "width/menu",
+            "height": "hug",
+            "layout": "column",
+            "padding": "space/4",
+            "align": "start, start",
+            "fill": "surface/elevated",
+            "line": "border/hairline",
+            "line width": 0.5,
+            "line sits": "inside",
+            "radius": "radius/menu",
+            "shadow": "shadow/floating"
+          }
+        },
+        {
+          "name": "Items",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "layout": "column",
+            "align": "start, start"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Menu item",
+      "options": [
+        {
+          "name": "Label",
+          "kind": "words",
+          "what": "What it does, on one line.",
+          "default": "Copy"
+        },
+        {
+          "name": "Has icon",
+          "kind": "on or off",
+          "what": "Shows an icon before the words.",
+          "default": "off"
+        },
+        {
+          "name": "Icon",
+          "kind": "icon",
+          "what": "Which icon that is.",
+          "default": "copy"
+        },
+        {
+          "name": "End",
+          "kind": "choice",
+          "what": "What stands at its end: nothing, its shortcut, a tick on the choice in force, or an arrow for a submenu.",
+          "values": ["None", "Key cap", "Tick", "Arrow"],
+          "default": "None"
+        },
+        {
+          "name": "Tone",
+          "kind": "choice",
+          "what": "Danger is for what cannot easily be undone. It ends in nothing or a key cap.",
+          "values": ["Neutral", "Danger"],
+          "default": "Neutral"
+        },
+        {
+          "name": "State",
+          "kind": "choice",
+          "what": "What is happening to it now. Hover is for the pointer and the arrow keys. Current is the choice in force where the items show their keys, so never with a tick, an arrow or Danger.",
+          "values": ["Rest", "Hover", "Current", "Disabled"],
+          "default": "Rest"
+        }
+      ],
+      "layers": [
+        {
+          "name": "Itself",
+          "values": {
+            "width": "fill",
+            "height": "size/control",
+            "layout": "row",
+            "gap": "space/8",
+            "padding": [
+              {"when": {"End": ["Key cap"]}, "value": "0, space/3, 0, space/8"},
+              {"when": {"End": ["None", "Tick", "Arrow"]}, "value": "0, space/8"}
+            ],
+            "align": "start, centre",
+            "fill": [
+              {"when": {"State": ["Rest", "Disabled"]}, "value": "none"},
+              {"when": {"Tone": ["Neutral"], "State": ["Hover"]}, "value": "fill/highlight"},
+              {"when": {"Tone": ["Danger"], "State": ["Hover"]}, "value": "fill/danger-highlight"},
+              {"when": {"State": ["Current"]}, "value": "fill/highlight-strong"}
+            ],
+            "radius": "radius/row",
+            "opacity": [
+              {"when": {"State": ["Rest", "Hover", "Current"]}, "value": "full"},
+              {"when": {"State": ["Disabled"]}, "value": "opacity/disabled"}
+            ]
+          }
+        },
+        {
+          "name": "Icon",
+          "turned on by": "Has icon",
+          "icon from": "Icon",
+          "values": {
+            "size": 16,
+            "colour": [
+              {"when": {"Tone": ["Neutral"]}, "value": "ink/secondary"},
+              {"when": {"Tone": ["Danger"]}, "value": "ink/danger"}
+            ],
+            "line width": 1.3
+          }
+        },
+        {
+          "name": "Label",
+          "words from": "Label",
+          "values": {
+            "width": "hug",
+            "height": "hug",
+            "text style": "text/label/m",
+            "colour": [
+              {"when": {"Tone": ["Neutral"]}, "value": "ink/primary"},
+              {"when": {"Tone": ["Danger"]}, "value": "ink/danger"}
+            ]
+          }
+        },
+        {
+          "name": "Spacer",
+          "values": {
+            "width": "fill",
+            "least width": [
+              {"when": {"End": ["Key cap", "Tick", "Arrow"]}, "value": "space/20"},
+              {"when": {"End": ["None"]}, "value": "none"}
+            ]
+          }
+        },
+        {
+          "name": "Key cap",
+          "shown when": [
+            {
+              "End": ["Key cap"]
+            }
+          ],
+          "holds": "Key cap",
+          "set to": {
+            "Kind": "Key"
+          },
+          "values": {
+            "width": "hug",
+            "height": "size/key-cap"
+          }
+        },
+        {
+          "name": "Tick",
+          "shown when": [
+            {
+              "End": ["Tick"]
+            }
+          ],
+          "values": {
+            "icon": "check",
+            "size": 16,
+            "colour": "ink/secondary",
+            "line width": 1.3
+          }
+        },
+        {
+          "name": "Arrow",
+          "shown when": [
+            {
+              "End": ["Arrow"]
+            }
+          ],
+          "values": {
+            "icon": "chevron-right",
+            "size": 16,
+            "colour": "ink/secondary",
+            "line width": 1.3
+          }
+        }
+      ]
+    },
+    {
+      "name": "Menu heading",
+      "options": [
+        {
+          "name": "Heading",
+          "kind": "words",
+          "what": "Names the items under it. It does not light, and the arrow keys pass over it.",
+          "default": "Folders"
+        }
+      ],
+      "layers": [
+        {
+          "name": "Itself",
+          "values": {
+            "width": "fill",
+            "height": "size/menu-heading",
+            "layout": "row",
+            "padding": "0, space/8, space/2, space/8",
+            "align": "start, end"
+          }
+        },
+        {
+          "name": "Heading",
+          "words from": "Heading",
+          "values": {
+            "width": "hug",
+            "height": "hug",
+            "text style": "text/label/s",
+            "colour": "ink/tertiary"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Menu divider",
+      "options": [],
+      "layers": [
+        {
+          "name": "Itself",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "layout": "column",
+            "padding": "space/4, space/8",
+            "align": "start, start"
+          }
+        },
+        {
+          "name": "Line",
+          "values": {
+            "width": "fill",
+            "height": "line/hairline",
+            "fill": "border/hairline"
+          }
+        }
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "file": "options.png",
+      "title": "Options"
+    },
+    {
+      "file": "in-place.png",
+      "title": "In place",
+      "note": "On top of everything, and never outside the window."
+    },
+    {
+      "file": "item-every-variant.png",
+      "title": "Every menu item",
+      "note": "Each cell: Rest, Hover, Current, Disabled. Current is only for items that end in a key cap or in nothing, and never for Danger."
+    }
+  ]
+}

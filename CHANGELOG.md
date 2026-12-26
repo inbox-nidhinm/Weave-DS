@@ -2,6 +2,15 @@
 
 Every commit raises the version by one. After v0.0.99 comes v0.1.00.
 
+## v0.0.14
+
+26 December 2026
+
+- Menu, new: a short list of things to do or choose, on a right-click, under a control or as a submenu. Its page also holds the menu item, the menu heading and the menu divider.
+- An icon at the start of a menu item is in `ink/secondary`, softer than its words. On a Danger item it stays `ink/danger`.
+- Two new tokens, `size/menu-heading` and `width/menu`.
+- Menu field: what it opens is the new Menu, so its tick is in `ink/secondary`.
+
 ## v0.0.13
 
 26 December 2026

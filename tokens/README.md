@@ -295,10 +295,12 @@ Heights, widths and line weights.
 | `size/avatar-xs` | 16 | The round initial in an input chip, size S. |
 | `size/card-image-min` | 96 | The least height of a card’s picture, which takes the height the card’s words leave. |
 | `size/key-cap` | 22 | The height and least width of a key cap. |
+| `size/menu-heading` | 26 | A heading over a group of items in a menu. |
 | `width/label` | 58 | The column a field’s name stands in, beside the field. |
 | `width/dialog-s` | 384 | A dialog that asks one thing: alerts. |
 | `width/dialog-m` | 480 | A dialog that holds a short form. |
 | `width/dialog-l` | 640 | A dialog for reading or browsing. |
+| `width/menu` | 168 | The least width of a menu. |
 | `line/hairline` | 0.5 | Every ordinary line. Never 1. |
 | `line/line` | 1.5 | Outlines that must be seen. |
 | `line/heavy` | 2 | A line that has to carry: a drop mark, a chosen edge. |

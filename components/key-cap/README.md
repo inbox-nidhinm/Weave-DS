@@ -8,7 +8,7 @@ Shows the key that does the same thing.
 
 ## When to use it
 
-- At the end of a menu item, for its shortcut.
+- At the end of an item in a [Menu](../menu/README.md), for its shortcut.
 - In a list of shortcuts, at the end of each row.
 - Gesture, in the same list, for what the mouse does: click, drag, scroll.
 
