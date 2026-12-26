@@ -2,6 +2,12 @@
 
 Every commit raises the version by one. After v0.0.99 comes v0.1.00.
 
+## v0.0.15
+
+26 December 2026
+
+- Combo box: its list is the Menu now, so the tick is in `ink/secondary`, softer than before. It opens where it did, as wide as the field.
+
 ## v0.0.14
 
 26 December 2026

@@ -23,8 +23,8 @@ Twice the size.
 
 - Gap, shaded: the list opens 4 under the field, as wide as it.
 - Field: a Text field with a chevron at its end, pointing up while the list is open.
-- List: the menu surface, 12 round, 4 inside, with the `shadow/floating` shadow.
-- Menu item: 28 high, 8 round. The highlight is `fill/highlight`; the value in use is ticked.
+- Menu: a [Menu](../menu/README.md), 12 round and 4 inside, as wide as the field.
+- Items: a menu item each. The first match is lit; the value in use has a tick.
 
 What is inside what:
 
@@ -33,14 +33,11 @@ Combo box
 ├─ Field
 │  ├─ Value
 │  └─ Chevron
-└─ List
-   ├─ Menu item
-   │  └─ Label
-   ├─ Menu item
-   │  ├─ Label
-   │  └─ Check
-   └─ Menu item
-      └─ Label
+└─ Menu
+   └─ Items
+      ├─ Delivery
+      ├─ Design
+      └─ Developer relations
 ```
 
 ## Options
@@ -54,7 +51,8 @@ Combo box
 ## How it looks and behaves
 
 - It takes only what is in its list.
-- The first match is highlighted with `fill/highlight`; the value in use is ticked.
+- Its list is a [Menu](../menu/README.md) with an item for each choice. Unlike other menus, it leaves the keyboard with the field, so typing goes on.
+- The first match is lit, on `fill/highlight`, and the value in use has a tick.
 - When nothing matches, the list shows one line, No matches, in `ink/tertiary`.
 - Hover, Focus and Disabled are the [Text field](../text-field/README.md)’s.
 
@@ -181,111 +179,50 @@ Shown when State Open.
 | Colour |  | `ink/secondary` |
 | Line width |  | 1.3 |
 
-#### List
+#### Menu
 
-Shown when State Open.
+Shown when State Open. A [Menu](../menu/README.md).
 
 |  | When | Value |
 | --- | --- | --- |
 | Width |  | fill |
 | Height |  | hug |
-| Layout |  | column |
-| Padding |  | `space/4` |
-| Align |  | start, start |
-| Fill |  | `surface/elevated` |
-| Line |  | `border/hairline` |
-| Line width |  | 0.5 |
-| Line sits |  | inside |
-| Radius |  | `radius/menu` |
-| Clips |  | yes |
-| Shadow |  | `shadow/floating` |
 
-#### List > Menu item
+#### Menu > Items > Delivery
 
-Shown when State Open.
+Shown when State Open. A [Menu item](../menu/README.md).
 
 |  | When | Value |
 | --- | --- | --- |
+| Its Label |  | Delivery |
+| Its End |  | None |
+| Its Tone |  | Neutral |
+| Its State |  | Hover |
 | Width |  | fill |
 | Height |  | `size/control` |
-| Layout |  | row |
-| Gap |  | `space/8` |
-| Padding |  | 0, `space/8` |
-| Align |  | start, centre |
-| Fill |  | `fill/highlight` |
-| Radius |  | `radius/control` |
-| Clips |  | yes |
 
-#### List > Menu item > Label
+#### Menu > Items > Design
 
-Shown when State Open.
+Shown when State Open. A [Menu item](../menu/README.md).
 
 |  | When | Value |
 | --- | --- | --- |
-| Width |  | fill |
-| Height |  | hug |
-| Text style |  | `text/label/m` |
-| Colour |  | `ink/primary` |
-
-#### List > Menu item 2
-
-Shown when State Open.
-
-|  | When | Value |
-| --- | --- | --- |
+| Its Label |  | Design |
+| Its End |  | Tick |
+| Its Tone |  | Neutral |
+| Its State |  | Rest |
 | Width |  | fill |
 | Height |  | `size/control` |
-| Layout |  | row |
-| Gap |  | `space/8` |
-| Padding |  | 0, `space/8` |
-| Align |  | start, centre |
-| Radius |  | `radius/control` |
-| Clips |  | yes |
 
-#### List > Menu item 2 > Label
+#### Menu > Items > Developer relations
 
-Shown when State Open.
+Shown when State Open. A [Menu item](../menu/README.md).
 
 |  | When | Value |
 | --- | --- | --- |
-| Width |  | fill |
-| Height |  | hug |
-| Text style |  | `text/label/m` |
-| Colour |  | `ink/primary` |
-
-#### List > Menu item 2 > Check
-
-Shown when State Open.
-
-|  | When | Value |
-| --- | --- | --- |
-| Icon |  | check |
-| Size |  | 16 |
-| Colour |  | `ink/primary` |
-| Line width |  | 1.3 |
-
-#### List > Menu item 3
-
-Shown when State Open.
-
-|  | When | Value |
-| --- | --- | --- |
+| Its Label |  | Developer relations |
+| Its End |  | None |
+| Its Tone |  | Neutral |
+| Its State |  | Rest |
 | Width |  | fill |
 | Height |  | `size/control` |
-| Layout |  | row |
-| Gap |  | `space/8` |
-| Padding |  | 0, `space/8` |
-| Align |  | start, centre |
-| Radius |  | `radius/control` |
-| Clips |  | yes |
-
-#### List > Menu item 3 > Label
-
-Shown when State Open.
-
-|  | When | Value |
-| --- | --- | --- |
-| Width |  | fill |
-| Height |  | hug |
-| Text style |  | `text/label/m` |
-| Colour |  | `ink/primary` |
