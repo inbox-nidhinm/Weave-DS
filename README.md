@@ -44,6 +44,7 @@ It follows the device’s light or dark. To hold one, set `data-theme="light"` o
 - Colour means something: olive is what is chosen or matters most, red is what cannot be undone or has failed. Everything else is grey.
 - One Primary button in a view.
 - Ordinary lines are half a point, never one. The one-point line is for focus and errors.
+- A solid part that sits close to an edge has the same room on each side it hugs, and its corners there follow the edge’s: the outer corner less the room between. When the edge only shows on hover, the corners ease to it.
 - The keyboard’s place always shows, as a ring or a line in `border/focus`.
 - A part says what it is with an icon, one or two letters or a word. Anything longer goes in a tooltip.
 - Nothing explains itself in small print on the screen. States are shown.

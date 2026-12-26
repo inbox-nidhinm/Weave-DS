@@ -97,6 +97,9 @@
   --size-card-image-min: 96px;
   --size-key-cap: 22px;
   --size-menu-heading: 26px;
+  --size-list-row: 32px;
+  --size-list-row-picture: 48px;
+  --size-list-picture: 64px;
   --width-label: 58px;
   --width-dialog-s: 384px;
   --width-dialog-m: 480px;
@@ -132,6 +135,9 @@
   --radius-chip-l: 8px;
   --radius-tooltip: 6px;
   --radius-key: 6px;
+  --radius-row-inner: 2px;
+  --radius-card-inner: 6px;
+  --radius-key-inner: 5px;
   --space-1: 1px;
   --space-2: 2px;
   --space-3: 3px;

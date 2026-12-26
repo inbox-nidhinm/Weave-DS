@@ -3,7 +3,7 @@
   "group": "Data",
   "summary": "Rows and columns, in two kinds: a Celled table for dense data, and a List table for people or things in a dashboard.",
   "use": ["Celled table, with a line round every cell and a tinted top row, for data read across and down.", "List table, with a line under each row and none between columns, for lists of people or things."],
-  "instead": ["For things known by their picture, use [Cards](../card/README.md)."],
+  "instead": ["For things on one line each, with nothing to compare, use a [List](../list/README.md).", "For things known by their picture, use [Cards](../card/README.md)."],
   "details": ["Both tables are made of the same parts: a header row and rows, which hold cells.", "Rows are 32, 40 and 48 high at S, M and L. M is the default, S is for dense data, L is roomy.", "Hover: the row takes fill/highlight. Chosen: fill/accent-highlight, with its checkbox ticked. Focus: a 1 point ring in border/focus, inside the row.", "Numbers stand at the right of their column, and so do their names.", "The arrow beside a column’s name shows which way it orders the table. Only one column has one.", "The last row of a table shows no line below it.", "The widths below are a starting point: columns are set to suit what they hold, and one or two of them fill what is left."],
   "parts": [
     {

@@ -1,0 +1,597 @@
+{
+  "name": "List",
+  "group": "Data",
+  "summary": "Things of one kind, one under the other, to pick from or open.",
+  "use": ["In a side panel, for the parts of what is open: its layers, its folders.", "On a page, for things known by their name, each opened with a click: recent projects, files."],
+  "instead": ["For columns to compare, use the List table in [Table](../table/README.md).", "For commands, or a short choice that goes away when one is picked, use a [Menu](../menu/README.md).", "For things known by their picture, use [Cards](../card/README.md)."],
+  "anatomy": {
+    "picture": "anatomy.png",
+    "scale": "Twice the size.",
+    "notes": ["Frame: no ground, line or padding of its own. It takes the ground of the page or panel it is on.", "Heading: 28 high, Label M in ink/tertiary, 10 in, the same as the rows. Only when there are groups to name.", "Rows: List rows, each as wide as the list.", "Gaps, shaded: 2 between rows, so a lit row and a selected one beside it stay apart."],
+    "layers": [
+      [0, "List"],
+      [1, "Rows"],
+      [2, "Folders"],
+      [2, "Launch film"],
+      [2, "Brand"],
+      [2, "Team videos"]
+    ]
+  },
+  "details": ["A list is made of list rows and list headings, one under the other, 2 (space/2) apart.", "It keeps to one kind of row.", "In a panel it stands 8 (space/8) in from the sides. On a page it has no ground.", "A name too long for its row is cut short with three dots.", "A picture in a row has 6 (space/6) above it, below it and at its left, the same on every side that is close to the row’s edge. While the row is lit, the two corners there are 2, the row’s 8 less those 6, so they follow the row’s corners.", "Details and dates are plain words in ink/tertiary, level at the right."],
+  "behaviour": [
+    {
+      "when": "Pointer comes onto a row",
+      "what": "It lights. A Nested row shows its lock and eye as well.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Pointer comes onto a Picture row",
+      "what": "The picture’s left corners ease from 8 to 2 as the row lights. It takes duration/quick with easing/out, and goes back the same way.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "A click on a row",
+      "what": "Selects that row and lets go of the others. In a list of pictures, it opens the row.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Shift and a click",
+      "what": "Selects every row from the last one clicked to this one.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Command and a click",
+      "what": "Adds the row to what is selected, or takes it away.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "A click on the arrow",
+      "what": "Opens or closes the row. What is selected stays selected.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "A click on the lock or eye",
+      "what": "Locks or hides it. When the row is one of several selected, all of them change.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "A double-click",
+      "what": "On a Nested row, the name becomes a field in the row’s place. Other rows are renamed from their menu.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Return, or a click away, while renaming",
+      "what": "Keeps the name that was typed.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Escape while renaming",
+      "what": "Puts the old name back.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Right-click",
+      "what": "Shows the row’s menu, with its corner at the pointer. A row in a list you select from is selected first.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "A drag",
+      "what": "Takes the row along, or every selected row when it is one of them.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Something held over a row",
+      "what": "A row that can take it shows Drop inside. Near the top or bottom of a Nested row, a line shows where it will land.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Something is selected elsewhere",
+      "what": "The list scrolls just far enough to show its row, and opens the rows that hold it.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Up and Down",
+      "what": "Where one row is always chosen, go to the row above or below, and stop at the first and last.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "More rows than fit",
+      "what": "The list scrolls. A heading scrolls with its rows.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Nothing to show",
+      "what": "One line in ink/tertiary says so where the first row would be: No projects yet.",
+      "pointer": "arrow"
+    }
+  ],
+  "sections": [
+    {
+      "name": "List row",
+      "summary": "One thing in a list: a project, a folder, a layer.",
+      "anatomy": {
+        "picture": "row-anatomy.png",
+        "scale": "Three times the size.",
+        "notes": ["Frame: 32 high, 8 round, as wide as the list. It has no ground until it is lit or selected.", "Arrow box, shaded: 16, kept on every row, so names on one level line up with or without an arrow.", "Icon: 16 in ink/secondary, 4 from the arrow and the name. On a Plain row, 8 from the name.", "Label: Label M in ink/secondary-strong, cut short with three dots when there is no room.", "Lock and eye: 24 each, under the pointer in ink/tertiary. One that is on stays, in ink/primary."],
+        "layers": [
+          [0, "List row"],
+          [1, "Start"],
+          [2, "Arrow box"],
+          [3, "Arrow"],
+          [1, "Icon"],
+          [1, "Label"],
+          [1, "Lock"],
+          [1, "Eye"]
+        ]
+      },
+      "forms": [
+        {
+          "name": "Plain",
+          "shows": "A name, with a detail at its end if there is one."
+        },
+        {
+          "name": "Nested",
+          "shows": "A thing that can hold others, with an arrow, a lock and an eye."
+        },
+        {
+          "name": "Picture",
+          "shows": "A project or a file: its picture, name, a detail and a date. It opens on a click."
+        }
+      ],
+      "picture": "row-options.png"
+    }
+  ],
+  "resizes": "A list’s width is set by hand: 240 is only the size it is drawn at.",
+  "parts": [
+    {
+      "name": "List",
+      "options": [
+        {
+          "name": "Rows",
+          "kind": "place",
+          "what": "Its list rows and list headings, one under the other, each as wide as the list."
+        }
+      ],
+      "layers": [
+        {
+          "name": "Itself",
+          "values": {
+            "width": 240,
+            "height": "hug",
+            "layout": "column",
+            "align": "start, start"
+          }
+        },
+        {
+          "name": "Rows",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "layout": "column",
+            "gap": "space/2",
+            "align": "start, start"
+          }
+        }
+      ]
+    },
+    {
+      "name": "List row",
+      "options": [
+        {
+          "name": "Label",
+          "kind": "words",
+          "what": "Its name, on one line.",
+          "default": "Launch film"
+        },
+        {
+          "name": "Has icon",
+          "kind": "on or off",
+          "what": "Shows an icon before the name. Plain and Nested only.",
+          "default": "on"
+        },
+        {
+          "name": "Icon",
+          "kind": "icon",
+          "what": "Which icon that is.",
+          "default": "folder"
+        },
+        {
+          "name": "Has detail",
+          "kind": "on or off",
+          "what": "Shows a detail at the end of a Plain row. A Picture row always has one.",
+          "default": "off"
+        },
+        {
+          "name": "Detail",
+          "kind": "words",
+          "what": "A folder, a date or a count, in a word or two.",
+          "default": "Brand"
+        },
+        {
+          "name": "Date",
+          "kind": "words",
+          "what": "When it was last changed. Picture only.",
+          "default": "12 May 2026"
+        },
+        {
+          "name": "Has arrow",
+          "kind": "on or off",
+          "what": "Shows that a Nested row holds others.",
+          "default": "off"
+        },
+        {
+          "name": "Arrow",
+          "kind": "icon",
+          "what": "chevron-right when it is closed, chevron-down when it is open.",
+          "default": "chevron-right"
+        },
+        {
+          "name": "Level 2",
+          "kind": "on or off",
+          "what": "Goes in by one level. Nested only.",
+          "default": "off"
+        },
+        {
+          "name": "Level 3",
+          "kind": "on or off",
+          "what": "Goes in by one more. Nested only.",
+          "default": "off"
+        },
+        {
+          "name": "Has lock",
+          "kind": "on or off",
+          "what": "Shows that a Nested row is locked.",
+          "default": "off"
+        },
+        {
+          "name": "Kind",
+          "kind": "choice",
+          "what": "Plain is a name. Nested can hold others. Picture is a project or a file.",
+          "values": ["Plain", "Nested", "Picture"],
+          "default": "Plain"
+        },
+        {
+          "name": "State",
+          "kind": "choice",
+          "what": "What is happening to it now. Hidden and Drop before are only for Nested. A Picture row opens on a click, so it only has Rest and Hover.",
+          "values": ["Rest", "Hover", "Selected", "Renaming", "Drop inside", "Hidden", "Drop before"],
+          "default": "Rest"
+        }
+      ],
+      "layers": [
+        {
+          "name": "Itself",
+          "values": {
+            "width": "fill",
+            "height": [
+              {"when": {"Kind": ["Plain", "Nested"]}, "value": "size/list-row"},
+              {"when": {"Kind": ["Picture"]}, "value": "size/list-row-picture"}
+            ],
+            "layout": "row",
+            "gap": [
+              {"when": {"Kind": ["Plain"]}, "value": "space/8"},
+              {"when": {"Kind": ["Nested"]}, "value": "space/4"},
+              {"when": {"Kind": ["Picture"]}, "value": "space/12"}
+            ],
+            "padding": [
+              {"when": {"Kind": ["Plain"]}, "value": "0, space/10"},
+              {"when": {"Kind": ["Nested"]}, "value": "0, space/4, 0, space/6"},
+              {"when": {"Kind": ["Picture"]}, "value": "0, space/10, 0, space/6"}
+            ],
+            "align": "start, centre",
+            "fill": [
+              {"when": {"State": ["Rest", "Hidden", "Drop before"]}, "value": "none"},
+              {"when": {"State": ["Hover", "Selected", "Drop inside"]}, "value": "fill/highlight"},
+              {"when": {"State": ["Renaming"]}, "value": "fill/field"}
+            ],
+            "line": [
+              {"when": {"State": ["Rest", "Hover", "Selected", "Hidden", "Drop before"]}, "value": "none"},
+              {"when": {"State": ["Renaming"]}, "value": "border/focus"},
+              {"when": {"State": ["Drop inside"]}, "value": "ink/accent"}
+            ],
+            "line width": [
+              {"when": {"State": ["Rest", "Hover", "Selected", "Hidden", "Drop before"]}, "value": "none"},
+              {"when": {"State": ["Renaming", "Drop inside"]}, "value": 1}
+            ],
+            "line sits": [
+              {"when": {"State": ["Rest", "Hover", "Selected", "Hidden", "Drop before"]}, "value": "none"},
+              {"when": {"State": ["Renaming", "Drop inside"]}, "value": "inside"}
+            ],
+            "radius": "radius/row",
+            "opacity": [
+              {"when": {"State": ["Rest", "Hover", "Selected", "Renaming", "Drop inside", "Drop before"]}, "value": "full"},
+              {"when": {"State": ["Hidden"]}, "value": "opacity/disabled"}
+            ]
+          }
+        },
+        {
+          "name": "Start",
+          "shown when": [
+            {
+              "Kind": ["Nested"]
+            }
+          ],
+          "values": {
+            "width": "hug",
+            "height": "hug",
+            "layout": "row",
+            "align": "start, centre"
+          }
+        },
+        {
+          "name": "Level 2, in Start",
+          "shown when": [
+            {
+              "Kind": ["Nested"]
+            }
+          ],
+          "turned on by": "Level 2",
+          "values": {
+            "width": "space/12"
+          }
+        },
+        {
+          "name": "Level 3, in Start",
+          "shown when": [
+            {
+              "Kind": ["Nested"]
+            }
+          ],
+          "turned on by": "Level 3",
+          "values": {
+            "width": "space/12"
+          }
+        },
+        {
+          "name": "Arrow box, in Start",
+          "shown when": [
+            {
+              "Kind": ["Nested"]
+            }
+          ],
+          "values": {
+            "width": 16,
+            "height": 16,
+            "layout": "row",
+            "align": "centre, centre"
+          }
+        },
+        {
+          "name": "Arrow, in its box",
+          "shown when": [
+            {
+              "Kind": ["Nested"]
+            }
+          ],
+          "turned on by": "Has arrow",
+          "icon from": "Arrow",
+          "values": {
+            "size": 13,
+            "colour": "ink/secondary",
+            "line width": 1.3
+          }
+        },
+        {
+          "name": "Picture",
+          "shown when": [
+            {
+              "Kind": ["Picture"]
+            }
+          ],
+          "values": {
+            "width": "size/list-picture",
+            "height": 36,
+            "layout": "row",
+            "align": "centre, centre",
+            "fill": "fill/highlight-strong",
+            "radius": [
+              {"when": {"State": ["Hover"]}, "value": "radius/row-inner, radius/row, radius/row, radius/row-inner"},
+              {"when": {"State": ["Rest", "Selected", "Renaming", "Drop inside", "Hidden", "Drop before"]}, "value": "radius/row"}
+            ]
+          }
+        },
+        {
+          "name": "Picture’s icon, until there is a picture",
+          "shown when": [
+            {
+              "Kind": ["Picture"]
+            }
+          ],
+          "values": {
+            "icon": "image",
+            "size": 16,
+            "colour": "ink/tertiary",
+            "line width": 1.3
+          }
+        },
+        {
+          "name": "Icon",
+          "shown when": [
+            {
+              "Kind": ["Plain", "Nested"]
+            }
+          ],
+          "turned on by": "Has icon",
+          "icon from": "Icon",
+          "values": {
+            "size": 16,
+            "colour": [
+              {"when": {"State": ["Rest", "Hover", "Drop inside", "Hidden", "Drop before"]}, "value": "ink/secondary"},
+              {"when": {"State": ["Selected", "Renaming"]}, "value": "ink/primary"}
+            ],
+            "line width": 1.3
+          }
+        },
+        {
+          "name": "Label",
+          "words from": "Label",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "text style": [
+              {"when": {"State": ["Rest", "Hover", "Renaming", "Drop inside", "Hidden", "Drop before"]}, "value": "text/label/m"},
+              {"when": {"State": ["Selected"]}, "value": "text/label/m-medium"}
+            ],
+            "colour": [
+              {"when": {"Kind": ["Plain", "Nested"], "State": ["Rest", "Hover", "Drop inside", "Hidden", "Drop before"]}, "value": "ink/secondary-strong"},
+              {"when": {"Kind": ["Plain", "Nested"], "State": ["Selected", "Renaming"]}, "value": "ink/primary"},
+              {"when": {"Kind": ["Picture"]}, "value": "ink/primary"}
+            ],
+            "too long": "cut short with three dots"
+          }
+        },
+        {
+          "name": "Detail",
+          "shown when": [
+            {
+              "Kind": ["Plain", "Picture"]
+            }
+          ],
+          "turned on by": "Has detail",
+          "words from": "Detail",
+          "values": {
+            "width": "hug",
+            "height": "hug",
+            "text style": "text/label/s",
+            "colour": "ink/tertiary"
+          }
+        },
+        {
+          "name": "Date",
+          "shown when": [
+            {
+              "Kind": ["Picture"]
+            }
+          ],
+          "words from": "Date",
+          "values": {
+            "width": 88,
+            "height": "hug",
+            "text style": "text/label/s",
+            "text align": "right",
+            "colour": "ink/tertiary"
+          }
+        },
+        {
+          "name": "Lock, under the pointer",
+          "shown when": [
+            {
+              "Kind": ["Nested"],
+              "State": ["Hover"]
+            }
+          ],
+          "values": {
+            "box": "size/icon-button",
+            "icon": "unlock",
+            "size": 16,
+            "colour": "ink/tertiary",
+            "line width": 1.3
+          }
+        },
+        {
+          "name": "Lock, when locked",
+          "shown when": [
+            {
+              "Kind": ["Nested"]
+            }
+          ],
+          "turned on by": "Has lock",
+          "values": {
+            "box": "size/icon-button",
+            "icon": "lock",
+            "size": 16,
+            "colour": "ink/primary",
+            "line width": 1.3
+          }
+        },
+        {
+          "name": "Eye",
+          "shown when": [
+            {
+              "Kind": ["Nested"],
+              "State": ["Hover", "Hidden"]
+            }
+          ],
+          "values": {
+            "box": "size/icon-button",
+            "icon": [
+              {"when": {"State": ["Hover"]}, "value": "eye"},
+              {"when": {"State": ["Hidden"]}, "value": "eye-slash"}
+            ],
+            "size": 16,
+            "colour": [
+              {"when": {"State": ["Hover"]}, "value": "ink/tertiary"},
+              {"when": {"State": ["Hidden"]}, "value": "ink/primary"}
+            ],
+            "line width": 1.3
+          }
+        },
+        {
+          "name": "Drop line",
+          "shown when": [
+            {
+              "Kind": ["Nested"],
+              "State": ["Drop before"]
+            }
+          ],
+          "values": {
+            "placed": "left 0, right 0, top -2",
+            "height": "line/heavy",
+            "fill": "ink/accent",
+            "radius": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "List heading",
+      "options": [
+        {
+          "name": "Heading",
+          "kind": "words",
+          "what": "Names the rows under it. It does not light and cannot be selected.",
+          "default": "Recent"
+        }
+      ],
+      "layers": [
+        {
+          "name": "Itself",
+          "values": {
+            "width": "fill",
+            "height": "size/control",
+            "layout": "row",
+            "padding": "0, space/10",
+            "align": "start, centre"
+          }
+        },
+        {
+          "name": "Heading",
+          "words from": "Heading",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "text style": "text/label/m",
+            "colour": "ink/tertiary",
+            "too long": "cut short with three dots"
+          }
+        }
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "file": "options.png",
+      "title": "Options"
+    },
+    {
+      "file": "in-place.png",
+      "title": "In place",
+      "note": "In a panel, or straight on the page."
+    },
+    {
+      "file": "row-every-variant.png",
+      "title": "Every list row",
+      "note": "Each cell: Rest, Hover, Selected, Renaming, Hidden, Drop inside, Drop before. Hidden and Drop before are only for Nested. A Picture row only has Rest and Hover."
+    }
+  ]
+}

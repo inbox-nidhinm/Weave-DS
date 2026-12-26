@@ -2,6 +2,17 @@
 
 Every commit raises the version by one. After v0.0.99 comes v0.1.00.
 
+## v0.0.16
+
+26 December 2026
+
+- List, new: things of one kind, one under the other, to pick from or open. Its page also holds the list row, in three kinds (Plain, Nested and Picture), and the list heading.
+- Corners now follow the edge they hug: the outer corner less the room between them.
+  - List: a picture’s left corners ease from 8 to 2 while its row is lit.
+  - Menu: a key cap’s right corners ease from 6 to 5 while its item is lit.
+  - Card: the picture’s top corners are 6, where they were 8.
+- Six new tokens: `size/list-row`, `size/list-row-picture`, `size/list-picture`, `radius/row-inner`, `radius/card-inner` and `radius/key-inner`.
+
 ## v0.0.15
 
 26 December 2026

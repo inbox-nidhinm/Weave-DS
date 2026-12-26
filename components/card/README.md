@@ -22,7 +22,8 @@ One and a half times the size.
 ![Anatomy](anatomy.png)
 
 - Padding, shaded: 6 round the picture, 16 either side of the words and at the foot.
-- Card Image: 8 round, so it sits evenly inside the card’s 12. It fills the height the words leave, never under 96 (size/card-image-min); 16 by 9 at the default 370 by 268.
+- Card Image: fills the height the words leave, never under 96 (size/card-image-min). 16 by 9 at the default 370 by 268.
+- Card Image corners: 6 at the top, the card’s 12 less the 6 between them, so they follow the card’s. 8 at the foot.
 - Card Header: 14 under the picture. Card Title in Label M Medium, on one line.
 - Card Action: at the right end of the title, a word badge.
 - Card Description: Label S, 2 under the title.
@@ -115,7 +116,7 @@ Turned on by *Has image*.
 | Line |  | `border/hairline` |
 | Line width |  | 0.5 |
 | Line sits |  | inside |
-| Radius |  | `radius/well` |
+| Radius |  | `radius/card-inner`, `radius/card-inner`, `radius/well`, `radius/well` |
 | Clips |  | yes |
 
 #### Card Header

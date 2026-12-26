@@ -13,6 +13,7 @@ Rows and columns, in two kinds: a Celled table for dense data, and a List table 
 
 ## When to use something else
 
+- For things on one line each, with nothing to compare, use a [List](../list/README.md).
 - For things known by their picture, use [Cards](../card/README.md).
 
 ## Options

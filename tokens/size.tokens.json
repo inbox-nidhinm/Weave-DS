@@ -246,6 +246,27 @@
         "unit": "px"
       },
       "$description": "A heading over a group of items in a menu."
+    },
+    "list-row": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "A row in a list."
+    },
+    "list-row-picture": {
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$description": "A row in a list that starts with a picture."
+    },
+    "list-picture": {
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      },
+      "$description": "The width of the picture in a list row, 16 to 9."
     }
   },
   "width": {

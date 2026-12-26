@@ -50,6 +50,7 @@ Key cap
 - Return, Space, Tab and Esc are written out. Delete and the arrows are signs: ⌫ ↑ ↓.
 - Side by side, they stand 6 (space/6) apart. Two caps are two shortcuts. A cap and a word are done together: ⌥ drag.
 - In a menu it stands 3 (space/3) from the right of its row, the same as above and below: the row is 28 high (size/control) and the cap 22. A row that ends in words, a tick or an arrow keeps 8 (space/8).
+- While its row in a menu is lit, its two right corners are 5 (radius/key-inner), the row’s 8 less those 3, so they follow the row’s corners. They ease there and back with the row.
 - In a list of shortcuts the rows have no ground of their own, so the keys end level at the right edge.
 
 ## What each press, drag and key does

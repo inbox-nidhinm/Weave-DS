@@ -3,7 +3,7 @@
   "group": "Surfaces",
   "summary": "A short list of things to do or choose, which goes away when one is picked.",
   "use": ["On a right-click, for what can be done with the thing under the pointer.", "Under a control, for more than fits on it: a button with a chevron, a [Menu field](../menu-field/README.md), a [Split button](../split-button/README.md).", "Beside an item of another menu, as its submenu."],
-  "instead": ["To choose a value in a form, use a [Menu field](../menu-field/README.md), which opens a menu.", "For a long list that is searched by typing, use a [Combo box](../combo-box/README.md).", "For up to five choices worth seeing at once, use a [Segmented button](../segmented-button/README.md).", "For something to read or fill in, use a [Dialog](../dialog/README.md)."],
+  "instead": ["To choose a value in a form, use a [Menu field](../menu-field/README.md), which opens a menu.", "For a long list that is searched by typing, use a [Combo box](../combo-box/README.md).", "For up to five choices worth seeing at once, use a [Segmented button](../segmented-button/README.md).", "For things that stay in view to pick from or open, use a [List](../list/README.md).", "For something to read or fill in, use a [Dialog](../dialog/README.md)."],
   "anatomy": {
     "picture": "anatomy.png",
     "scale": "Twice the size.",
@@ -38,6 +38,11 @@
     {
       "when": "Pointer comes onto an item",
       "what": "It lights. The arrow keys light an item in the same way, and only one is lit at a time.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "The item ends in a key cap",
+      "what": "The cap’s right corners ease from 6 to 5 as the item lights, so they follow the item’s corners. It takes duration/quick with easing/out, and goes back the same way.",
       "pointer": "arrow"
     },
     {
@@ -99,11 +104,11 @@
   "sections": [
     {
       "name": "Menu item",
-      "summary": "One thing a menu offers. Only inside a menu: it is not a row of a list or a table.",
+      "summary": "One thing a menu offers. Only inside a menu: it is not a row of a [List](../list/README.md) or a [Table](../table/README.md).",
       "anatomy": {
         "picture": "item-anatomy.png",
         "scale": "Three times the size.",
-        "notes": ["Frame: 28 high, 8 round, as wide as the menu. It has no ground until it is lit.", "Padding, shaded: 8 at the start. At the end, 3 beside a key cap, the same as above and below it, and 8 beside anything else.", "Icon: 16 in ink/secondary, softer than the words, if there is one, 8 before them. In ink/danger on a Danger item.", "Label: Label M in ink/primary, on one line and never cut short.", "Key cap: the shortcut. A tick or an arrow, 16 in ink/secondary, can stand here instead, or nothing."],
+        "notes": ["Frame: 28 high, 8 round, as wide as the menu. It has no ground until it is lit.", "Padding, shaded: 8 at the start. At the end, 3 beside a key cap, the same as above and below it, and 8 beside anything else.", "Icon: 16 in ink/secondary, softer than the words, if there is one, 8 before them. In ink/danger on a Danger item.", "Label: Label M in ink/primary, on one line and never cut short.", "Key cap: the shortcut. A tick or an arrow, 16 in ink/secondary, can stand here instead, or nothing.", "Key cap corners: 6, and 5 on the right while the item is lit: the item’s 8 less the 3 between them."],
         "layers": [
           [0, "Menu item"],
           [1, "Icon"],
@@ -290,7 +295,11 @@
           },
           "values": {
             "width": "hug",
-            "height": "size/key-cap"
+            "height": "size/key-cap",
+            "radius": [
+              {"when": {"State": ["Rest", "Disabled"]}, "value": "radius/key"},
+              {"when": {"State": ["Hover", "Current"]}, "value": "radius/key, radius/key-inner, radius/key-inner, radius/key"}
+            ]
           }
         },
         {

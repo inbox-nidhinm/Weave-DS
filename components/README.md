@@ -63,6 +63,7 @@ Each folder holds one component: a `README.md` to read, a `.json` file with the 
 
 | Component | For |
 | --- | --- |
+| [List](list/README.md) | Things of one kind, one under the other, to pick from or open. |
 | [Table](table/README.md) | Rows and columns, in two kinds: a Celled table for dense data, and a List table for people or things in a dashboard. |
 
 ## Patterns
@@ -95,6 +96,8 @@ Each component’s page ends with every value it is made of, one part at a time,
 | Radius | How round the corners are. Four at a time are top left, top right, bottom right, bottom left |
 | Placed: left -3 | Laid over its parent, not in the row or column. A minus stands outside the parent’s edge |
 | Clips | What reaches past the edge is cut off |
+| Box | The square an icon stands in the middle of, and that is pressed |
+| Too long | What happens to words that do not fit |
 | When | The options it is true for. Empty is always |
 
 A focus ring placed at -3 with a 1 point line inside it stands 2 clear of the control.

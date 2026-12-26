@@ -169,6 +169,27 @@
         "unit": "px"
       },
       "$description": "The corners of a key cap."
+    },
+    "row-inner": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "The corners of a picture in a lit row, where it hugs the row’s edge: the row’s 8 less the 6 between them."
+    },
+    "card-inner": {
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$description": "The top corners of a card’s picture, where it hugs the card: the card’s 12 less the 6 between them."
+    },
+    "key-inner": {
+      "$value": {
+        "value": 5,
+        "unit": "px"
+      },
+      "$description": "The right corners of a key cap in a lit menu item, where it hugs the item’s edge: the item’s 8 less the 3 between them."
     }
   }
 }

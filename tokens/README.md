@@ -254,6 +254,9 @@ How round corners are.
 | `radius/chip-l` | 8 | The corners of a Rounded chip, size L. |
 | `radius/tooltip` | 6 | The corners of a tooltip. |
 | `radius/key` | 6 | The corners of a key cap. |
+| `radius/row-inner` | 2 | The corners of a picture in a lit row, where it hugs the row’s edge: the row’s 8 less the 6 between them. |
+| `radius/card-inner` | 6 | The top corners of a card’s picture, where it hugs the card: the card’s 12 less the 6 between them. |
+| `radius/key-inner` | 5 | The right corners of a key cap in a lit menu item, where it hugs the item’s edge: the item’s 8 less the 3 between them. |
 
 ## Sizes
 
@@ -296,6 +299,9 @@ Heights, widths and line weights.
 | `size/card-image-min` | 96 | The least height of a card’s picture, which takes the height the card’s words leave. |
 | `size/key-cap` | 22 | The height and least width of a key cap. |
 | `size/menu-heading` | 26 | A heading over a group of items in a menu. |
+| `size/list-row` | 32 | A row in a list. |
+| `size/list-row-picture` | 48 | A row in a list that starts with a picture. |
+| `size/list-picture` | 64 | The width of the picture in a list row, 16 to 9. |
 | `width/label` | 58 | The column a field’s name stands in, beside the field. |
 | `width/dialog-s` | 384 | A dialog that asks one thing: alerts. |
 | `width/dialog-m` | 480 | A dialog that holds a short form. |

@@ -17,6 +17,7 @@ A short list of things to do or choose, which goes away when one is picked.
 - To choose a value in a form, use a [Menu field](../menu-field/README.md), which opens a menu.
 - For a long list that is searched by typing, use a [Combo box](../combo-box/README.md).
 - For up to five choices worth seeing at once, use a [Segmented button](../segmented-button/README.md).
+- For things that stay in view to pick from or open, use a [List](../list/README.md).
 - For something to read or fill in, use a [Dialog](../dialog/README.md).
 
 ## Anatomy
@@ -86,6 +87,7 @@ Menu
 | A click on a control that has a menu | The menu shows 4 below the control, level with its start. From a bar along the bottom of the window, it goes up instead. | ![arrow](../../cursors/arrow.svg)<br>arrow |
 | Near an edge | The menu moves to stay 8 inside the window. | ![arrow](../../cursors/arrow.svg)<br>arrow |
 | Pointer comes onto an item | It lights. The arrow keys light an item in the same way, and only one is lit at a time. | ![arrow](../../cursors/arrow.svg)<br>arrow |
+| The item ends in a key cap | The cap’s right corners ease from 6 to 5 as the item lights, so they follow the item’s corners. It takes `duration/quick` with `easing/out`, and goes back the same way. | ![arrow](../../cursors/arrow.svg)<br>arrow |
 | A click on an item | The menu goes, then the command runs. Where the items are choices, that one is now in force. | ![arrow](../../cursors/arrow.svg)<br>arrow |
 | An item that cannot be used | It does not light, a click on it does nothing and the menu stays. | ![arrow](../../cursors/arrow.svg)<br>arrow |
 | An item that opens a submenu | The submenu opens as soon as the pointer is on it: to the right, or to the left when there is no room. The item stays lit while the submenu is out. A submenu never opens another. | ![arrow](../../cursors/arrow.svg)<br>arrow |
@@ -100,7 +102,7 @@ Menu
 
 ## Menu item
 
-One thing a menu offers. Only inside a menu: it is not a row of a list or a table.
+One thing a menu offers. Only inside a menu: it is not a row of a [List](../list/README.md) or a [Table](../table/README.md).
 
 ### Anatomy
 
@@ -113,6 +115,7 @@ Three times the size.
 - Icon: 16 in `ink/secondary`, softer than the words, if there is one, 8 before them. In `ink/danger` on a Danger item.
 - Label: Label M in `ink/primary`, on one line and never cut short.
 - Key cap: the shortcut. A tick or an arrow, 16 in `ink/secondary`, can stand here instead, or nothing.
+- Key cap corners: 6, and 5 on the right while the item is lit: the item’s 8 less the 3 between them.
 
 What is inside what:
 
@@ -243,6 +246,8 @@ Shown when End Key cap. A [Key cap](../key-cap/README.md).
 | Its Kind |  | Key |
 | Width |  | hug |
 | Height |  | `size/key-cap` |
+| Radius | State Rest or Disabled | `radius/key` |
+|  | State Hover or Current | `radius/key`, `radius/key-inner`, `radius/key-inner`, `radius/key` |
 
 #### Tick
 
