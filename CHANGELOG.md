@@ -2,6 +2,12 @@
 
 Every commit raises the version by one. After v0.0.99 comes v0.1.00.
 
+## v0.0.23
+
+27 December 2026
+
+- Dependencies: the picture is taken again. It now shows Popover and Popover with button, and the newer icons of the drawer.
+
 ## v0.0.22
 
 27 December 2026
