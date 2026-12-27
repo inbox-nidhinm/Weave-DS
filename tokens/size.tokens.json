@@ -93,6 +93,13 @@
       },
       "$description": "A slider’s track."
     },
+    "track-s": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "A compact slider’s track, as high as a switch."
+    },
     "grip-width": {
       "$value": {
         "value": 2,
@@ -106,6 +113,27 @@
         "unit": "px"
       },
       "$description": "The grip’s height."
+    },
+    "grip-height-s": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "The grip’s height on a compact slider."
+    },
+    "strip": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "The strip of an ultra compact slider."
+    },
+    "strip-knob": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "The knob on an ultra compact slider, and how high that slider is."
     },
     "button-xs": {
       "$value": {

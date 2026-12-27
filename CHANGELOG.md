@@ -2,6 +2,15 @@
 
 Every commit raises the version by one. After v0.0.99 comes v0.1.00.
 
+## v0.0.22
+
+27 December 2026
+
+- Slider: two smaller sizes. S is compact, 20 high. XS is ultra compact, a thin strip with a round knob.
+- Slider: a Hover state, and a number that can be left out. At the least it keeps a circle to hold, and its page says what each press, drag and key does.
+- Six new tokens: `size/track-s`, `size/grip-height-s`, `size/strip`, `size/strip-knob`, `control/strip-fill` and `control/strip-fill-hover`.
+- Forms: the Quality slider in the pictures is filled as far as its 80% says.
+
 ## v0.0.21
 
 27 December 2026

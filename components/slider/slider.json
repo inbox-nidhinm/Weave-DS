@@ -2,10 +2,89 @@
   "name": "Slider",
   "group": "Selection controls",
   "summary": "How much, by dragging.",
-  "use": ["For an amount judged by eye: strength, volume, quality."],
-  "instead": ["For an exact number, use a [Field](../field/README.md)."],
-  "details": ["The value is a pill that fills the track from the left, with a small grip near its end that says it drags.", "The readout stands at the right and turns control/text-on-fill once the fill reaches it.", "Focus: a 1 point ring in border/focus, standing 2 outside. The arrow keys then move the value.", "Disabled: the whole of it at opacity/disabled."],
-  "resizes": "Its width is its place’s: 208 is only the size it is drawn at. The fill is as wide as the value says; 110 is the example, 50%.",
+  "use": ["For an amount judged by eye: strength, volume, quality.", "M in panels and forms, with its number inside.", "S, compact, in toolbars, narrow panels and beside small buttons. It is as high as a [Switch](../switch/README.md).", "XS, ultra compact, where a thin strip is enough: a volume beside its icon, or a panel of many amounts, each with its name and number above."],
+  "instead": ["For an exact number, use a [Field](../field/README.md), or a slider with a field beside it.", "For a choice of a few, use a [Segmented button](../segmented-button/README.md).", "For on and off, use a [Switch](../switch/README.md)."],
+  "anatomy": {
+    "picture": "anatomy.png",
+    "scale": "Three times the size: M, then XS. S is built as M is.",
+    "notes": ["Track: 26 high, fully round, surface/sunken with a 0.5 border/control line. As wide as its place.", "Padding, shaded: 2 on every side, so the fill’s round ends follow the track’s.", "Fill: fill/knob with the shadow/knob shadow. It is the amount and the handle in one, and never shorter than 22, a circle.", "Grip: 2 by 10 in control/grip, 10 from the fill’s end. It says that this end can be dragged.", "Readout: Label M in ink/secondary, 10 from the track’s end. It can be left out.", "S: 20 high. The least fill is 16, the grip 8 high and 7 from the fill’s end, and the number Label S, 8 from the track’s end.", "XS, its press area shaded: 28 high, 8 above and below, as the strip alone is too thin to catch.", "XS, strip: 4 high, fully round, fill/highlight-strong. As wide as its place.", "XS, fill: 4 high, control/strip-fill, up to the middle of the knob. Olive in light, white in dark.", "XS, knob: 12 round, fill/knob with a 1.5 edge in control/strip-fill and the shadow/knob shadow. 14 under the pointer."],
+    "layers": [
+      [0, "Slider, M and S"],
+      [1, "Fill"],
+      [2, "Grip"],
+      [1, "Readout"],
+      [2, "Words"],
+      [0, "Slider, XS"],
+      [1, "Strip"],
+      [1, "Fill"],
+      [2, "Bar"],
+      [2, "Knob"]
+    ]
+  },
+  "details": ["It always has a name, beside it or above it, or an icon that says what it changes.", "The fill keeps its share at any width. At nothing it is still a circle, so there is something to hold.", "The part of the number that the fill reaches turns control/text-on-fill, and the grip gives way where it would run through the number.", "Under the pointer, and while it is dragged: the grip turns control/text-on-fill. At XS the knob grows to 14, and its edge and the fill turn control/strip-fill-hover, which is still white in dark.", "Focus: a 1 point ring in border/focus, standing 2 outside the track, or 2 outside the knob at XS.", "Disabled: the whole of it at opacity/disabled.", "The number can be in another unit, such as 12 px. Leave it out when a field beside it shows it. XS has no room for one, so it goes beside or above."],
+  "behaviour": [
+    {
+      "when": "The pointer comes over it",
+      "what": "The grip darkens to control/text-on-fill. At XS the knob grows from 12 to 14, and it and the fill turn control/strip-fill-hover. Both take duration/quick (120 milliseconds) with easing/out, and go back the same way.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "A press on the track",
+      "what": "The fill’s end comes to the pointer at once, and a drag can go on from there.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "A press beside a small one",
+      "what": "It counts up to 4 above and below at S, and up to 8 above and below at XS, so they are as easy to catch as M.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "A drag from the fill’s end",
+      "what": "The end, or the knob, moves with the pointer from where it was held, with no jump, and goes on following outside the track until it is let go. What it changes follows at once, and one undo takes back the whole drag.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "The fill reaches the readout",
+      "what": "The part of the number on the fill turns control/text-on-fill, and the grip fades where it would run through the number.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "At either end",
+      "what": "The fill stops. At the least there is still a circle, so it can be held and dragged back.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "The amount goes in steps",
+      "what": "The end goes to the nearest step while it is dragged.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "It cannot be used",
+      "what": "It does not darken, a press does nothing, and Tab goes past it.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Tab",
+      "what": "Goes to the slider, and its focus ring shows. A press does not show the ring.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "The arrow keys",
+      "what": "Right and Up add a step, Left and Down take one away. With Shift, ten steps.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Home and End",
+      "what": "Go to the least and to the most.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Escape, during a drag",
+      "what": "The amount goes back to what it was before the drag.",
+      "pointer": "arrow"
+    }
+  ],
+  "resizes": "Its width is its place’s: 208 is only the size it is drawn at. At nothing the fill is as wide as it is high at M and S, and as wide as the knob at XS; the rest of the way is shared out by the value.",
   "parts": [
     {
       "name": "Slider",
@@ -13,14 +92,27 @@
         {
           "name": "Value",
           "kind": "words",
-          "what": "The amount, as words.",
+          "what": "The amount. It sets how far the fill goes and what the readout says, as a share or in its own unit.",
           "default": "50%"
+        },
+        {
+          "name": "Has readout",
+          "kind": "on or off",
+          "what": "Shows the number inside. XS never does.",
+          "default": "on"
+        },
+        {
+          "name": "Size",
+          "kind": "choice",
+          "what": "M is the usual one. S is compact. XS is ultra compact, a thin strip with a round knob.",
+          "values": ["M", "S", "XS"],
+          "default": "M"
         },
         {
           "name": "State",
           "kind": "choice",
-          "what": "What is happening to it now.",
-          "values": ["Default", "Focus", "Disabled"],
+          "what": "What is happening to it now. Hover is also how it looks while it is dragged.",
+          "values": ["Default", "Hover", "Focus", "Disabled"],
           "default": "Default"
         }
       ],
@@ -29,52 +121,178 @@
           "name": "Itself",
           "values": {
             "width": 208,
-            "height": "size/track",
-            "fill": "surface/sunken",
-            "line": "border/control",
-            "line width": 0.5,
-            "line sits": "inside",
-            "radius": "radius/pill",
-            "clips": [
-              {"when": {"State": ["Default", "Disabled"]}, "value": "yes"},
-              {"when": {"State": ["Focus"]}, "value": "none"}
+            "height": [
+              {"when": {"Size": ["M"]}, "value": "size/track"},
+              {"when": {"Size": ["S"]}, "value": "size/track-s"},
+              {"when": {"Size": ["XS"]}, "value": "size/strip-knob"}
+            ],
+            "fill": [
+              {"when": {"Size": ["M", "S"]}, "value": "surface/sunken"},
+              {"when": {"Size": ["XS"]}, "value": "none"}
+            ],
+            "line": [
+              {"when": {"Size": ["M", "S"]}, "value": "border/control"},
+              {"when": {"Size": ["XS"]}, "value": "none"}
+            ],
+            "line width": [
+              {"when": {"Size": ["M", "S"]}, "value": "0.5"},
+              {"when": {"Size": ["XS"]}, "value": "none"}
+            ],
+            "line sits": [
+              {"when": {"Size": ["M", "S"]}, "value": "inside"},
+              {"when": {"Size": ["XS"]}, "value": "none"}
+            ],
+            "radius": [
+              {"when": {"Size": ["M", "S"]}, "value": "radius/pill"},
+              {"when": {"Size": ["XS"]}, "value": "none"}
             ],
             "opacity": [
-              {"when": {"State": ["Default", "Focus"]}, "value": "full"},
+              {"when": {"State": ["Default", "Hover", "Focus"]}, "value": "full"},
               {"when": {"State": ["Disabled"]}, "value": "opacity/disabled"}
             ]
           }
         },
         {
+          "name": "Strip",
+          "shown when": [
+            {
+              "Size": ["XS"]
+            }
+          ],
+          "values": {
+            "placed": "left 0, right 0, centred down",
+            "height": "size/strip",
+            "fill": "fill/highlight-strong",
+            "radius": "radius/pill"
+          }
+        },
+        {
           "name": "Fill",
           "values": {
-            "placed": "left 2, top 2, bottom 2",
-            "width": "as far as the value says",
-            "fill": "fill/knob",
-            "radius": "radius/pill",
-            "clips": "yes",
-            "shadow": "shadow/knob"
+            "placed": [
+              {"when": {"Size": ["M", "S"]}, "value": "left 2, top 2, bottom 2"},
+              {"when": {"Size": ["XS"]}, "value": "left 0, centred down"}
+            ],
+            "width": [
+              {"when": {"Size": ["M"]}, "value": "22, and the value’s share of the rest"},
+              {"when": {"Size": ["S"]}, "value": "16, and the value’s share of the rest"},
+              {"when": {"Size": ["XS"]}, "value": "12, and the value’s share of the rest"}
+            ],
+            "height": [
+              {"when": {"Size": ["M"]}, "value": "22"},
+              {"when": {"Size": ["S"]}, "value": "16"},
+              {"when": {"Size": ["XS"]}, "value": "size/strip"}
+            ],
+            "fill": [
+              {"when": {"Size": ["M", "S"]}, "value": "fill/knob"},
+              {"when": {"Size": ["XS"]}, "value": "none"}
+            ],
+            "radius": [
+              {"when": {"Size": ["M", "S"]}, "value": "radius/pill"},
+              {"when": {"Size": ["XS"]}, "value": "none"}
+            ],
+            "clips": [
+              {"when": {"Size": ["M", "S"]}, "value": "yes"},
+              {"when": {"Size": ["XS"]}, "value": "no"}
+            ],
+            "shadow": [
+              {"when": {"Size": ["M", "S"]}, "value": "shadow/knob"},
+              {"when": {"Size": ["XS"]}, "value": "none"}
+            ]
           }
         },
         {
           "name": "Fill > Grip",
+          "shown when": [
+            {
+              "Size": ["M", "S"]
+            }
+          ],
           "values": {
-            "placed": "right 10, centred down",
+            "placed": [
+              {"when": {"Size": ["M"]}, "value": "right 10, centred down"},
+              {"when": {"Size": ["S"]}, "value": "right 7, centred down"}
+            ],
             "width": "size/grip-width",
-            "height": "size/grip-height",
-            "fill": "control/grip",
+            "height": [
+              {"when": {"Size": ["M"]}, "value": "size/grip-height"},
+              {"when": {"Size": ["S"]}, "value": "size/grip-height-s"}
+            ],
+            "fill": [
+              {"when": {"State": ["Default", "Focus", "Disabled"]}, "value": "control/grip"},
+              {"when": {"State": ["Hover"]}, "value": "control/text-on-fill"}
+            ],
             "radius": 1
           }
         },
         {
-          "name": "Value",
+          "name": "Fill > Bar",
+          "shown when": [
+            {
+              "Size": ["XS"]
+            }
+          ],
+          "values": {
+            "placed": "left 0, right 6, top 0, bottom 0",
+            "fill": [
+              {"when": {"State": ["Default", "Focus", "Disabled"]}, "value": "control/strip-fill"},
+              {"when": {"State": ["Hover"]}, "value": "control/strip-fill-hover"}
+            ],
+            "radius": "radius/pill"
+          }
+        },
+        {
+          "name": "Fill > Knob",
+          "shown when": [
+            {
+              "Size": ["XS"]
+            }
+          ],
+          "values": {
+            "placed": [
+              {"when": {"State": ["Default", "Focus", "Disabled"]}, "value": "right 0, centred down"},
+              {"when": {"State": ["Hover"]}, "value": "right -1, centred down"}
+            ],
+            "width": [
+              {"when": {"State": ["Default", "Focus", "Disabled"]}, "value": "size/strip-knob"},
+              {"when": {"State": ["Hover"]}, "value": "14"}
+            ],
+            "height": [
+              {"when": {"State": ["Default", "Focus", "Disabled"]}, "value": "size/strip-knob"},
+              {"when": {"State": ["Hover"]}, "value": "14"}
+            ],
+            "fill": "fill/knob",
+            "line": [
+              {"when": {"State": ["Default", "Focus", "Disabled"]}, "value": "control/strip-fill"},
+              {"when": {"State": ["Hover"]}, "value": "control/strip-fill-hover"}
+            ],
+            "line width": 1.5,
+            "line sits": "inside",
+            "radius": "radius/pill",
+            "shadow": "shadow/knob"
+          }
+        },
+        {
+          "name": "Readout",
+          "shown when": [
+            {
+              "Size": ["M", "S"]
+            }
+          ],
+          "turned on by": "Has readout",
           "words from": "Value",
           "values": {
-            "placed": "right 10, centred down",
+            "placed": [
+              {"when": {"Size": ["M"]}, "value": "right 10, centred down"},
+              {"when": {"Size": ["S"]}, "value": "right 8, centred down"}
+            ],
             "width": "hug",
             "height": "hug",
-            "text style": "text/label/m",
-            "colour": "ink/secondary",
+            "text style": [
+              {"when": {"Size": ["M"]}, "value": "text/label/m"},
+              {"when": {"Size": ["S"]}, "value": "text/label/s"}
+            ],
+            "colour": "ink/secondary, and control/text-on-fill where the fill is under it",
             "text align": "right"
           }
         },
@@ -86,7 +304,10 @@
             }
           ],
           "values": {
-            "placed": "left -3, right -3, top -3, bottom -3",
+            "placed": [
+              {"when": {"Size": ["M", "S"]}, "value": "left -3, right -3, top -3, bottom -3"},
+              {"when": {"Size": ["XS"]}, "value": "round the knob, 3 outside it on every side"}
+            ],
             "line": "border/focus",
             "line width": 1,
             "line sits": "inside",
@@ -98,12 +319,18 @@
   ],
   "pictures": [
     {
-      "file": "light.png",
-      "title": "In light"
+      "file": "options.png",
+      "title": "Options"
     },
     {
-      "file": "dark.png",
-      "title": "In dark"
+      "file": "every-variant.png",
+      "title": "Every variant",
+      "note": "Each cell: Default and Hover, then Focus and Disabled."
+    },
+    {
+      "file": "in-place.png",
+      "title": "In place",
+      "note": "As wide as the fields it stands with, and always with a name, or with icons that say what it changes."
     }
   ]
 }

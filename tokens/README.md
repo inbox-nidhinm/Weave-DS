@@ -136,6 +136,8 @@ Small fixed colours.
 | --- | --- | --- | --- | --- |
 | ![](pictures/control-grip.svg) | `control/grip` | The small bar on a slider’s knob that says it drags. | #B8B8B8 | #B8B8B8 |
 | ![](pictures/control-text-on-fill.svg) | `control/text-on-fill` | A slider’s readout once the white fill reaches it. | #525252 | #525252 |
+| ![](pictures/control-strip-fill.svg) | `control/strip-fill` | The filled part of an ultra compact slider, and its knob’s edge. | #5B6F00 | #FCFCF8 |
+| ![](pictures/control-strip-fill-hover.svg) | `control/strip-fill-hover` | The same, under the pointer. White stays white in dark. | #6C8205 | #FCFCF8 |
 
 ### Shadows
 
@@ -283,8 +285,12 @@ Heights, widths and line weights.
 | `size/switch-height` | 20 | A switch’s height. |
 | `size/switch-knob` | 16 | A switch’s knob, across. |
 | `size/track` | 26 | A slider’s track. |
+| `size/track-s` | 20 | A compact slider’s track, as high as a switch. |
 | `size/grip-width` | 2 | The grip on a slider’s knob. |
 | `size/grip-height` | 10 | The grip’s height. |
+| `size/grip-height-s` | 8 | The grip’s height on a compact slider. |
+| `size/strip` | 4 | The strip of an ultra compact slider. |
+| `size/strip-knob` | 12 | The knob on an ultra compact slider, and how high that slider is. |
 | `size/button-xs` | 24 | A button, size XS. |
 | `size/button-s` | 28 | A button, size S. |
 | `size/button-l` | 40 | A button, size L. |

@@ -75,8 +75,12 @@
   --size-switch-height: 20px;
   --size-switch-knob: 16px;
   --size-track: 26px;
+  --size-track-s: 20px;
   --size-grip-width: 2px;
   --size-grip-height: 10px;
+  --size-grip-height-s: 8px;
+  --size-strip: 4px;
+  --size-strip-knob: 12px;
   --size-button-xs: 24px;
   --size-button-s: 28px;
   --size-button-l: 40px;
@@ -300,6 +304,8 @@
   --border-key-on-dark: rgb(255 255 255 / 15%);
   --control-grip: #b8b8b8;
   --control-text-on-fill: #525252;
+  --control-strip-fill: #5b6f00;
+  --control-strip-fill-hover: #6c8205;
   --effect-shadow: rgb(0 0 0 / 10%);
   --effect-card-shadow: rgb(0 0 0 / 6%);
   --effect-knob-shadow: rgb(0 0 0 / 12%);
@@ -377,6 +383,8 @@
     --border-key-on-dark: rgb(255 255 255 / 15%);
     --control-grip: #b8b8b8;
     --control-text-on-fill: #525252;
+    --control-strip-fill: #fcfcf8;
+    --control-strip-fill-hover: #fcfcf8;
     --effect-shadow: rgb(0 0 0 / 30%);
     --effect-card-shadow: rgb(0 0 0 / 6%);
     --effect-knob-shadow: rgb(0 0 0 / 12%);
@@ -454,6 +462,8 @@
   --border-key-on-dark: rgb(255 255 255 / 15%);
   --control-grip: #b8b8b8;
   --control-text-on-fill: #525252;
+  --control-strip-fill: #fcfcf8;
+  --control-strip-fill-hover: #fcfcf8;
   --effect-shadow: rgb(0 0 0 / 30%);
   --effect-card-shadow: rgb(0 0 0 / 6%);
   --effect-knob-shadow: rgb(0 0 0 / 12%);

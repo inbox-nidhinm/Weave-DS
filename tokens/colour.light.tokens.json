@@ -535,6 +535,22 @@
         "hex": "#525252"
       },
       "$description": "A slider’s readout once the white fill reaches it."
+    },
+    "strip-fill": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.3569, 0.4353, 0],
+        "hex": "#5b6f00"
+      },
+      "$description": "The filled part of an ultra compact slider, and its knob’s edge."
+    },
+    "strip-fill-hover": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.4235, 0.5098, 0.0196],
+        "hex": "#6c8205"
+      },
+      "$description": "The same, under the pointer. White stays white in dark."
     }
   },
   "effect": {
