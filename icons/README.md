@@ -89,3 +89,17 @@ Playing, and arranging the window.
 | ![](sidebar-right.svg) | `sidebar-right` | Show or hide the right sidebar |
 | ![](zoom-in.svg) | `zoom-in` | Zoom in |
 | ![](zoom-out.svg) | `zoom-out` | Zoom out |
+
+## Tools
+
+What the pointer picks up, draws or adds.
+
+| Icon | Name | For |
+| --- | --- | --- |
+| ![](cursor.svg) | `cursor` | Select and move |
+| ![](frame.svg) | `frame` | Draw a frame |
+| ![](rectangle.svg) | `rectangle` | Draw a rectangle |
+| ![](pen.svg) | `pen` | Draw with the pen |
+| ![](text.svg) | `text` | Add text |
+| ![](comment.svg) | `comment` | Leave a comment |
+| ![](magnet.svg) | `magnet` | Snap things into place |

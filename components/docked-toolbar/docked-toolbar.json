@@ -1,0 +1,150 @@
+{
+  "name": "Docked toolbar",
+  "group": "Toolbars",
+  "summary": "A row of actions along the edge of a window or a panel, as wide as what it belongs to.",
+  "use": ["Along the top of a window or a panel, for its title and what can be done with the whole of it.", "Along the foot, for what works on what is above it, such as playing and zooming."],
+  "instead": ["For tools that work on a canvas, one of them always in hand, use a [Floating toolbar](../floating-toolbar/README.md).", "For the one or two things that finish a task, use [Buttons](../button/README.md) at the foot of a [Dialog](../dialog/README.md)."],
+  "anatomy": {
+    "picture": "anatomy.png",
+    "scale": "One and a half times the size.",
+    "notes": ["Frame: 44 high and as wide as its window or panel. surface/sunken, square, no shadow.", "Line: 0.5 border/hairline, on the side that faces what the bar belongs to.", "Padding, shaded: 8 on every side, so a lit tool at the end is as far from the edge as from the top.", "Start and End: tools of size S, 2 apart. The two share the width equally, 8 from the Middle.", "Middle: a title or the main controls, always in the middle of the bar."],
+    "layers": [
+      [0, "Docked toolbar"],
+      [1, "Start"],
+      [2, "Sidebar"],
+      [2, "Undo"],
+      [2, "Redo"],
+      [1, "Middle"],
+      [2, "Title"],
+      [1, "End"],
+      [2, "Zoom out"],
+      [2, "Zoom in"],
+      [2, "More"]
+    ]
+  },
+  "details": ["It is part of what it belongs to: edge to edge, with no corners and no shadow of its own.", "Any of its three places can be empty. The Middle stays in the middle all the same.", "A title is one line, in text/label/l-medium and ink/primary.", "The End can finish with one small [Button](../button/README.md), after a [Toolbar divider](../floating-toolbar/README.md).", "Its tools do something or are switches. None is ever Chosen, so nothing slides from one to the next: each lights up on its own."],
+  "behaviour": [
+    {
+      "when": "Pointer comes onto a tool",
+      "what": "That tool lights up, and goes out as the pointer leaves. Nothing slides here: these are separate actions, not a choice of one.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "A click on a tool",
+      "what": "It is done at once, on what the bar belongs to.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "The window gets narrower",
+      "what": "The space round the Middle goes first. Then tools go into More, those nearest the Middle first. The Middle goes last of all.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "The window gets wider",
+      "what": "The tools come back in the same order, each to its own place.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "A click on More",
+      "what": "A menu opens 4 below it, level with its end, with the tools that did not fit, by name and key.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "What is under it scrolls",
+      "what": "The bar stays where it is.",
+      "pointer": "arrow"
+    }
+  ],
+  "resizes": "It is always as wide as its window or panel: 640 is only the width it is drawn at.",
+  "parts": [
+    {
+      "name": "Docked toolbar",
+      "options": [
+        {
+          "name": "Edge",
+          "kind": "choice",
+          "what": "Which edge it is along. Top has its line under it, Bottom has it above.",
+          "values": ["Top", "Bottom"],
+          "default": "Top"
+        },
+        {
+          "name": "Start",
+          "kind": "place",
+          "what": "[Tools](../tool/README.md), size S. What belongs to the window comes first."
+        },
+        {
+          "name": "Middle",
+          "kind": "place",
+          "what": "A title, the main controls, or nothing."
+        },
+        {
+          "name": "End",
+          "kind": "place",
+          "what": "Tools, with More last when some do not fit, or one small button after a divider."
+        }
+      ],
+      "layers": [
+        {
+          "name": "Itself",
+          "values": {
+            "width": 640,
+            "height": "hug",
+            "layout": "row",
+            "gap": "space/8",
+            "padding": "space/8",
+            "align": "start, centre",
+            "fill": "surface/sunken",
+            "line": "border/hairline",
+            "line width": [
+              {"when": {"Edge": ["Top"]}, "value": "0, 0, line/hairline, 0"},
+              {"when": {"Edge": ["Bottom"]}, "value": "line/hairline, 0, 0, 0"}
+            ],
+            "line sits": "inside"
+          }
+        },
+        {
+          "name": "Start",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "layout": "row",
+            "gap": "space/2",
+            "align": "start, centre"
+          }
+        },
+        {
+          "name": "Middle",
+          "values": {
+            "width": "hug",
+            "height": "hug",
+            "layout": "row",
+            "gap": "space/2",
+            "align": "centre, centre"
+          }
+        },
+        {
+          "name": "End",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "layout": "row",
+            "gap": "space/2",
+            "align": "end, centre"
+          }
+        }
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "file": "options.png",
+      "title": "Options",
+      "note": "Each row changes one thing from a bar along the top with a title."
+    },
+    {
+      "file": "in-place.png",
+      "title": "In place",
+      "note": "Part of what it belongs to: edge to edge, with no corners and no shadow of its own."
+    }
+  ]
+}

@@ -78,6 +78,7 @@ Menu
 - What cannot easily be undone is a Danger item, last, after a divider.
 - It opens 4 (space/4) under its control, level with its start. A submenu stands 2 (space/2) beside its menu, with its first item level with the item that opened it.
 - It stays 8 (space/8) inside the window, and shows and goes at once, with no fade.
+- One highlight lies under the items and slides to the one the pointer or the arrow keys are on. So an item draws no ground of its own for Hover in a menu: the highlight is that ground. Current keeps its own.
 
 ## What each press, drag and key does
 
@@ -86,17 +87,20 @@ Menu
 | Right-click | The thing under the pointer is picked, and its menu shows at once, with its corner at the pointer. On an empty place, the menu is for the place itself. | ![arrow](../../cursors/arrow.svg)<br>arrow |
 | A click on a control that has a menu | The menu shows 4 below the control, level with its start. From a bar along the bottom of the window, it goes up instead. | ![arrow](../../cursors/arrow.svg)<br>arrow |
 | Near an edge | The menu moves to stay 8 inside the window. | ![arrow](../../cursors/arrow.svg)<br>arrow |
-| Pointer comes onto an item | It lights. The arrow keys light an item in the same way, and only one is lit at a time. | ![arrow](../../cursors/arrow.svg)<br>arrow |
+| Pointer comes onto the menu | The highlight fades in behind the item under it, over `duration/glide`. It does not slide in from anywhere. | ![arrow](../../cursors/arrow.svg)<br>arrow |
+| On to the next item | One highlight slides from item to item, over `duration/glide` (280 milliseconds) with `easing/glide`, so only one is lit at a time. A divider between them does not break the slide. On its way to a Danger item it turns red, and back. | ![arrow](../../cursors/arrow.svg)<br>arrow |
+| Over a heading or a disabled item | The highlight waits `delay/linger` (60 milliseconds), then fades where it was. | ![arrow](../../cursors/arrow.svg)<br>arrow |
+| Pointer leaves the menu | The highlight waits `delay/linger`, then fades where it was. While a submenu is out, it stays on the item that opened it. | ![arrow](../../cursors/arrow.svg)<br>arrow |
 | The item ends in a key cap | The cap’s right corners ease from 6 to 5 as the item lights, so they follow the item’s corners. It takes `duration/quick` with `easing/out`, and goes back the same way. | ![arrow](../../cursors/arrow.svg)<br>arrow |
 | A click on an item | The menu goes, then the command runs. Where the items are choices, that one is now in force. | ![arrow](../../cursors/arrow.svg)<br>arrow |
 | An item that cannot be used | It does not light, a click on it does nothing and the menu stays. | ![arrow](../../cursors/arrow.svg)<br>arrow |
 | An item that opens a submenu | The submenu opens as soon as the pointer is on it: to the right, or to the left when there is no room. The item stays lit while the submenu is out. A submenu never opens another. | ![arrow](../../cursors/arrow.svg)<br>arrow |
-| Pointer goes on to another item | The submenu goes. On the way from its item to the submenu, it stays. | ![arrow](../../cursors/arrow.svg)<br>arrow |
+| On from a submenu’s item | The submenu goes as the highlight slides on. On the way from its item to the submenu, it stays. | ![arrow](../../cursors/arrow.svg)<br>arrow |
 | A click anywhere else | The menu goes, and the click does nothing more. Over a pop-up, only the menu goes and the pop-up stays. | ![arrow](../../cursors/arrow.svg)<br>arrow |
-| Up and Down | Light the next item that can be used, going round from the last to the first. Headings, dividers and disabled items are passed over. | ![arrow](../../cursors/arrow.svg)<br>arrow |
+| Up and Down | The highlight slides to the next item that can be used, going round from the last to the first. Headings, dividers and disabled items are passed over. | ![arrow](../../cursors/arrow.svg)<br>arrow |
 | Return or Space | Picks the lit item. On an item with a submenu, opens it and lights its first item. | ![arrow](../../cursors/arrow.svg)<br>arrow |
 | Right and Left | Right opens the lit item’s submenu and goes into it. Left comes back out. | ![arrow](../../cursors/arrow.svg)<br>arrow |
-| A letter | Lights the next item that starts with it. | ![arrow](../../cursors/arrow.svg)<br>arrow |
+| A letter | The highlight slides to the next item that starts with it. | ![arrow](../../cursors/arrow.svg)<br>arrow |
 | Escape | The menu goes, with its submenu, and nothing is picked. | ![arrow](../../cursors/arrow.svg)<br>arrow |
 | Any other key | Nothing. While a menu is up, every key is the menu’s. | ![arrow](../../cursors/arrow.svg)<br>arrow |
 
@@ -141,6 +145,12 @@ Menu item
 
 Every one is drawn at twice the size: open it to see it closer.
 
+### Moving
+
+One highlight goes from item to item, and turns red on its way to what cannot be undone.
+
+![Moving](moving.png)
+
 ### In place
 
 On top of everything, and never outside the window.
@@ -175,6 +185,15 @@ Each part, from the outside in, with what it is made of. [Reading the values](..
 | Line sits |  | inside |
 | Radius |  | `radius/menu` |
 | Shadow |  | `shadow/floating` |
+
+#### Highlight
+
+|  | When | Value |
+| --- | --- | --- |
+| Placed |  | under the item that is lit, as wide and as high |
+| Fill |  | `fill/highlight`, or `fill/danger-highlight` on a Danger item |
+| Radius |  | `radius/row` |
+| Moves |  | `duration/glide`, with `easing/glide` |
 
 #### Items
 

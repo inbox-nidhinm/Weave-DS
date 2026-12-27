@@ -18,7 +18,7 @@
       [2, "Delete"]
     ]
   },
-  "details": ["A menu is made of menu items, menu headings and menu dividers, one under the other.", "It is as wide as its longest item needs, and at least width/menu. No item’s words are cut short.", "A menu keeps to one kind of end, so its right edge stays level. An item with nothing to show there ends in nothing.", "Give an icon to every item in a menu, or to none.", "The choice in force has a tick. Where the items show their keys, a key stands in the tick’s place, so it is Current instead: on fill/highlight-strong.", "What cannot easily be undone is a Danger item, last, after a divider.", "It opens 4 (space/4) under its control, level with its start. A submenu stands 2 (space/2) beside its menu, with its first item level with the item that opened it.", "It stays 8 (space/8) inside the window, and shows and goes at once, with no fade."],
+  "details": ["A menu is made of menu items, menu headings and menu dividers, one under the other.", "It is as wide as its longest item needs, and at least width/menu. No item’s words are cut short.", "A menu keeps to one kind of end, so its right edge stays level. An item with nothing to show there ends in nothing.", "Give an icon to every item in a menu, or to none.", "The choice in force has a tick. Where the items show their keys, a key stands in the tick’s place, so it is Current instead: on fill/highlight-strong.", "What cannot easily be undone is a Danger item, last, after a divider.", "It opens 4 (space/4) under its control, level with its start. A submenu stands 2 (space/2) beside its menu, with its first item level with the item that opened it.", "It stays 8 (space/8) inside the window, and shows and goes at once, with no fade.", "One highlight lies under the items and slides to the one the pointer or the arrow keys are on. So an item draws no ground of its own for Hover in a menu: the highlight is that ground. Current keeps its own."],
   "behaviour": [
     {
       "when": "Right-click",
@@ -36,8 +36,23 @@
       "pointer": "arrow"
     },
     {
-      "when": "Pointer comes onto an item",
-      "what": "It lights. The arrow keys light an item in the same way, and only one is lit at a time.",
+      "when": "Pointer comes onto the menu",
+      "what": "The highlight fades in behind the item under it, over duration/glide. It does not slide in from anywhere.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "On to the next item",
+      "what": "One highlight slides from item to item, over duration/glide (280 milliseconds) with easing/glide, so only one is lit at a time. A divider between them does not break the slide. On its way to a Danger item it turns red, and back.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Over a heading or a disabled item",
+      "what": "The highlight waits delay/linger (60 milliseconds), then fades where it was.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Pointer leaves the menu",
+      "what": "The highlight waits delay/linger, then fades where it was. While a submenu is out, it stays on the item that opened it.",
       "pointer": "arrow"
     },
     {
@@ -61,8 +76,8 @@
       "pointer": "arrow"
     },
     {
-      "when": "Pointer goes on to another item",
-      "what": "The submenu goes. On the way from its item to the submenu, it stays.",
+      "when": "On from a submenu’s item",
+      "what": "The submenu goes as the highlight slides on. On the way from its item to the submenu, it stays.",
       "pointer": "arrow"
     },
     {
@@ -72,7 +87,7 @@
     },
     {
       "when": "Up and Down",
-      "what": "Light the next item that can be used, going round from the last to the first. Headings, dividers and disabled items are passed over.",
+      "what": "The highlight slides to the next item that can be used, going round from the last to the first. Headings, dividers and disabled items are passed over.",
       "pointer": "arrow"
     },
     {
@@ -87,7 +102,7 @@
     },
     {
       "when": "A letter",
-      "what": "Lights the next item that starts with it.",
+      "what": "The highlight slides to the next item that starts with it.",
       "pointer": "arrow"
     },
     {
@@ -164,6 +179,15 @@
             "line sits": "inside",
             "radius": "radius/menu",
             "shadow": "shadow/floating"
+          }
+        },
+        {
+          "name": "Highlight",
+          "values": {
+            "placed": "under the item that is lit, as wide and as high",
+            "fill": "fill/highlight, or fill/danger-highlight on a Danger item",
+            "radius": "radius/row",
+            "moves": "duration/glide, with easing/glide"
           }
         },
         {
@@ -396,6 +420,11 @@
     {
       "file": "options.png",
       "title": "Options"
+    },
+    {
+      "file": "moving.png",
+      "title": "Moving",
+      "note": "One highlight goes from item to item, and turns red on its way to what cannot be undone."
     },
     {
       "file": "in-place.png",

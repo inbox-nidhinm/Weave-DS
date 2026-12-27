@@ -17,6 +17,7 @@ A line that parts one group from the next, where space alone does not.
 
 - Try space first. Use a line only where space alone does not part the groups.
 - In a [Menu](../menu/README.md), use the Menu divider, which is 8 in at the sides and brings its own space.
+- Between the tools of a toolbar, use the [Toolbar divider](../floating-toolbar/README.md), which holds this one.
 - The outline of a card or a field is its own line, not dividers put together.
 
 ## Anatomy

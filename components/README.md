@@ -14,6 +14,14 @@ Each folder holds one component: a `README.md` to read, a `.json` file with the 
 | [Segmented button](segmented-button/README.md) | A choice among two to five things that sit side by side, all in view: views of the same thing, an alignment, a mode. |
 | [Split button](split-button/README.md) | A main action, with a menu of other ways to do it beside it. |
 
+## Toolbars
+
+| Component | For |
+| --- | --- |
+| [Docked toolbar](docked-toolbar/README.md) | A row of actions along the edge of a window or a panel, as wide as what it belongs to. |
+| [Floating toolbar](floating-toolbar/README.md) | The tools for the thing under it, always at hand over a canvas or a picture. |
+| [Tool](tool/README.md) | One button of a toolbar: an icon that picks a tool, does something, or turns something on. |
+
 ## Chips
 
 | Component | For |
@@ -97,6 +105,7 @@ Each component’s page ends with every value it is made of, one part at a time,
 | Line sits: inside | The line takes no room of its own: it is drawn within the edge |
 | Radius | How round the corners are. Four at a time are top left, top right, bottom right, bottom left |
 | Placed: left -3 | Laid over its parent, not in the row or column. A minus stands outside the parent’s edge |
+| Moves | How long it takes from one place to the next, and the curve it follows |
 | Clips | What reaches past the edge is cut off |
 | Box | The square an icon stands in the middle of, and that is pressed |
 | Too long | What happens to words that do not fit |

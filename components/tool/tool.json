@@ -1,0 +1,220 @@
+{
+  "name": "Tool",
+  "group": "Toolbars",
+  "summary": "One button of a toolbar: an icon that picks a tool, does something, or turns something on.",
+  "use": ["In a [Floating toolbar](../floating-toolbar/README.md), size M, to pick what the pointer does.", "In a [Docked toolbar](../docked-toolbar/README.md), size S, for an action or a switch.", "With a menu, for a few tools of one kind, such as shapes. The bar shows the one used last."],
+  "instead": ["Outside a toolbar, use an [Icon button](../icon-button/README.md).", "For something that needs a word to be understood, use a [Button](../button/README.md).", "For a setting that is on or off in a form, use a [Switch](../switch/README.md)."],
+  "anatomy": {
+    "picture": "anatomy.png",
+    "scale": "Three times the size.",
+    "notes": ["Square: 32 (M) or 28 (S), 8 round. Chosen, fill/highlight.", "Icon: 16, in the middle of the square. ink/secondary, and ink/primary while the tool is chosen.", "Menu arrow, shaded: 16 wide and as high as the square, outside it, so it never lights up with the tool.", "Chevron: 13, ink/tertiary. Under the pointer, or with the menu open, ink/primary on fill/highlight.", "No words: the tooltip names it and gives its key."],
+    "layers": [
+      [0, "Tool"],
+      [1, "Square"],
+      [2, "Icon"],
+      [1, "Menu arrow"],
+      [2, "Chevron"]
+    ]
+  },
+  "details": ["A tool does one of three things. It picks what the pointer does, and is Chosen while in hand, one at a time. It does something at once, and never stays lit. Or it is a switch, and is On until pressed again.", "Chosen is grey: fill/highlight, with the icon in ink/primary. On is olive: fill/accent-highlight, with the icon in ink/accent-strong. So a switch is never taken for the tool in hand.", "Pressed: the hover look at opacity/pressed. Disabled: the whole tool at opacity/disabled.", "The menu arrow is a button of its own beside the square, and lights up on its own.", "With no words, it is always named in a [Tooltip](../tooltip/README.md), with its key, and read out by that name."],
+  "behaviour": [
+    {
+      "when": "Pointer comes onto a tool",
+      "what": "fill/highlight shows behind it. In a floating toolbar it slides there from the tool before. The icon keeps its colour.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Pointer rests on a tool",
+      "what": "Its tooltip shows: its name in one or two words, then its key.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "A click on a tool",
+      "what": "It is chosen, and the grey slides to it from the one chosen before. One is always chosen, so a click on the chosen one changes nothing.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "A click on an action",
+      "what": "It is done at once and nothing stays lit: Undo, Zoom in.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "A click on a switch",
+      "what": "It goes on, in olive, or off. It changes nothing else in the bar, and the chosen tool stays chosen.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "A click on the menu arrow",
+      "what": "The menu opens. What is picked there is chosen, and its icon takes the place of the one in the square.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Its key",
+      "what": "The same as a click. While words are being typed, the key types.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Tab",
+      "what": "Moves the ring to the next tool. Space or Return presses it.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Disabled",
+      "what": "No highlight and no click. The tooltip still names it.",
+      "pointer": "arrow"
+    }
+  ],
+  "parts": [
+    {
+      "name": "Tool",
+      "options": [
+        {
+          "name": "Icon",
+          "kind": "icon",
+          "what": "What it shows. With a menu, the icon of the one used last.",
+          "default": "pen"
+        },
+        {
+          "name": "Has menu",
+          "kind": "choice",
+          "what": "Adds an arrow after the square, which opens a [Menu](../menu/README.md) of tools of the same kind.",
+          "values": ["No", "Yes"],
+          "default": "No"
+        },
+        {
+          "name": "Size",
+          "kind": "choice",
+          "what": "M in a floating toolbar, S in a docked one.",
+          "values": ["M", "S"],
+          "default": "M"
+        },
+        {
+          "name": "State",
+          "kind": "choice",
+          "what": "What is happening to it now. Chosen is the tool in hand. On is a switch, so only without a menu. Menu open is only with one.",
+          "values": ["Rest", "Hover", "Pressed", "Chosen", "On", "Menu open", "Focus", "Disabled"],
+          "default": "Rest"
+        }
+      ],
+      "layers": [
+        {
+          "name": "Itself",
+          "values": {
+            "width": "hug",
+            "height": "hug",
+            "layout": "row",
+            "align": "start, start",
+            "opacity": [
+              {"when": {"State": ["Rest", "Hover", "Chosen", "On", "Menu open", "Focus"]}, "value": "full"},
+              {"when": {"State": ["Pressed"]}, "value": "opacity/pressed"},
+              {"when": {"State": ["Disabled"]}, "value": "opacity/disabled"}
+            ]
+          }
+        },
+        {
+          "name": "Square",
+          "values": {
+            "width": [
+              {"when": {"Size": ["M"]}, "value": "size/button-m"},
+              {"when": {"Size": ["S"]}, "value": "size/button-s"}
+            ],
+            "height": [
+              {"when": {"Size": ["M"]}, "value": "size/button-m"},
+              {"when": {"Size": ["S"]}, "value": "size/button-s"}
+            ],
+            "layout": "row",
+            "align": "centre, centre",
+            "fill": [
+              {"when": {"State": ["Rest", "Menu open", "Focus", "Disabled"]}, "value": "none"},
+              {"when": {"State": ["Hover", "Pressed", "Chosen"]}, "value": "fill/highlight"},
+              {"when": {"State": ["On"]}, "value": "fill/accent-highlight"}
+            ],
+            "radius": [
+              {"when": {"Size": ["M"]}, "value": "radius/button-m"},
+              {"when": {"Size": ["S"]}, "value": "radius/button-s"}
+            ]
+          }
+        },
+        {
+          "name": "Icon",
+          "icon from": "Icon",
+          "values": {
+            "size": 16,
+            "colour": [
+              {"when": {"State": ["Rest", "Hover", "Pressed", "Menu open", "Focus", "Disabled"]}, "value": "ink/secondary"},
+              {"when": {"State": ["Chosen"]}, "value": "ink/primary"},
+              {"when": {"State": ["On"]}, "value": "ink/accent-strong"}
+            ],
+            "line width": 1.3
+          }
+        },
+        {
+          "name": "Focus ring",
+          "shown when": [
+            {
+              "State": ["Focus"]
+            }
+          ],
+          "values": {
+            "placed": "left -3, right -3, top -3, bottom -3, round the square",
+            "line": "border/focus",
+            "line width": "line/focus",
+            "line sits": "inside",
+            "radius": 11
+          }
+        },
+        {
+          "name": "Menu arrow",
+          "shown when": [
+            {
+              "Has menu": ["Yes"]
+            }
+          ],
+          "values": {
+            "width": "size/icon",
+            "height": [
+              {"when": {"Size": ["M"]}, "value": "size/button-m"},
+              {"when": {"Size": ["S"]}, "value": "size/button-s"}
+            ],
+            "layout": "row",
+            "align": "centre, centre",
+            "fill": [
+              {"when": {"State": ["Rest", "Hover", "Pressed", "Chosen", "On", "Focus", "Disabled"]}, "value": "none"},
+              {"when": {"State": ["Menu open"]}, "value": "fill/highlight"}
+            ],
+            "radius": "radius/row"
+          }
+        },
+        {
+          "name": "Chevron",
+          "shown when": [
+            {
+              "Has menu": ["Yes"]
+            }
+          ],
+          "values": {
+            "icon": "chevron-down",
+            "size": 13,
+            "colour": [
+              {"when": {"State": ["Rest", "Hover", "Pressed", "Chosen", "On", "Focus", "Disabled"]}, "value": "ink/tertiary"},
+              {"when": {"State": ["Menu open"]}, "value": "ink/primary"}
+            ],
+            "line width": 1.3
+          }
+        }
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "file": "options.png",
+      "title": "Options",
+      "note": "Each row changes one thing from a tool at rest."
+    },
+    {
+      "file": "every-variant.png",
+      "title": "Every variant",
+      "note": "Each cell: Rest, Hover, Pressed, Chosen, On, Focus, Disabled. With a menu, Menu open takes the place of On."
+    }
+  ]
+}

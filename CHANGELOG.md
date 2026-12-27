@@ -2,6 +2,16 @@
 
 Every commit raises the version by one. After v0.0.99 comes v0.1.00.
 
+## v0.0.19
+
+27 December 2026
+
+- Floating toolbar, new: the tools for a canvas or a picture, over its foot. One highlight slides from tool to tool under the pointer, and the grey of the chosen tool slides to the next one chosen. Its page also holds the Toolbar divider.
+- Docked toolbar, new: a row of actions along the edge of a window or a panel, with a place at the start, the middle and the end.
+- Tool, new: the one button both are made of, in two sizes, with a menu or without.
+- Menu: one highlight slides from item to item, where each item lit in its place. It crosses a divider without a break and turns red on its way to a Danger item. The arrow keys move it the same way.
+- Seven new icons: `cursor`, `frame`, `rectangle`, `pen`, `text`, `comment` and `magnet`.
+
 ## v0.0.18
 
 27 December 2026

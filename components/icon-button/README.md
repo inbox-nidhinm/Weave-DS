@@ -8,11 +8,12 @@ The Button with one icon and nothing else. It has every kind, size, shape and st
 
 ## When to use it
 
-- Where the icon is well known and room is tight: a toolbar, the end of a row, the corner of a dialog.
+- Where the icon is well known and room is tight: the end of a row, the corner of a dialog.
 
 ## When to use something else
 
 - Where the icon alone could be misread, use a [Button](../button/README.md) with words.
+- In a toolbar, use a [Tool](../tool/README.md).
 
 ## Anatomy
 

@@ -527,7 +527,7 @@ for folder_name, c in sources.items():
         faults.append(f"{where}/{name}: " + ("no page shows it" if name in here else "is missing"))
 
 index = [MADE.format("the .json file in each folder") + "# Components\n\nEach folder holds one component: a `README.md` to read, a `.json` file with the same facts for a program, and its pictures, in light and in dark."]
-for group in ("Buttons", "Chips", "Fields", "Selection controls", "Surfaces", "Status and messages", "Data", "Patterns"):
+for group in ("Buttons", "Toolbars", "Chips", "Fields", "Selection controls", "Surfaces", "Status and messages", "Data", "Patterns"):
     index.append(f"## {group}\n\n" + table(["Component", "For"], [[f"[{c['name']}]({f}/README.md)", c["summary"]] for f, c in sources.items() if c["group"] == group]))
 if stray := {c["group"] for c in sources.values()} - set(re.findall(r"^## (.+)$", "\n".join(index), re.M)):
     faults.append(f"components: no place on the page for {stray}")
@@ -554,6 +554,7 @@ Each component’s page ends with every value it is made of, one part at a time,
 | Line sits: inside | The line takes no room of its own: it is drawn within the edge |
 | Radius | How round the corners are. Four at a time are top left, top right, bottom right, bottom left |
 | Placed: left -3 | Laid over its parent, not in the row or column. A minus stands outside the parent’s edge |
+| Moves | How long it takes from one place to the next, and the curve it follows |
 | Clips | What reaches past the edge is cut off |
 | Box | The square an icon stands in the middle of, and that is pressed |
 | Too long | What happens to words that do not fit |

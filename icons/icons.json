@@ -219,6 +219,40 @@
           "use": "Zoom out"
         }
       ]
+    },
+    {
+      "name": "Tools",
+      "about": "What the pointer picks up, draws or adds.",
+      "icons": [
+        {
+          "name": "cursor",
+          "use": "Select and move"
+        },
+        {
+          "name": "frame",
+          "use": "Draw a frame"
+        },
+        {
+          "name": "rectangle",
+          "use": "Draw a rectangle"
+        },
+        {
+          "name": "pen",
+          "use": "Draw with the pen"
+        },
+        {
+          "name": "text",
+          "use": "Add text"
+        },
+        {
+          "name": "comment",
+          "use": "Leave a comment"
+        },
+        {
+          "name": "magnet",
+          "use": "Snap things into place"
+        }
+      ]
     }
   ]
 }

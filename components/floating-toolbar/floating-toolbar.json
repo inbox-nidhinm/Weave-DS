@@ -1,0 +1,167 @@
+{
+  "name": "Floating toolbar",
+  "group": "Toolbars",
+  "summary": "The tools for the thing under it, always at hand over a canvas or a picture.",
+  "use": ["Over a canvas, a page or a picture, for the tools that work on it.", "For a handful of tools, one of them always in hand."],
+  "instead": ["For actions on a window or a panel, use a [Docked toolbar](../docked-toolbar/README.md).", "To choose one of a few settings, use a [Segmented button](../segmented-button/README.md).", "For what can be done with one thing, use a [Menu](../menu/README.md) on a right-click."],
+  "anatomy": {
+    "picture": "anatomy.png",
+    "scale": "Twice the size.",
+    "notes": ["Frame: 12 round, surface/elevated, solid, with a 0.5 border/hairline line and the shadow/floating shadow. As wide as its tools.", "Padding, shaded: 4 on every side, so the 8 round tools follow the 12 round bar.", "Tools: size M, 2 apart. The one in hand is Chosen.", "Rectangle: a tool with a menu. The menu holds its kind; the bar shows the last one used.", "Divider, between two kinds of tool: a Toolbar divider, 16 high with 4 on either side."],
+    "layers": [
+      [0, "Floating toolbar"],
+      [1, "Tools"],
+      [2, "Select"],
+      [2, "Frame"],
+      [2, "Rectangle"],
+      [2, "Pen"],
+      [2, "Text"],
+      [2, "Comment"]
+    ]
+  },
+  "details": ["It stands in the middle of the foot of what it works on, 8 (space/8) from the edge, and never moves or hides while the tools are in use.", "One highlight lies under the tools and slides to the one the pointer is on. The grey of the chosen tool is a second one, and slides to the next tool chosen. Both take duration/glide with easing/glide.", "So the tools in it draw no ground of their own for Hover and Chosen: the two that slide are that ground. Where both are on one tool, they lie one over the other.", "Tools come first, then switches after a Toolbar divider. A divider is never first, last or doubled.", "Its menus open upward, 4 (space/4) above the bar."],
+  "behaviour": [
+    {
+      "when": "Pointer comes onto the bar",
+      "what": "The highlight fades in behind the tool under it, over duration/glide. It does not slide in from anywhere.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "On to the next tool",
+      "what": "One highlight slides from tool to tool, over duration/glide (280 milliseconds) with easing/glide. It slides onto a menu arrow too, and narrows to fit it.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Pointer leaves the bar",
+      "what": "The highlight waits delay/linger (60 milliseconds), then fades where it was.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Another tool is chosen",
+      "what": "The grey slides from the old tool to the new one the same way, whether by a click or by a key. The pointer over the canvas becomes that tool’s.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "A click on a menu arrow",
+      "what": "The menu opens upward, 4 above the bar, its words starting over the tool. The last one picked stays in the bar.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Something is drawn or placed",
+      "what": "Select is in hand again.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Escape",
+      "what": "An open menu closes. With none open, Select is in hand again.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Between the tools",
+      "what": "The bar takes the click, and nothing under it does.",
+      "pointer": "arrow"
+    }
+  ],
+  "parts": [
+    {
+      "name": "Floating toolbar",
+      "options": [
+        {
+          "name": "Tools",
+          "kind": "place",
+          "what": "Its [tools](../tool/README.md), size M, one of them Chosen, with a Toolbar divider between two kinds."
+        }
+      ],
+      "layers": [
+        {
+          "name": "Itself",
+          "values": {
+            "width": "hug",
+            "height": "hug",
+            "layout": "row",
+            "padding": "space/4",
+            "align": "start, start",
+            "fill": "surface/elevated",
+            "line": "border/hairline",
+            "line width": "line/hairline",
+            "line sits": "inside",
+            "radius": "radius/menu",
+            "shadow": "shadow/floating"
+          }
+        },
+        {
+          "name": "Highlight",
+          "values": {
+            "placed": "under the tool or the menu arrow the pointer is on, as wide and as high",
+            "fill": "fill/highlight",
+            "radius": "radius/button-m",
+            "moves": "duration/glide, with easing/glide"
+          }
+        },
+        {
+          "name": "Chosen",
+          "values": {
+            "placed": "under the chosen tool’s square, as wide and as high",
+            "fill": "fill/highlight",
+            "radius": "radius/button-m",
+            "moves": "duration/glide, with easing/glide"
+          }
+        },
+        {
+          "name": "Tools",
+          "values": {
+            "width": "hug",
+            "height": "hug",
+            "layout": "row",
+            "gap": "space/2",
+            "align": "start, centre"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Toolbar divider",
+      "options": [],
+      "layers": [
+        {
+          "name": "Itself",
+          "values": {
+            "width": "hug",
+            "height": "size/icon",
+            "layout": "row",
+            "padding": "0, space/4",
+            "align": "start, start"
+          }
+        },
+        {
+          "name": "Line",
+          "holds": "Divider",
+          "set to": {
+            "Direction": "Vertical"
+          },
+          "values": {
+            "width": "line/hairline",
+            "height": "fill"
+          }
+        }
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "file": "options.png",
+      "title": "Options",
+      "note": "Each row changes one thing from a bar with its first tool chosen."
+    },
+    {
+      "file": "moving.png",
+      "title": "Moving",
+      "note": "One highlight goes from tool to tool, and so does the grey of the one chosen."
+    },
+    {
+      "file": "in-place.png",
+      "title": "In place",
+      "note": "Over what the tools work on, in the middle of its foot, 8 from the edge."
+    }
+  ]
+}
