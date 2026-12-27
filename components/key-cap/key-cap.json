@@ -2,18 +2,18 @@
   "name": "Key cap",
   "group": "Status and messages",
   "summary": "Shows the key that does the same thing.",
-  "use": ["At the end of an item in a [Menu](../menu/README.md), for its shortcut.", "In a list of shortcuts, at the end of each row.", "Gesture, in the same list, for what the mouse does: click, drag, scroll."],
-  "instead": ["In a [Tooltip](../tooltip/README.md) the key is plain words after the name: Export (⌘E).", "To mark or count something, use a [Badge](../badge/README.md).", "For something to press, use a [Button](../button/README.md). A key cap is only a label."],
+  "use": ["At the end of an item in a [Menu](../menu/README.md), for its shortcut.", "In a list of shortcuts, at the end of each row.", "In a sentence, as a [Key hint](../key-hint/README.md).", "In a [Tooltip](../tooltip/README.md), after the control’s name.", "Gesture, in the same list, for what the mouse does: click, drag, scroll."],
+  "instead": ["Not in a button or a field. The key of a control goes in its [Tooltip](../tooltip/README.md).", "To mark or count something, use a [Badge](../badge/README.md).", "For something to press, use a [Button](../button/README.md). A key cap is only a label."],
   "anatomy": {
     "picture": "anatomy.png",
     "scale": "Four times the size.",
-    "notes": ["Cap: 22 high and at least 22 wide, 6 round, fill/highlight with a 0.5 border/hairline line.", "Padding, shaded: 6 at each side. A cap with one letter keeps the least width, so it is square.", "Key: Label S in ink/secondary-strong. One cap holds the whole shortcut."],
+    "notes": ["Cap: 22 high and at least 22 wide, 6 round, fill/highlight with a 0.5 border/hairline line.", "Padding, shaded: 6 at each side. A cap with one letter keeps the least width, so it is square.", "Key: Label Key, 9 on 12, in ink/secondary-strong. One cap holds the whole shortcut.", "Small, for text and tooltips: 18 high and at least 18 wide, 4 round and 4 in at each side. Its key is the same size.", "On a dark ground: fill/key-on-dark, border/key-on-dark and ink/on-accent, the same in light and dark."],
     "layers": [
       [0, "Key cap"],
       [1, "Key"]
     ]
   },
-  "details": ["A whole shortcut sits on one cap: ⇧⌘E, not three caps.", "Modifiers come first, in the Mac’s order: ⌃ ⌥ ⇧ ⌘.", "Return, Space, Tab and Esc are written out. Delete and the arrows are signs: ⌫ ↑ ↓.", "Side by side, they stand 6 (space/6) apart. Two caps are two shortcuts. A cap and a word are done together: ⌥ drag.", "In a menu it stands 3 (space/3) from the right of its row, the same as above and below: the row is 28 high (size/control) and the cap 22. A row that ends in words, a tick or an arrow keeps 8 (space/8).", "While its row in a menu is lit, its two right corners are 5 (radius/key-inner), the row’s 8 less those 3, so they follow the row’s corners. They ease there and back with the row.", "In a list of shortcuts the rows have no ground of their own, so the keys end level at the right edge."],
+  "details": ["A whole shortcut sits on one cap: ⇧⌘E, not three caps.", "Modifiers come first, in the Mac’s order: ⌃ ⌥ ⇧ ⌘.", "Return, Space, Tab and Esc are written out. Delete and the arrows are signs: ⌫ ↑ ↓.", "Side by side, they stand 6 (space/6) apart. Two caps are two shortcuts. A cap and a word are done together: ⌥ drag.", "In a menu it stands 3 (space/3) from the right of its row, the same as above and below: the row is 28 high (size/control) and the cap 22. A row that ends in words, a tick or an arrow keeps 8 (space/8).", "While its row in a menu is lit, its two right corners are 5 (radius/key-inner), the row’s 8 less those 3, so they follow the row’s corners. They ease there and back with the row.", "In a list of shortcuts the rows have no ground of their own, so the keys end level at the right edge.", "In a sentence it is the small one, 4 (space/4) from the words on each side. It is as high as a line of Body M, so the lines do not move apart.", "In a tooltip it is the small one for a dark ground, 6 (space/6) after the name and 3 (space/3) from the top, the end and the foot. Its two right corners are 3 (radius/key-tooltip), the tooltip’s 6 less those 3."],
   "behaviour": [
     {
       "when": "Pointer comes onto a cap",
@@ -58,6 +58,20 @@
           "what": "Key for a key on the keyboard, on a cap. Gesture for what the mouse does, a word with no cap.",
           "values": ["Key", "Gesture"],
           "default": "Key"
+        },
+        {
+          "name": "Size",
+          "kind": "choice",
+          "what": "M in menus and lists of shortcuts. S in text and tooltips. Only for the Key kind.",
+          "values": ["M", "S"],
+          "default": "M"
+        },
+        {
+          "name": "Ground",
+          "kind": "choice",
+          "what": "What it stands on. Page for a page, a card or a menu. Dark for what is dark in both light and dark, such as a tooltip. Only for the Key kind.",
+          "values": ["Page", "Dark"],
+          "default": "Page"
         }
       ],
       "layers": [
@@ -65,23 +79,31 @@
           "name": "Itself",
           "values": {
             "width": "hug",
-            "height": "size/key-cap",
+            "height": [
+              {"when": {"Kind": ["Key"], "Size": ["M"]}, "value": "size/key-cap"},
+              {"when": {"Kind": ["Key"], "Size": ["S"]}, "value": "size/key-cap-s"},
+              {"when": {"Kind": ["Gesture"]}, "value": "size/key-cap"}
+            ],
             "least width": [
-              {"when": {"Kind": ["Key"]}, "value": "size/key-cap"},
+              {"when": {"Kind": ["Key"], "Size": ["M"]}, "value": "size/key-cap"},
+              {"when": {"Kind": ["Key"], "Size": ["S"]}, "value": "size/key-cap-s"},
               {"when": {"Kind": ["Gesture"]}, "value": "none"}
             ],
             "layout": "row",
             "padding": [
-              {"when": {"Kind": ["Key"]}, "value": "0, space/6"},
+              {"when": {"Kind": ["Key"], "Size": ["M"]}, "value": "0, space/6"},
+              {"when": {"Kind": ["Key"], "Size": ["S"]}, "value": "0, space/4"},
               {"when": {"Kind": ["Gesture"]}, "value": "none"}
             ],
             "align": "centre, centre",
             "fill": [
-              {"when": {"Kind": ["Key"]}, "value": "fill/highlight"},
+              {"when": {"Kind": ["Key"], "Ground": ["Page"]}, "value": "fill/highlight"},
+              {"when": {"Kind": ["Key"], "Ground": ["Dark"]}, "value": "fill/key-on-dark"},
               {"when": {"Kind": ["Gesture"]}, "value": "none"}
             ],
             "line": [
-              {"when": {"Kind": ["Key"]}, "value": "border/hairline"},
+              {"when": {"Kind": ["Key"], "Ground": ["Page"]}, "value": "border/hairline"},
+              {"when": {"Kind": ["Key"], "Ground": ["Dark"]}, "value": "border/key-on-dark"},
               {"when": {"Kind": ["Gesture"]}, "value": "none"}
             ],
             "line width": [
@@ -93,7 +115,8 @@
               {"when": {"Kind": ["Gesture"]}, "value": "none"}
             ],
             "radius": [
-              {"when": {"Kind": ["Key"]}, "value": "radius/key"},
+              {"when": {"Kind": ["Key"], "Size": ["M"]}, "value": "radius/key"},
+              {"when": {"Kind": ["Key"], "Size": ["S"]}, "value": "radius/key-s"},
               {"when": {"Kind": ["Gesture"]}, "value": "none"}
             ]
           }
@@ -109,8 +132,11 @@
           "values": {
             "width": "hug",
             "height": "hug",
-            "text style": "text/label/s",
-            "colour": "ink/secondary-strong"
+            "text style": "text/label/key",
+            "colour": [
+              {"when": {"Ground": ["Page"]}, "value": "ink/secondary-strong"},
+              {"when": {"Ground": ["Dark"]}, "value": "ink/on-accent"}
+            ]
           }
         },
         {
@@ -134,12 +160,13 @@
   "pictures": [
     {
       "file": "options.png",
-      "title": "Options"
+      "title": "Options",
+      "note": "Each row changes one thing from a cap with one letter. Side by side they stand 6 apart."
     },
     {
       "file": "in-place.png",
       "title": "In place",
-      "note": "Always at the end of its row. In a menu, 3 in from the right, the same as above and below."
+      "note": "At the end of its row in a menu or a list, in line in a sentence, after the name in a tooltip. Where it meets an edge it is 3 in, the same on every side."
     }
   ]
 }

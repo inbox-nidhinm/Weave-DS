@@ -58,6 +58,7 @@ Each folder holds one component: a `README.md` to read, a `.json` file with the 
 | [Badge](badge/README.md) | A small mark on another part: a count, a dot that says something is new, or a word beside text. |
 | [Banner](banner/README.md) | A message that stays in place until it is dealt with, about the page, the panel or the work in it. Pointing at it shows a round button that closes it. |
 | [Key cap](key-cap/README.md) | Shows the key that does the same thing. |
+| [Key hint](key-hint/README.md) | Names a key in the middle of a sentence. |
 | [Tooltip](tooltip/README.md) | Names a control when the pointer rests on it. |
 
 ## Data

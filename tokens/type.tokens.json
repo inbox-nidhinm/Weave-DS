@@ -123,6 +123,13 @@
           "value": 10,
           "unit": "px"
         }
+      },
+      "key": {
+        "$value": {
+          "value": 9,
+          "unit": "px"
+        },
+        "$description": "The text on a key cap. One under Label S, so it stays quieter than the words beside it and sits in the middle of its cap."
       }
     },
     "line": {
@@ -215,6 +222,13 @@
           "value": 12,
           "unit": "px"
         }
+      },
+      "key": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        },
+        "$description": "The line height of the text on a key cap."
       }
     }
   },
@@ -540,6 +554,19 @@
           }
         },
         "$description": "A small heading over a group."
+      },
+      "key": {
+        "$value": {
+          "fontFamily": "{font.interface}",
+          "fontWeight": "{font.weight.regular}",
+          "fontSize": "{type.size.key}",
+          "lineHeight": 1.3333,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "The text on a key cap, and nothing else."
       }
     }
   }

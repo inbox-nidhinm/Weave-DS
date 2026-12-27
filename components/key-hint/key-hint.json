@@ -1,0 +1,151 @@
+{
+  "name": "Key hint",
+  "group": "Status and messages",
+  "summary": "Names a key in the middle of a sentence.",
+  "use": ["In help and other running words, where a key does the thing being told about.", "Under a heading when a search finds nothing: Press Esc to clear the search.", "In a paragraph, with more than one key if it needs them."],
+  "instead": ["At the end of a menu item, use a [Key cap](../key-cap/README.md) alone.", "For a control’s own key, use a [Tooltip](../tooltip/README.md).", "It is not pressed, so it does not stand in for a [Button](../button/README.md)."],
+  "anatomy": {
+    "picture": "anatomy.png",
+    "scale": "Three times the size.",
+    "notes": ["Words: Body M, or Label M in the small size, in ink/secondary.", "Key cap: the small one, 18 high, as high as a line of Body M, so lines do not move apart.", "Gaps, shaded: 4 on each side of the cap, about the width of a space."],
+    "layers": [
+      [0, "Key hint"],
+      [1, "Before"],
+      [1, "Key cap"],
+      [1, "After"]
+    ]
+  },
+  "details": ["The cap stands in its line like a word, with 4 (space/4) in place of the space on each side of it.", "The lines of a paragraph stay as far apart as without it.", "One cap holds the whole shortcut, written as on any [Key cap](../key-cap/README.md)."],
+  "behaviour": [
+    {
+      "when": "Pointer comes onto it",
+      "what": "Nothing. The words and the cap are only read.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Its key is pressed",
+      "what": "The command runs. The cap stays as it is: it does not light or move.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "The line is too narrow",
+      "what": "The words wrap as usual. The cap moves to the next line whole, and is never broken in two.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "It is read aloud",
+      "what": "A screen reader reads it as one sentence, with the key’s full name: Press Command K to search.",
+      "pointer": "arrow"
+    }
+  ],
+  "parts": [
+    {
+      "name": "Key hint",
+      "options": [
+        {
+          "name": "Before",
+          "kind": "words",
+          "what": "The words before the key.",
+          "default": "Press"
+        },
+        {
+          "name": "Key",
+          "kind": "words",
+          "what": "The key or the whole shortcut.",
+          "default": "⌘K"
+        },
+        {
+          "name": "After",
+          "kind": "words",
+          "what": "The words after the key.",
+          "default": "to search"
+        },
+        {
+          "name": "Has before",
+          "kind": "on or off",
+          "what": "Off when the sentence starts with the key.",
+          "default": "on"
+        },
+        {
+          "name": "Has after",
+          "kind": "on or off",
+          "what": "Off when the sentence ends with the key.",
+          "default": "on"
+        },
+        {
+          "name": "Size",
+          "kind": "choice",
+          "what": "M in body text. S in small text, on one line.",
+          "values": ["M", "S"],
+          "default": "M"
+        }
+      ],
+      "layers": [
+        {
+          "name": "Itself",
+          "values": {
+            "width": "hug",
+            "height": "hug",
+            "layout": "row",
+            "gap": "space/4",
+            "align": "start, centre"
+          }
+        },
+        {
+          "name": "Before",
+          "turned on by": "Has before",
+          "words from": "Before",
+          "values": {
+            "width": "hug",
+            "height": "hug",
+            "text style": [
+              {"when": {"Size": ["M"]}, "value": "text/body/m"},
+              {"when": {"Size": ["S"]}, "value": "text/label/m"}
+            ],
+            "colour": "ink/secondary"
+          }
+        },
+        {
+          "name": "Key cap",
+          "words from": "Key",
+          "holds": "Key cap",
+          "set to": {
+            "Kind": "Key",
+            "Size": "S",
+            "Ground": "Page"
+          },
+          "values": {
+            "width": "hug",
+            "height": "size/key-cap-s"
+          }
+        },
+        {
+          "name": "After",
+          "turned on by": "Has after",
+          "words from": "After",
+          "values": {
+            "width": "hug",
+            "height": "hug",
+            "text style": [
+              {"when": {"Size": ["M"]}, "value": "text/body/m"},
+              {"when": {"Size": ["S"]}, "value": "text/label/m"}
+            ],
+            "colour": "ink/secondary"
+          }
+        }
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "file": "options.png",
+      "title": "Options",
+      "note": "Each row changes one thing from a hint with words on both sides."
+    },
+    {
+      "file": "in-place.png",
+      "title": "In place",
+      "note": "The cap sits in its line like a word. The lines of a paragraph stay as far apart as without it."
+    }
+  ]
+}

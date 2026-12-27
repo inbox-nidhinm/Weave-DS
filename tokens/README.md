@@ -107,6 +107,7 @@ Hover, selection and the filled controls.
 | ![](pictures/fill-banner-danger.svg) | `fill/banner-danger` | The ground of a Danger banner. Solid, so nothing behind the banner shows through. | #FFE7E2 | #3F2E2A |
 | ![](pictures/fill-field-danger.svg) | `fill/field-danger` | The ground of a field in its error state: a light red, solid, so the error shows before its line is read. | #FFE7E2 | #4A3934 |
 | ![](pictures/fill-field.svg) | `fill/field` | The ground of a field: a faint tint of ink, so a field shows on the page and on a white card alike. | #47432A at 3% | #FFFFFF at 3% |
+| ![](pictures/fill-key-on-dark.svg) | `fill/key-on-dark` | The ground of a key cap on something dark in both light and dark, such as a tooltip. | #FFFFFF at 15% | #FFFFFF at 15% |
 
 ### Lines
 
@@ -125,6 +126,7 @@ Edges and rules.
 | ![](pictures/border-success.svg) | `border/success` | The outline of a Success banner, when it has one: the tone’s ink, softened. | #2F7A55 at 40% | #6FC39A at 40% |
 | ![](pictures/border-warning.svg) | `border/warning` | The outline of a Warning banner, when it has one: the tone’s ink, softened. | #946200 at 40% | #E2AD45 at 40% |
 | ![](pictures/border-danger.svg) | `border/danger` | The outline of a Danger banner, when it has one: the tone’s ink, softened. | #BD4A30 at 40% | #EC7558 at 40% |
+| ![](pictures/border-key-on-dark.svg) | `border/key-on-dark` | The line round a key cap on something dark in both light and dark, such as a tooltip. | #FFFFFF at 15% | #FFFFFF at 15% |
 
 ### Controls
 
@@ -173,6 +175,7 @@ Two faces, five roles, three sizes of each. AA Bridge Slab is for display. The i
 - Title: the name of the thing in view.
 - Body: running words. Strong is for emphasis inside them.
 - Label: controls, rows and small print, on one line. Regular for a label, Medium for what is current, Strong for a heading or a filled button.
+- Label Key: outside the scale, 9 on 12, for the text on a [Key cap](../components/key-cap/README.md) and nothing else.
 
 Line heights are fixed numbers, so a layout keeps its height in either face. Letter spacing is always 0.
 
@@ -202,6 +205,7 @@ Line heights are fixed numbers, so a layout keeps its height in either face. Let
 | `text/label/s` | Label S | SF Pro or Inter | 400 | 10 | 12 | Small print: readouts, second lines, group labels, the help under a field. |
 | `text/label/s-medium` | Label S Medium | SF Pro or Inter | 500 | 10 | 12 | The count on a badge, the initial in a round. |
 | `text/label/s-strong` | Label S Strong | SF Pro or Inter | 600 | 10 | 12 | A small heading over a group. |
+| `text/label/key` | Label Key | SF Pro or Inter | 400 | 9 | 12 | The text on a key cap, and nothing else. |
 
 ## Space
 
@@ -254,9 +258,11 @@ How round corners are.
 | `radius/chip-l` | 8 | The corners of a Rounded chip, size L. |
 | `radius/tooltip` | 6 | The corners of a tooltip. |
 | `radius/key` | 6 | The corners of a key cap. |
+| `radius/key-s` | 4 | The corners of the small key cap. |
 | `radius/row-inner` | 2 | The corners of a picture in a lit row, where it hugs the row’s edge: the row’s 8 less the 6 between them. |
 | `radius/card-inner` | 6 | The top corners of a card’s picture, where it hugs the card: the card’s 12 less the 6 between them. |
 | `radius/key-inner` | 5 | The right corners of a key cap in a lit menu item, where it hugs the item’s edge: the item’s 8 less the 3 between them. |
+| `radius/key-tooltip` | 3 | The right corners of a key cap in a tooltip, where it hugs the tooltip’s edge: the tooltip’s 6 less the 3 between them. |
 
 ## Sizes
 
@@ -298,6 +304,7 @@ Heights, widths and line weights.
 | `size/avatar-xs` | 16 | The round initial in an input chip, size S. |
 | `size/card-image-min` | 96 | The least height of a card’s picture, which takes the height the card’s words leave. |
 | `size/key-cap` | 22 | The height and least width of a key cap. |
+| `size/key-cap-s` | 18 | The height and least width of the small key cap, for text and tooltips. |
 | `size/menu-heading` | 26 | A heading over a group of items in a menu. |
 | `size/list-row` | 32 | A row in a list. |
 | `size/list-row-picture` | 48 | A row in a list that starts with a picture. |

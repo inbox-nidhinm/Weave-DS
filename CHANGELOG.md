@@ -2,6 +2,16 @@
 
 Every commit raises the version by one. After v0.0.99 comes v0.1.00.
 
+## v0.0.18
+
+27 December 2026
+
+- Key hint, new: names a key in the middle of a sentence, such as Press ⌘K to search.
+- Key cap: a small size for text and tooltips, and a ground for things that are dark in both light and dark.
+- Key cap: its text is smaller, 9 where it was 10, so it sits in the middle of the cap and stays quieter than the words beside it. Menu shows it too.
+- Tooltip: a control’s key sits on a key cap after its name, where it was plain words in brackets. The tooltip is as high as before.
+- Eight new tokens: `size/key-cap-s`, `radius/key-s`, `radius/key-tooltip`, `fill/key-on-dark`, `border/key-on-dark`, `type/size/key`, `type/line/key` and the text style `text/label/key`.
+
 ## v0.0.17
 
 27 December 2026

@@ -240,6 +240,13 @@
       },
       "$description": "The height and least width of a key cap."
     },
+    "key-cap-s": {
+      "$value": {
+        "value": 18,
+        "unit": "px"
+      },
+      "$description": "The height and least width of the small key cap, for text and tooltips."
+    },
     "menu-heading": {
       "$value": {
         "value": 26,

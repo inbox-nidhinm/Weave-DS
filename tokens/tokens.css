@@ -96,6 +96,7 @@
   --size-avatar-xs: 16px;
   --size-card-image-min: 96px;
   --size-key-cap: 22px;
+  --size-key-cap-s: 18px;
   --size-menu-heading: 26px;
   --size-list-row: 32px;
   --size-list-row-picture: 48px;
@@ -135,9 +136,11 @@
   --radius-chip-l: 8px;
   --radius-tooltip: 6px;
   --radius-key: 6px;
+  --radius-key-s: 4px;
   --radius-row-inner: 2px;
   --radius-card-inner: 6px;
   --radius-key-inner: 5px;
+  --radius-key-tooltip: 3px;
   --space-1: 1px;
   --space-2: 2px;
   --space-3: 3px;
@@ -185,6 +188,7 @@
   --type-size-label-l: 12px;
   --type-size-label-m: 11px;
   --type-size-label-s: 10px;
+  --type-size-key: 9px;
   --type-line-display-l: 62px;
   --type-line-display-m: 50px;
   --type-line-display-s: 40px;
@@ -200,6 +204,7 @@
   --type-line-label-l: 14px;
   --type-line-label-m: 13px;
   --type-line-label-s: 12px;
+  --type-line-key: 12px;
   --text-display-l: var(--font-weight-display) var(--type-size-display-l)/1.1071 var(--font-display);
   --text-display-m: var(--font-weight-display) var(--type-size-display-m)/1.1364 var(--font-display);
   --text-display-s: var(--font-weight-display) var(--type-size-display-s)/1.1765 var(--font-display);
@@ -224,6 +229,7 @@
   --text-label-s: var(--font-weight-regular) var(--type-size-label-s)/1.2 var(--font-interface);
   --text-label-s-medium: var(--font-weight-medium) var(--type-size-label-s)/1.2 var(--font-interface);
   --text-label-s-strong: var(--font-weight-strong) var(--type-size-label-s)/1.2 var(--font-interface);
+  --text-label-key: var(--font-weight-regular) var(--type-size-key)/1.3333 var(--font-interface);
 }
 
 :root, [data-theme="light"] {
@@ -277,6 +283,7 @@
   --fill-banner-danger: #ffe7e2;
   --fill-field-danger: #ffe7e2;
   --fill-field: rgb(71 67 42 / 3%);
+  --fill-key-on-dark: rgb(255 255 255 / 15%);
   --border-hairline: rgb(71 67 42 / 20%);
   --border-control: #d4d3ca;
   --border-field: rgb(71 67 42 / 12%);
@@ -288,6 +295,7 @@
   --border-success: rgb(47 122 85 / 40%);
   --border-warning: rgb(148 98 0 / 40%);
   --border-danger: rgb(189 74 48 / 40%);
+  --border-key-on-dark: rgb(255 255 255 / 15%);
   --control-grip: #b8b8b8;
   --control-text-on-fill: #525252;
   --effect-shadow: rgb(0 0 0 / 10%);
@@ -352,6 +360,7 @@
     --fill-banner-danger: #3f2e2a;
     --fill-field-danger: #4a3934;
     --fill-field: rgb(255 255 255 / 3%);
+    --fill-key-on-dark: rgb(255 255 255 / 15%);
     --border-hairline: rgb(255 255 255 / 15%);
     --border-control: #424242;
     --border-field: rgb(255 255 255 / 7%);
@@ -363,6 +372,7 @@
     --border-success: rgb(111 195 154 / 40%);
     --border-warning: rgb(226 173 69 / 40%);
     --border-danger: rgb(236 117 88 / 40%);
+    --border-key-on-dark: rgb(255 255 255 / 15%);
     --control-grip: #b8b8b8;
     --control-text-on-fill: #525252;
     --effect-shadow: rgb(0 0 0 / 30%);
@@ -427,6 +437,7 @@
   --fill-banner-danger: #3f2e2a;
   --fill-field-danger: #4a3934;
   --fill-field: rgb(255 255 255 / 3%);
+  --fill-key-on-dark: rgb(255 255 255 / 15%);
   --border-hairline: rgb(255 255 255 / 15%);
   --border-control: #424242;
   --border-field: rgb(255 255 255 / 7%);
@@ -438,6 +449,7 @@
   --border-success: rgb(111 195 154 / 40%);
   --border-warning: rgb(226 173 69 / 40%);
   --border-danger: rgb(236 117 88 / 40%);
+  --border-key-on-dark: rgb(255 255 255 / 15%);
   --control-grip: #b8b8b8;
   --control-text-on-fill: #525252;
   --effect-shadow: rgb(0 0 0 / 30%);

@@ -170,6 +170,13 @@
       },
       "$description": "The corners of a key cap."
     },
+    "key-s": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "The corners of the small key cap."
+    },
     "row-inner": {
       "$value": {
         "value": 2,
@@ -190,6 +197,13 @@
         "unit": "px"
       },
       "$description": "The right corners of a key cap in a lit menu item, where it hugs the item’s edge: the item’s 8 less the 3 between them."
+    },
+    "key-tooltip": {
+      "$value": {
+        "value": 3,
+        "unit": "px"
+      },
+      "$description": "The right corners of a key cap in a tooltip, where it hugs the tooltip’s edge: the tooltip’s 6 less the 3 between them."
     }
   }
 }

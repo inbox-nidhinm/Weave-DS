@@ -244,6 +244,8 @@ Shown when End Key cap. A [Key cap](../key-cap/README.md).
 |  | When | Value |
 | --- | --- | --- |
 | Its Kind |  | Key |
+| Its Size |  | M |
+| Its Ground |  | Page |
 | Width |  | hug |
 | Height |  | `size/key-cap` |
 | Radius | State Rest or Disabled | `radius/key` |

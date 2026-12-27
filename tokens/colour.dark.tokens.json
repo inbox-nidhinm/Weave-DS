@@ -406,6 +406,15 @@
         "hex": "#ffffff"
       },
       "$description": "The ground of a field: a faint tint of ink, so a field shows on the page and on a white card alike."
+    },
+    "key-on-dark": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1.0, 1.0, 1.0],
+        "alpha": 0.15,
+        "hex": "#ffffff"
+      },
+      "$description": "The ground of a key cap on something dark in both light and dark, such as a tooltip."
     }
   },
   "border": {
@@ -505,6 +514,15 @@
         "hex": "#ec7558"
       },
       "$description": "The outline of a Danger banner, when it has one: the tone’s ink, softened."
+    },
+    "key-on-dark": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1.0, 1.0, 1.0],
+        "alpha": 0.15,
+        "hex": "#ffffff"
+      },
+      "$description": "The line round a key cap on something dark in both light and dark, such as a tooltip."
     }
   },
   "control": {

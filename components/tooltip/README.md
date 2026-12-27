@@ -9,7 +9,7 @@ Names a control when the pointer rests on it.
 ## When to use it
 
 - On every control with no name beside it: an icon button, a number field.
-- With the control’s key after its name, where it has one: Export (⌘E).
+- With the control’s key after its name, on a [Key cap](../key-cap/README.md), where it has one.
 
 ## When to use something else
 
@@ -25,7 +25,8 @@ Three times the size.
 - Tail, shaded: 10 wide and 5 high, always towards the control. 14 from the end in Start and End.
 - Body: 24 high, `radius/tooltip` corners, `surface/tooltip` with a 0.5 `border/hairline` line.
 - Padding: 8 at the sides, 5 above and below.
-- Words: Label M, `ink/on-accent`. One or two words, then the key if there is one.
+- Words: Label M, `ink/on-accent`. One or two words.
+- Key cap, where there is a key: the small one for dark grounds, 6 after the words. 3 from the top, end and foot, its end corners 3.
 - The same dark in light and dark, with no shadow.
 
 What is inside what:
@@ -36,7 +37,8 @@ Tooltip
 │  ├─ Shape
 │  └─ Line
 └─ Body
-   └─ Words
+   ├─ Words
+   └─ Key cap
 ```
 
 ## Options
@@ -46,9 +48,13 @@ Tooltip
 | Words | Any words | Width | What the control is, in one or two words, never an explanation. |
 | Side | Below, Above | Below | Below the control, or above it when there is no room below. |
 | Align | Centre, Start, End | Centre | Where the tail stands. Centre for most controls. Start for a field with a longer name, so tooltip and field start together. End for a control near the right edge. |
+| Has key | No, Yes | No | Yes when the control has a key that does the same thing. It stands on a cap after the words. |
+| Key | Any words | ⌘E | The key or the whole shortcut, when it has one. |
 
 ## How it looks and behaves
 
+- With a key it is as high as without one. The cap is 18 high, 3 in from the top, the end and the foot, and its right corners are 3 (radius/key-tooltip), the tooltip’s 6 less those 3.
+- One cap holds the whole shortcut. A control with no key has no cap, and no empty space kept for one.
 - It stands 2 (space/2) from the control and at least 4 (space/4) inside the window.
 - It is the same dark in light and dark, with no shadow.
 
@@ -135,9 +141,11 @@ Each part, from the outside in, with what it is made of. [Reading the values](..
 |  | When | Value |
 | --- | --- | --- |
 | Width |  | hug |
-| Height |  | hug |
+| Height |  | 24 |
 | Layout |  | row |
-| Padding |  | `space/5`, `space/8` |
+| Gap |  | `space/6` |
+| Padding | Has key No | 0, `space/8` |
+|  | Has key Yes | 0, `space/3`, 0, `space/8` |
 | Align |  | start, centre |
 | Fill |  | `surface/tooltip` |
 | Line |  | `border/hairline` |
@@ -155,3 +163,16 @@ Its words are *Words*.
 | Height |  | hug |
 | Text style |  | `text/label/m` |
 | Colour |  | `ink/on-accent` |
+
+#### Body > Key cap
+
+Shown when Has key Yes. Its words are *Key*. A [Key cap](../key-cap/README.md).
+
+|  | When | Value |
+| --- | --- | --- |
+| Its Kind |  | Key |
+| Its Size |  | S |
+| Its Ground |  | Dark |
+| Width |  | hug |
+| Height |  | `size/key-cap-s` |
+| Radius |  | `radius/key-s`, `radius/key-tooltip`, `radius/key-tooltip`, `radius/key-s` |

@@ -323,6 +323,7 @@ Two faces, five roles, three sizes of each. AA Bridge Slab is for display. The i
 - Title: the name of the thing in view.
 - Body: running words. Strong is for emphasis inside them.
 - Label: controls, rows and small print, on one line. Regular for a label, Medium for what is current, Strong for a heading or a filled button.
+- Label Key: outside the scale, 9 on 12, for the text on a [Key cap](../components/key-cap/README.md) and nothing else.
 
 Line heights are fixed numbers, so a layout keeps its height in either face. Letter spacing is always 0.
 
