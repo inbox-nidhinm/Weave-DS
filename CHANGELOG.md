@@ -2,6 +2,14 @@
 
 Every commit raises the version by one. After v0.0.99 comes v0.1.00.
 
+## v0.0.21
+
+27 December 2026
+
+- Popover, new: a button that opens a card beside it, with more to see or set about one thing. The popover is a part of its own too, for when something else opens it. Two sizes, with a header and a footer that can each be left out.
+- Two new sizes: `width/popover-s` and `width/popover-m`.
+- Menu and Dialog say when a popover is the better choice.
+
 ## v0.0.20
 
 27 December 2026

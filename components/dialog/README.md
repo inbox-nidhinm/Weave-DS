@@ -15,6 +15,7 @@ A question or a short task that has to be dealt with before going back to the pa
 ## When to use something else
 
 - For a message that needs no answer, use a [Banner](../banner/README.md).
+- For a few settings or details beside the control they belong to, with the page still in use, use a [Popover](../popover/README.md).
 - For a panel that stays open beside the page, a dialog is the wrong part. Weave has no drawer yet.
 
 ## Anatomy

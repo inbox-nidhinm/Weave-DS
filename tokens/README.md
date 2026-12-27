@@ -313,6 +313,8 @@ Heights, widths and line weights.
 | `width/dialog-s` | 384 | A dialog that asks one thing: alerts. |
 | `width/dialog-m` | 480 | A dialog that holds a short form. |
 | `width/dialog-l` | 640 | A dialog for reading or browsing. |
+| `width/popover-s` | 232 | A popover for settings. |
+| `width/popover-m` | 320 | A popover for a short form or a list of choices. |
 | `width/menu` | 168 | The least width of a menu. |
 | `line/hairline` | 0.5 | Every ordinary line. Never 1. |
 | `line/line` | 1.5 | Outlines that must be seen. |

@@ -3,7 +3,7 @@
   "group": "Surfaces",
   "summary": "A short list of things to do or choose, which goes away when one is picked.",
   "use": ["On a right-click, for what can be done with the thing under the pointer.", "Under a control, for more than fits on it: a button with a chevron, a [Menu field](../menu-field/README.md), a [Split button](../split-button/README.md).", "Beside an item of another menu, as its submenu."],
-  "instead": ["To choose a value in a form, use a [Menu field](../menu-field/README.md), which opens a menu.", "For a long list that is searched by typing, use a [Combo box](../combo-box/README.md).", "For up to five choices worth seeing at once, use a [Segmented button](../segmented-button/README.md).", "For things that stay in view to pick from or open, use a [List](../list/README.md).", "For something to read or fill in, use a [Dialog](../dialog/README.md)."],
+  "instead": ["To choose a value in a form, use a [Menu field](../menu-field/README.md), which opens a menu.", "For a long list that is searched by typing, use a [Combo box](../combo-box/README.md).", "For up to five choices worth seeing at once, use a [Segmented button](../segmented-button/README.md).", "For things that stay in view to pick from or open, use a [List](../list/README.md).", "For something to read or fill in, use a [Popover](../popover/README.md), or a [Dialog](../dialog/README.md) when it has to be dealt with first."],
   "anatomy": {
     "picture": "anatomy.png",
     "scale": "Twice the size.",

@@ -18,7 +18,7 @@ A short list of things to do or choose, which goes away when one is picked.
 - For a long list that is searched by typing, use a [Combo box](../combo-box/README.md).
 - For up to five choices worth seeing at once, use a [Segmented button](../segmented-button/README.md).
 - For things that stay in view to pick from or open, use a [List](../list/README.md).
-- For something to read or fill in, use a [Dialog](../dialog/README.md).
+- For something to read or fill in, use a [Popover](../popover/README.md), or a [Dialog](../dialog/README.md) when it has to be dealt with first.
 
 ## Anatomy
 

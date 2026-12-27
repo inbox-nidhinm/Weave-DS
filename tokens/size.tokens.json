@@ -306,6 +306,20 @@
       },
       "$description": "A dialog for reading or browsing."
     },
+    "popover-s": {
+      "$value": {
+        "value": 232,
+        "unit": "px"
+      },
+      "$description": "A popover for settings."
+    },
+    "popover-m": {
+      "$value": {
+        "value": 320,
+        "unit": "px"
+      },
+      "$description": "A popover for a short form or a list of choices."
+    },
     "menu": {
       "$value": {
         "value": 168,

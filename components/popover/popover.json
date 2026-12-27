@@ -1,0 +1,368 @@
+{
+  "name": "Popover",
+  "group": "Surfaces",
+  "summary": "A button that opens a card beside it, with more to see or set about one thing.",
+  "use": ["For a few settings that belong to one control, such as a grid’s columns and gutter.", "For a short form that needs no page of its own, such as sharing with one person.", "For details to read about the thing at hand, while the page stays in view."],
+  "instead": ["To name a control, use a [Tooltip](../tooltip/README.md).", "For a list of things to do or choose, use a [Menu](../menu/README.md).", "For a question that has to be answered first, or a longer task, use a [Dialog](../dialog/README.md).", "For settings used all the time, keep them in view in a panel."],
+  "anatomy": {
+    "picture": "anatomy.png",
+    "scale": "Twice the size.",
+    "notes": ["Button: opens it, and keeps its hover look while it is open. Any kind and size of [Button](../button/README.md) will do.", "Popover: 4 (space/4) from the button and level with its start. No arrow.", "Frame: 12 round, surface/elevated, solid, with a 0.5 border/hairline line and the shadow/floating shadow.", "Header: 36 high, the title in Title S, 12 in. A [Divider](../divider/README.md) under it, edge to edge.", "Close, shaded: 6 above, below and at the end, so its 6 round corners follow the 12 round popover.", "Body: 12 on every side. What it holds stands 10 apart.", "Footer: small buttons at the end, 8 apart, the main one last. Off unless it is asked for."],
+    "layers": [
+      [0, "Popover with button"],
+      [1, "Button"],
+      [1, "Popover"],
+      [2, "Popover Header"],
+      [3, "Title"],
+      [3, "Close"],
+      [2, "Divider"],
+      [2, "Popover Body"],
+      [3, "Content"],
+      [4, "Columns"],
+      [4, "Gutter"],
+      [2, "Popover Footer"],
+      [3, "Cancel"],
+      [3, "Main"]
+    ]
+  },
+  "details": ["The page stays in view and in use: it is not dimmed.", "S is 232 wide (width/popover-s), for settings. M is 320 (width/popover-m), for a short form or a list of choices.", "Its height follows what is inside, up to the window’s less 8 (space/8) at each end. Then the body scrolls.", "It stands 4 (space/4) from its control, below it and level with its start. With no room there it goes above, or level with the control’s end. It stays 8 (space/8) inside the window.", "It lies over everything, moves nothing round it, and is never cut off by what its control is in.", "A change takes effect at once, unless there is a footer, whose main button takes them all.", "The header can be left out for one plain thing that needs no name.", "Something else can open it too, such as an icon or a field: use the popover on its own, with the same room and the same rules.", "Only one is open at a time."],
+  "behaviour": [
+    {
+      "when": "A click on its control",
+      "what": "It fades in over duration/base (180 milliseconds) with easing/out, 4 below the control and level with its start. The control keeps its hover look, and the keyboard goes to the first thing inside.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "The pointer rests on its control",
+      "what": "Nothing opens. If the control has no name beside it, its Tooltip shows as usual, and goes when the popover opens.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "No room there",
+      "what": "It goes above the control, or level with its end, and always stays 8 inside the window. From a panel down the side of the window, it stands beside the panel, level with the control.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "More than the window can show",
+      "what": "The body scrolls. The header and the footer stay where they are.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Its control is in something that scrolls",
+      "what": "The popover lies over all of it, is never cut off by it, and moves with its control. It goes once the control is out of sight.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "A change inside",
+      "what": "It takes effect at once, and the popover stays. With a footer, nothing changes until the main button is pressed, which also closes it; Cancel, or closing it any other way, drops the changes.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "A menu opened from inside",
+      "what": "It lies over the popover. A click elsewhere or Escape closes only the menu.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "A click on the cross, or its control again",
+      "what": "It fades out over duration/base with easing/in, and the keyboard goes back to its control.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "A click anywhere else",
+      "what": "The popover goes, and the click also does what it landed on, so a click on another control that has a popover goes straight to that one. Only one is open at a time.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Tab and Shift Tab",
+      "what": "Go from one thing to the next inside, round from the last to the first.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Return",
+      "what": "In a field, takes the value and leaves the field; the popover stays. Anywhere else, presses the main button if there is a footer.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Escape",
+      "what": "The popover goes, and the keyboard goes back to its control. In a field, the first Escape puts the value back and leaves the field, and the next one closes.",
+      "pointer": "arrow"
+    }
+  ],
+  "resizes": "A popover’s height is set by what it holds.",
+  "parts": [
+    {
+      "name": "Popover with button",
+      "options": [
+        {
+          "name": "Open",
+          "kind": "choice",
+          "what": "Whether the popover shows. A click on the button changes it.",
+          "values": ["No", "Yes"],
+          "default": "No"
+        },
+        {
+          "name": "Side",
+          "kind": "choice",
+          "what": "Where the popover stands. Above is for when there is no room below.",
+          "values": ["Below", "Above"],
+          "default": "Below"
+        },
+        {
+          "name": "Align",
+          "kind": "choice",
+          "what": "Which end of the button it is level with. End is for a button near the right edge.",
+          "values": ["Start", "End"],
+          "default": "Start"
+        }
+      ],
+      "layers": [
+        {
+          "name": "Itself",
+          "values": {
+            "width": "hug, around the button alone",
+            "height": "hug, around the button alone",
+            "clips": "no"
+          }
+        },
+        {
+          "name": "Button",
+          "holds": "Button",
+          "set to": {
+            "Kind": "Secondary dark",
+            "Size": "M",
+            "Shape": "Pill",
+            "State": [
+              {"when": {"Open": ["No"]}, "value": "Default"},
+              {"when": {"Open": ["Yes"]}, "value": "Hover"}
+            ]
+          },
+          "values": {
+            "width": "hug",
+            "height": "size/button-m"
+          }
+        },
+        {
+          "name": "Popover",
+          "shown when": [
+            {
+              "Open": ["Yes"]
+            }
+          ],
+          "holds": "Popover",
+          "values": {
+            "placed": [
+              {"when": {"Side": ["Below"], "Align": ["Start"]}, "value": "space/4 below the button, their starts level"},
+              {"when": {"Side": ["Below"], "Align": ["End"]}, "value": "space/4 below the button, their ends level"},
+              {"when": {"Side": ["Above"], "Align": ["Start"]}, "value": "space/4 above the button, their starts level"},
+              {"when": {"Side": ["Above"], "Align": ["End"]}, "value": "space/4 above the button, their ends level"}
+            ],
+            "comes and goes": "fades over duration/base, in with easing/out and out with easing/in"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Popover",
+      "contains": ["Form field"],
+      "options": [
+        {
+          "name": "Content",
+          "kind": "place",
+          "what": "What the body holds: form fields, switches, checkboxes, words or a picture, one under the other, each as wide as the body."
+        },
+        {
+          "name": "Title",
+          "kind": "words",
+          "what": "What it is about.",
+          "default": "Grid"
+        },
+        {
+          "name": "Has header",
+          "kind": "on or off",
+          "what": "Shows the title and the line under it.",
+          "default": "on"
+        },
+        {
+          "name": "Has close",
+          "kind": "on or off",
+          "what": "Shows the cross at the header’s end.",
+          "default": "on"
+        },
+        {
+          "name": "Has footer",
+          "kind": "on or off",
+          "what": "Shows the buttons at the foot, for changes that are taken together.",
+          "default": "off"
+        },
+        {
+          "name": "Has cancel",
+          "kind": "on or off",
+          "what": "Shows Cancel before the main button. Only with a footer.",
+          "default": "on"
+        },
+        {
+          "name": "Size",
+          "kind": "choice",
+          "what": "232 wide for settings, 320 for a short form or a list of choices.",
+          "values": ["S", "M"],
+          "default": "S"
+        }
+      ],
+      "layers": [
+        {
+          "name": "Itself",
+          "values": {
+            "width": [
+              {"when": {"Size": ["S"]}, "value": "width/popover-s"},
+              {"when": {"Size": ["M"]}, "value": "width/popover-m"}
+            ],
+            "height": "hug",
+            "most height": "the window’s, less space/8 at each end",
+            "layout": "column",
+            "align": "start, start",
+            "fill": "surface/elevated",
+            "line": "border/hairline",
+            "line width": 0.5,
+            "line sits": "inside",
+            "radius": "radius/panel",
+            "clips": "yes",
+            "shadow": "shadow/floating"
+          }
+        },
+        {
+          "name": "Popover Header",
+          "turned on by": "Has header",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "layout": "row",
+            "gap": "space/8",
+            "padding": "space/6, space/6, space/6, space/12",
+            "align": "start, centre"
+          }
+        },
+        {
+          "name": "Popover Header > Title row",
+          "values": {
+            "width": "fill",
+            "height": "size/button-xs",
+            "layout": "row",
+            "align": "start, centre"
+          }
+        },
+        {
+          "name": "Popover Header > Title row > Title",
+          "words from": "Title",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "text style": "text/title/s",
+            "colour": "ink/primary",
+            "too long": "cut short with three dots"
+          }
+        },
+        {
+          "name": "Popover Header > Close",
+          "turned on by": "Has close",
+          "holds": "Button",
+          "set to": {
+            "Kind": "Ghost",
+            "Size": "XS",
+            "Shape": "Rounded",
+            "State": "Default"
+          },
+          "values": {
+            "icon": "close",
+            "width": "hug",
+            "height": "size/button-xs"
+          }
+        },
+        {
+          "name": "Divider",
+          "turned on by": "Has header",
+          "holds": "Divider",
+          "set to": {
+            "Direction": "Horizontal"
+          },
+          "values": {
+            "width": "fill",
+            "height": "line/hairline"
+          }
+        },
+        {
+          "name": "Popover Body",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "layout": "column",
+            "padding": "space/12",
+            "align": "start, start",
+            "clips": "yes"
+          }
+        },
+        {
+          "name": "Popover Body > Content",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "layout": "column",
+            "gap": "space/10",
+            "align": "start, start"
+          }
+        },
+        {
+          "name": "Popover Footer",
+          "turned on by": "Has footer",
+          "values": {
+            "width": "fill",
+            "height": "hug",
+            "layout": "row",
+            "gap": "space/8",
+            "padding": "space/4, space/12, space/12, space/12",
+            "align": "end, centre"
+          }
+        },
+        {
+          "name": "Popover Footer > Cancel",
+          "turned on by": "Has cancel",
+          "holds": "Button",
+          "set to": {
+            "Kind": "Secondary dark",
+            "Size": "S",
+            "Shape": "Pill",
+            "State": "Default"
+          },
+          "values": {
+            "width": "hug",
+            "height": "size/button-s"
+          }
+        },
+        {
+          "name": "Popover Footer > Main",
+          "holds": "Button",
+          "set to": {
+            "Kind": "Primary dark",
+            "Size": "S",
+            "Shape": "Pill",
+            "State": "Default"
+          },
+          "values": {
+            "width": "hug",
+            "height": "size/button-s"
+          }
+        }
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "file": "options.png",
+      "title": "Options"
+    },
+    {
+      "file": "in-place.png",
+      "title": "In place",
+      "note": "4 from its control, which keeps its hover look while the popover is open."
+    }
+  ]
+}

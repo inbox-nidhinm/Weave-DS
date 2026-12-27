@@ -58,6 +58,7 @@ Each folder holds one component: a `README.md` to read, a `.json` file with the 
 | [Dialog](dialog/README.md) | A question or a short task that has to be dealt with before going back to the page. |
 | [Divider](divider/README.md) | A line that parts one group from the next, where space alone does not. |
 | [Menu](menu/README.md) | A short list of things to do or choose, which goes away when one is picked. |
+| [Popover](popover/README.md) | A button that opens a card beside it, with more to see or set about one thing. |
 
 ## Status and messages
 

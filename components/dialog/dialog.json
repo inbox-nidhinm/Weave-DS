@@ -3,7 +3,7 @@
   "group": "Surfaces",
   "summary": "A question or a short task that has to be dealt with before going back to the page.",
   "use": ["Alert, for a question or bad news: Save changes?, Leave without saving?", "Form, for a short task: Rename, New folder, Invite people.", "Content, for reading or browsing: What’s new, terms, shortcuts."],
-  "instead": ["For a message that needs no answer, use a [Banner](../banner/README.md).", "For a panel that stays open beside the page, a dialog is the wrong part. Weave has no drawer yet."],
+  "instead": ["For a message that needs no answer, use a [Banner](../banner/README.md).", "For a few settings or details beside the control they belong to, with the page still in use, use a [Popover](../popover/README.md).", "For a panel that stays open beside the page, a dialog is the wrong part. Weave has no drawer yet."],
   "anatomy": {
     "picture": "anatomy.png",
     "scale": "One and a half times the size.",
