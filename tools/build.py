@@ -564,6 +564,50 @@ A focus ring placed at -3 with a 1 point line inside it stands 2 clear of the co
 write(COMPONENTS / "README.md", "\n\n".join(index))
 
 
+# Dependencies: which components are built from which. A part holds another in a layer ("holds"), or in its open place ("contains").
+
+
+def linked(names):
+    said = []
+    for name in sorted(names):
+        page = f"../components/{home[name]}/README.md"
+        spot = "" if sources[home[name]]["name"] == name else "#" + name.lower().replace(" ", "-")
+        said.append(f"[{name}]({page}{spot})")
+    return ", ".join(said)
+
+
+built = {}
+for folder_name, c in sources.items():
+    for part in c.get("parts", []):
+        built[part["name"]] = {layer["holds"] for layer in part["layers"] if "holds" in layer} | set(part.get("contains", []))
+        for name in built[part["name"]] - set(everything):
+            faults.append(f"components/{folder_name}, {part['name']}: contains {name}, which is not a component")
+            built[part["name"]].discard(name)
+used_in = {name: {n for n, held in built.items() if name in held} for name in built}
+
+
+def reached(name):
+    found, left = set(), [name]
+    while left:
+        for one in used_in[left.pop()] - found:
+            found.add(one)
+            left.append(one)
+    return found
+
+
+alone = [n for n in built if not built[n] and not used_in[n]]
+rows = [[linked([n]), linked(built[n]), linked(used_in[n]), linked(reached(n) - used_in[n])] for n in sorted(built) if n not in alone]
+write(REPO / "dependencies" / "README.md", "\n\n".join([MADE.format("the .json file of each component") + """# Dependencies
+
+Which components are built from which others. A change to one reaches everything built from it.
+
+![Which components are built from which others](dependencies.png)
+
+The picture is taken now and then, so it can be a little behind. The links below are made from the components themselves and are always up to date. A name in the picture with no link below has no page here yet. Icons are in the picture only: they are all on [their own page](../icons/README.md).""", "## What each is built from, and what it reaches", table(["Component", "Built from", "Used in", "And through those"], rows), "## On their own", "Built from no other component, and used in none: " + linked(alone) + "."]))
+if not (REPO / "dependencies" / "dependencies.png").exists():
+    faults.append("dependencies/dependencies.png is missing")
+
+
 # Every link leads somewhere, and the version is the same everywhere
 
 for path in REPO.rglob("*.md"):

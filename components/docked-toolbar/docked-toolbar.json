@@ -59,6 +59,7 @@
   "parts": [
     {
       "name": "Docked toolbar",
+      "contains": ["Tool"],
       "options": [
         {
           "name": "Edge",

@@ -145,6 +145,7 @@
   "parts": [
     {
       "name": "List",
+      "contains": ["List row"],
       "options": [
         {
           "name": "Rows",

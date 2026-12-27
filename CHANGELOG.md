@@ -2,6 +2,13 @@
 
 Every commit raises the version by one. After v0.0.99 comes v0.1.00.
 
+## v0.0.20
+
+27 December 2026
+
+- Dependencies, new: which components are built from which, as a picture and as links to every page. The links are made from the components’ own files each time the pages are.
+- Menu, List and the two toolbars say in their files what stands in them, as `contains`.
+
 ## v0.0.19
 
 27 December 2026

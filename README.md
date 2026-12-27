@@ -9,6 +9,7 @@ The colours, type, sizes and components for desktop software: calm, warm and den
 | Folder | What it holds |
 | --- | --- |
 | [`components/`](components/README.md) | One folder for each component: what it is for, its options, how it behaves, every value, and pictures |
+| [`dependencies/`](dependencies/README.md) | Which components are built from which, as a picture and as links: what a change reaches |
 | [`tokens/`](tokens/README.md) | Every colour, size, letter size, shadow and timing, by name |
 | [`icons/`](icons/README.md) | The icons, as SVG |
 | [`cursors/`](cursors/README.md) | The pointers, as SVG, with where each one presses |

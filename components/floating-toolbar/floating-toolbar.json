@@ -65,6 +65,7 @@
   "parts": [
     {
       "name": "Floating toolbar",
+      "contains": ["Tool"],
       "options": [
         {
           "name": "Tools",
