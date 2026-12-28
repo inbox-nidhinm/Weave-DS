@@ -14,7 +14,7 @@ The picture is taken now and then, so it can be a little behind. The links below
 | --- | --- | --- | --- |
 | [Badge](../components/badge/README.md) |  | [Card](../components/card/README.md) |  |
 | [Banner](../components/banner/README.md) | [Button](../components/button/README.md) |  |  |
-| [Button](../components/button/README.md) |  | [Banner](../components/banner/README.md), [Button group](../components/button-group/README.md), [Card](../components/card/README.md), [Dialog](../components/dialog/README.md), [Popover](../components/popover/README.md), [Popover with button](../components/popover/README.md#popover-with-button), [Table cell](../components/table/README.md#table-cell) | [Celled table](../components/table/README.md#celled-table), [List table](../components/table/README.md#list-table), [Table row](../components/table/README.md#table-row) |
+| [Button](../components/button/README.md) |  | [Banner](../components/banner/README.md), [Button group](../components/button-group/README.md), [Card](../components/card/README.md), [Dialog](../components/dialog/README.md), [Pagination](../components/pagination/README.md), [Popover](../components/popover/README.md), [Popover with button](../components/popover/README.md#popover-with-button), [Table cell](../components/table/README.md#table-cell) | [Celled table](../components/table/README.md#celled-table), [List table](../components/table/README.md#list-table), [Table row](../components/table/README.md#table-row) |
 | [Button group](../components/button-group/README.md) | [Button](../components/button/README.md) |  |  |
 | [Card](../components/card/README.md) | [Badge](../components/badge/README.md), [Button](../components/button/README.md), [Divider](../components/divider/README.md) |  |  |
 | [Celled table](../components/table/README.md#celled-table) | [Table header row](../components/table/README.md#table-header-row), [Table row](../components/table/README.md#table-row) |  |  |
@@ -33,6 +33,8 @@ The picture is taken now and then, so it can be a little behind. The links below
 | [Menu](../components/menu/README.md) | [Menu divider](../components/menu/README.md#menu-divider), [Menu item](../components/menu/README.md#menu-item) | [Combo box](../components/combo-box/README.md) |  |
 | [Menu divider](../components/menu/README.md#menu-divider) |  | [Menu](../components/menu/README.md) | [Combo box](../components/combo-box/README.md) |
 | [Menu item](../components/menu/README.md#menu-item) | [Key cap](../components/key-cap/README.md) | [Combo box](../components/combo-box/README.md), [Menu](../components/menu/README.md) |  |
+| [Page button](../components/page-button/README.md) |  | [Pagination](../components/pagination/README.md) |  |
+| [Pagination](../components/pagination/README.md) | [Button](../components/button/README.md), [Page button](../components/page-button/README.md) |  |  |
 | [Popover](../components/popover/README.md) | [Button](../components/button/README.md), [Divider](../components/divider/README.md), [Form field](../components/form-field/README.md) | [Popover with button](../components/popover/README.md#popover-with-button) |  |
 | [Popover with button](../components/popover/README.md#popover-with-button) | [Button](../components/button/README.md), [Popover](../components/popover/README.md) |  |  |
 | [Segment](../components/segmented-button/README.md#segment) |  | [Segmented button](../components/segmented-button/README.md) |  |

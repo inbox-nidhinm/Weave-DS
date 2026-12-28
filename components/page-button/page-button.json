@@ -1,0 +1,141 @@
+{
+  "name": "Page button",
+  "group": "Data",
+  "summary": "One page’s number in a pagination.",
+  "use": ["In a [Pagination](../pagination/README.md), one for each page that shows."],
+  "instead": ["To choose a view of the same thing, use a [Segmented button](../segmented-button/README.md).", "For anything else that is pressed, use a [Button](../button/README.md)."],
+  "anatomy": {
+    "picture": "anatomy.png",
+    "scale": "Four times the size.",
+    "notes": ["Frame: 32 high (S is 28), 8 round, and at least as wide as it is high. Current is fill/highlight-strong.", "Padding, shaded: 6 (space/6) at each side. It only counts once a number is too long for the square, when the button grows with it.", "Number: Label M in ink/secondary, in the middle. On the current page, Medium in ink/primary."],
+    "layers": [
+      [0, "Page button"],
+      [1, "Number"]
+    ]
+  },
+  "details": ["Current is the page that is showing. There is one at a time.", "Current is grey, not olive: fill/highlight-strong, with the number in ink/primary and the medium weight.", "Hover: fill/highlight, with the number in ink/primary. It lights where it stands, and nothing slides from one number to the next.", "Pressed: the hover look at opacity/pressed.", "Focus: a 1 point ring in border/focus, standing 2 outside.", "One and two digits always fit the square. A longer number can make it wider."],
+  "behaviour": [
+    {
+      "when": "Pointer comes onto a number",
+      "what": "It lights where it stands, over duration/quick with easing/out, and goes back the same way.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "A click on a number",
+      "what": "It becomes the current page at once, before the page has come, so the press is never in doubt.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "A click on the current page",
+      "what": "Nothing. It does not light under the pointer either.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Return or Space",
+      "what": "The same as a click on the number that has the focus ring.",
+      "pointer": "arrow"
+    }
+  ],
+  "parts": [
+    {
+      "name": "Page button",
+      "options": [
+        {
+          "name": "Number",
+          "kind": "words",
+          "what": "Which page it is.",
+          "default": "1"
+        },
+        {
+          "name": "Size",
+          "kind": "choice",
+          "what": "32 or 28 high, the same as the pagination it is in.",
+          "values": ["M", "S"],
+          "default": "M"
+        },
+        {
+          "name": "State",
+          "kind": "choice",
+          "what": "What is happening to it now. Current is the page that is showing.",
+          "values": ["Rest", "Hover", "Pressed", "Current", "Focus"],
+          "default": "Rest"
+        }
+      ],
+      "layers": [
+        {
+          "name": "Itself",
+          "values": {
+            "width": "hug",
+            "least width": [
+              {"when": {"Size": ["M"]}, "value": "size/button-m"},
+              {"when": {"Size": ["S"]}, "value": "size/button-s"}
+            ],
+            "height": [
+              {"when": {"Size": ["M"]}, "value": "size/button-m"},
+              {"when": {"Size": ["S"]}, "value": "size/button-s"}
+            ],
+            "layout": "row",
+            "padding": "0, space/6",
+            "align": "centre, centre",
+            "fill": [
+              {"when": {"State": ["Rest", "Focus"]}, "value": "none"},
+              {"when": {"State": ["Hover", "Pressed"]}, "value": "fill/highlight"},
+              {"when": {"State": ["Current"]}, "value": "fill/highlight-strong"}
+            ],
+            "radius": [
+              {"when": {"Size": ["M"]}, "value": "radius/button-m"},
+              {"when": {"Size": ["S"]}, "value": "radius/button-s"}
+            ],
+            "opacity": [
+              {"when": {"State": ["Rest", "Hover", "Current", "Focus"]}, "value": "full"},
+              {"when": {"State": ["Pressed"]}, "value": "opacity/pressed"}
+            ]
+          }
+        },
+        {
+          "name": "Number",
+          "words from": "Number",
+          "values": {
+            "width": "hug",
+            "height": "hug",
+            "text style": [
+              {"when": {"State": ["Rest", "Hover", "Pressed", "Focus"]}, "value": "text/label/m"},
+              {"when": {"State": ["Current"]}, "value": "text/label/m-medium"}
+            ],
+            "colour": [
+              {"when": {"State": ["Rest", "Focus"]}, "value": "ink/secondary"},
+              {"when": {"State": ["Hover", "Pressed", "Current"]}, "value": "ink/primary"}
+            ]
+          }
+        },
+        {
+          "name": "Focus ring",
+          "shown when": [
+            {
+              "State": ["Focus"]
+            }
+          ],
+          "values": {
+            "placed": "left -3, right -3, top -3, bottom -3",
+            "line": "border/focus",
+            "line width": "line/focus",
+            "line sits": "inside",
+            "radius": 11
+          }
+        }
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "file": "options.png",
+      "title": "Options",
+      "note": "Each row changes one thing from a button at rest."
+    },
+    {
+      "file": "every-variant.png",
+      "title": "Every variant",
+      "note": "Each cell: Rest, Hover, Pressed, Current, Focus."
+    }
+  ]
+}

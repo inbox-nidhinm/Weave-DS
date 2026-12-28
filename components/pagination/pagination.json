@@ -1,0 +1,632 @@
+{
+  "name": "Pagination",
+  "group": "Data",
+  "summary": "Goes through a long list cut into pages, and shows which page it is on.",
+  "use": ["Under a [Table](../table/README.md) or a grid of [cards](../card/README.md) too long to show at once.", "In a narrow panel, as Compact: the page and how many there are, in words."],
+  "instead": ["For a list people read from top to bottom, load more as they scroll.", "To choose a view of the same thing, use a [Segmented button](../segmented-button/README.md).", "A list that fits on one page has no pagination."],
+  "anatomy": {
+    "picture": "anatomy.png",
+    "scale": "Twice the size.",
+    "notes": ["Frame: as wide as its buttons, which stand 2 (space/2) apart, with no ground of its own.", "Previous and Next: a [Button](../button/README.md), Ghost and Rounded, with a chevron alone.", "Pages: a [Page button](../page-button/README.md) each. The first and last always show, with the current page and those beside it.", "Gap, shaded: “…” in ink/tertiary, for the pages left out. It is as wide as a page, so there are always seven places and nothing moves as the pages turn."],
+    "layers": [
+      [0, "Pagination"],
+      [1, "Previous"],
+      [1, "Page 1"],
+      [1, "Gap"],
+      [2, "Dots"],
+      [1, "Page 5"],
+      [1, "Page 6"],
+      [1, "Page 7"],
+      [1, "Gap"],
+      [2, "Dots"],
+      [1, "Page 12"],
+      [1, "Next"]
+    ]
+  },
+  "details": ["Many pages, for more than seven, always has seven places, so the arrows and the numbers stay where they are as the pages turn.", "Within the first four pages it shows 1 to 5, the dots and the last page. Within the last four, the first page, the dots and the last five. Anywhere else, the first page, the dots, the current page with one on each side, the dots and the last page.", "The dots never stand for just one page, and cannot be pressed.", "If a number is too long for the square, all seven places take its width.", "Few pages, for two to seven, shows every number.", "Compact shows the page in ink/primary and how many there are in ink/secondary. The page keeps room for two digits, so the arrows hold still up to 99.", "At the first page Previous is disabled, and at the last page Next is.", "It is always under the list it turns, never over it. Under a table it is S, at the end, with the count at the start, such as 251 to 300 of 582. Under a grid it is M, in the middle. In a panel it is Compact and S, in the middle."],
+  "behaviour": [
+    {
+      "when": "A click on a number",
+      "what": "That page shows at once, from its top. The number is lit as current before the page has come.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "A click on an arrow",
+      "what": "The page before or after shows. The arrow stays under the pointer, so it can be clicked again and again.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "At the first or last page",
+      "what": "The arrow that leads nowhere is disabled, and a click on it does nothing. It does not go round to the other end.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Over the dots",
+      "what": "Nothing. They do not light and cannot be clicked.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Searched, sorted or filtered",
+      "what": "The list goes back to its first page, and the pages are counted again. With one page left, the pagination goes.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Tab",
+      "what": "The focus ring goes from button to button, from start to end. It passes over a disabled arrow.",
+      "pointer": "arrow"
+    },
+    {
+      "when": "Return or Space",
+      "what": "The same as a click on the button that has the focus ring. If that disables the arrow, the ring goes to the current page.",
+      "pointer": "arrow"
+    }
+  ],
+  "resizes": "The numbers here are an example: 12 pages for Many pages and Compact, five for Few pages. Current goes on the page that is showing.",
+  "parts": [
+    {
+      "name": "Pagination",
+      "options": [
+        {
+          "name": "Kind",
+          "kind": "choice",
+          "what": "Many pages is for more than seven, with dots for the pages left out. Few pages is for two to seven, all of them shown. Compact is for a narrow place, in words.",
+          "values": ["Many pages", "Few pages", "Compact"],
+          "default": "Many pages"
+        },
+        {
+          "name": "Place",
+          "kind": "choice",
+          "what": "Where in the list it is. First has no page before, and Last none after. With Many pages, First is also how the first four pages are laid out, and Last the last four.",
+          "values": ["First", "Middle", "Last"],
+          "default": "First"
+        },
+        {
+          "name": "Size",
+          "kind": "choice",
+          "what": "M is 32 high, for a page of its own. S is 28, for under a table or in a panel.",
+          "values": ["M", "S"],
+          "default": "M"
+        },
+        {
+          "name": "Page 3",
+          "kind": "on or off",
+          "what": "Shows page 3. Only with Few pages.",
+          "default": "on"
+        },
+        {
+          "name": "Page 4",
+          "kind": "on or off",
+          "what": "Shows page 4. Only with Few pages.",
+          "default": "on"
+        },
+        {
+          "name": "Page 5",
+          "kind": "on or off",
+          "what": "Shows page 5. Only with Few pages.",
+          "default": "on"
+        },
+        {
+          "name": "Page 6",
+          "kind": "on or off",
+          "what": "Shows page 6. Only with Few pages.",
+          "default": "off"
+        },
+        {
+          "name": "Page 7",
+          "kind": "on or off",
+          "what": "Shows page 7. Only with Few pages.",
+          "default": "off"
+        }
+      ],
+      "layers": [
+        {
+          "name": "Itself",
+          "values": {
+            "width": "hug",
+            "height": "hug",
+            "layout": "row",
+            "gap": "space/2",
+            "align": "start, centre",
+            "fill": "none"
+          }
+        },
+        {
+          "name": "Previous",
+          "holds": "Button",
+          "set to": {
+            "Kind": "Ghost",
+            "Size": [
+              {"when": {"Size": ["M"]}, "value": "M"},
+              {"when": {"Size": ["S"]}, "value": "S"}
+            ],
+            "Shape": "Rounded",
+            "State": [
+              {"when": {"Place": ["Middle", "Last"]}, "value": "Default"},
+              {"when": {"Place": ["First"]}, "value": "Disabled"}
+            ]
+          },
+          "values": {
+            "icon": "chevron-left",
+            "width": "hug",
+            "height": [
+              {"when": {"Size": ["M"]}, "value": "size/button-m"},
+              {"when": {"Size": ["S"]}, "value": "size/button-s"}
+            ]
+          }
+        },
+        {
+          "name": "Page 1",
+          "shown when": [
+            {
+              "Kind": ["Many pages", "Few pages"]
+            }
+          ],
+          "holds": "Page button",
+          "set to": {
+            "Number": "1",
+            "Size": [
+              {"when": {"Size": ["M"]}, "value": "M"},
+              {"when": {"Size": ["S"]}, "value": "S"}
+            ],
+            "State": [
+              {"when": {"Place": ["Middle", "Last"]}, "value": "Rest"},
+              {"when": {"Place": ["First"]}, "value": "Current"}
+            ]
+          },
+          "values": {
+            "width": "hug",
+            "height": [
+              {"when": {"Size": ["M"]}, "value": "size/button-m"},
+              {"when": {"Size": ["S"]}, "value": "size/button-s"}
+            ]
+          }
+        },
+        {
+          "name": "Gap, after page 1",
+          "shown when": [
+            {
+              "Kind": ["Many pages"],
+              "Place": ["Middle", "Last"]
+            }
+          ],
+          "values": {
+            "width": [
+              {"when": {"Size": ["M"]}, "value": "size/button-m"},
+              {"when": {"Size": ["S"]}, "value": "size/button-s"}
+            ],
+            "height": [
+              {"when": {"Size": ["M"]}, "value": "size/button-m"},
+              {"when": {"Size": ["S"]}, "value": "size/button-s"}
+            ],
+            "layout": "row",
+            "align": "centre, centre"
+          }
+        },
+        {
+          "name": "Gap, after page 1 > Dots",
+          "shown when": [
+            {
+              "Kind": ["Many pages"],
+              "Place": ["Middle", "Last"]
+            }
+          ],
+          "values": {
+            "words": "…",
+            "width": "hug",
+            "height": "hug",
+            "text style": "text/label/m",
+            "colour": "ink/tertiary"
+          }
+        },
+        {
+          "name": "Pages 2 to 5",
+          "shown when": [
+            {
+              "Kind": ["Many pages"],
+              "Place": ["First"]
+            }
+          ],
+          "holds": "Page button",
+          "set to": {
+            "Number": "2, 3, 4 and 5",
+            "Size": [
+              {"when": {"Size": ["M"]}, "value": "M"},
+              {"when": {"Size": ["S"]}, "value": "S"}
+            ],
+            "State": "Rest"
+          },
+          "values": {
+            "width": "hug",
+            "height": [
+              {"when": {"Size": ["M"]}, "value": "size/button-m"},
+              {"when": {"Size": ["S"]}, "value": "size/button-s"}
+            ]
+          }
+        },
+        {
+          "name": "Pages 5 and 7",
+          "shown when": [
+            {
+              "Kind": ["Many pages"],
+              "Place": ["Middle"]
+            }
+          ],
+          "holds": "Page button",
+          "set to": {
+            "Number": "5 and 7, on each side of page 6",
+            "Size": [
+              {"when": {"Size": ["M"]}, "value": "M"},
+              {"when": {"Size": ["S"]}, "value": "S"}
+            ],
+            "State": "Rest"
+          },
+          "values": {
+            "width": "hug",
+            "height": [
+              {"when": {"Size": ["M"]}, "value": "size/button-m"},
+              {"when": {"Size": ["S"]}, "value": "size/button-s"}
+            ]
+          }
+        },
+        {
+          "name": "Page 6",
+          "shown when": [
+            {
+              "Kind": ["Many pages"],
+              "Place": ["Middle"]
+            }
+          ],
+          "holds": "Page button",
+          "set to": {
+            "Number": "6",
+            "Size": [
+              {"when": {"Size": ["M"]}, "value": "M"},
+              {"when": {"Size": ["S"]}, "value": "S"}
+            ],
+            "State": "Current"
+          },
+          "values": {
+            "width": "hug",
+            "height": [
+              {"when": {"Size": ["M"]}, "value": "size/button-m"},
+              {"when": {"Size": ["S"]}, "value": "size/button-s"}
+            ]
+          }
+        },
+        {
+          "name": "Pages 8 to 11",
+          "shown when": [
+            {
+              "Kind": ["Many pages"],
+              "Place": ["Last"]
+            }
+          ],
+          "holds": "Page button",
+          "set to": {
+            "Number": "8, 9, 10 and 11",
+            "Size": [
+              {"when": {"Size": ["M"]}, "value": "M"},
+              {"when": {"Size": ["S"]}, "value": "S"}
+            ],
+            "State": "Rest"
+          },
+          "values": {
+            "width": "hug",
+            "height": [
+              {"when": {"Size": ["M"]}, "value": "size/button-m"},
+              {"when": {"Size": ["S"]}, "value": "size/button-s"}
+            ]
+          }
+        },
+        {
+          "name": "Gap, before page 12",
+          "shown when": [
+            {
+              "Kind": ["Many pages"],
+              "Place": ["First", "Middle"]
+            }
+          ],
+          "values": {
+            "width": [
+              {"when": {"Size": ["M"]}, "value": "size/button-m"},
+              {"when": {"Size": ["S"]}, "value": "size/button-s"}
+            ],
+            "height": [
+              {"when": {"Size": ["M"]}, "value": "size/button-m"},
+              {"when": {"Size": ["S"]}, "value": "size/button-s"}
+            ],
+            "layout": "row",
+            "align": "centre, centre"
+          }
+        },
+        {
+          "name": "Gap, before page 12 > Dots",
+          "shown when": [
+            {
+              "Kind": ["Many pages"],
+              "Place": ["First", "Middle"]
+            }
+          ],
+          "values": {
+            "words": "…",
+            "width": "hug",
+            "height": "hug",
+            "text style": "text/label/m",
+            "colour": "ink/tertiary"
+          }
+        },
+        {
+          "name": "Page 12",
+          "shown when": [
+            {
+              "Kind": ["Many pages"]
+            }
+          ],
+          "holds": "Page button",
+          "set to": {
+            "Number": "12",
+            "Size": [
+              {"when": {"Size": ["M"]}, "value": "M"},
+              {"when": {"Size": ["S"]}, "value": "S"}
+            ],
+            "State": [
+              {"when": {"Place": ["First", "Middle"]}, "value": "Rest"},
+              {"when": {"Place": ["Last"]}, "value": "Current"}
+            ]
+          },
+          "values": {
+            "width": "hug",
+            "height": [
+              {"when": {"Size": ["M"]}, "value": "size/button-m"},
+              {"when": {"Size": ["S"]}, "value": "size/button-s"}
+            ]
+          }
+        },
+        {
+          "name": "Page 2, of few",
+          "shown when": [
+            {
+              "Kind": ["Few pages"]
+            }
+          ],
+          "holds": "Page button",
+          "set to": {
+            "Number": "2",
+            "Size": [
+              {"when": {"Size": ["M"]}, "value": "M"},
+              {"when": {"Size": ["S"]}, "value": "S"}
+            ],
+            "State": "Rest"
+          },
+          "values": {
+            "width": "hug",
+            "height": [
+              {"when": {"Size": ["M"]}, "value": "size/button-m"},
+              {"when": {"Size": ["S"]}, "value": "size/button-s"}
+            ]
+          }
+        },
+        {
+          "name": "Page 3, of few",
+          "shown when": [
+            {
+              "Kind": ["Few pages"]
+            }
+          ],
+          "turned on by": "Page 3",
+          "holds": "Page button",
+          "set to": {
+            "Number": "3",
+            "Size": [
+              {"when": {"Size": ["M"]}, "value": "M"},
+              {"when": {"Size": ["S"]}, "value": "S"}
+            ],
+            "State": [
+              {"when": {"Place": ["First", "Last"]}, "value": "Rest"},
+              {"when": {"Place": ["Middle"]}, "value": "Current"}
+            ]
+          },
+          "values": {
+            "width": "hug",
+            "height": [
+              {"when": {"Size": ["M"]}, "value": "size/button-m"},
+              {"when": {"Size": ["S"]}, "value": "size/button-s"}
+            ]
+          }
+        },
+        {
+          "name": "Page 4, of few",
+          "shown when": [
+            {
+              "Kind": ["Few pages"]
+            }
+          ],
+          "turned on by": "Page 4",
+          "holds": "Page button",
+          "set to": {
+            "Number": "4",
+            "Size": [
+              {"when": {"Size": ["M"]}, "value": "M"},
+              {"when": {"Size": ["S"]}, "value": "S"}
+            ],
+            "State": "Rest"
+          },
+          "values": {
+            "width": "hug",
+            "height": [
+              {"when": {"Size": ["M"]}, "value": "size/button-m"},
+              {"when": {"Size": ["S"]}, "value": "size/button-s"}
+            ]
+          }
+        },
+        {
+          "name": "Page 5, of few",
+          "shown when": [
+            {
+              "Kind": ["Few pages"]
+            }
+          ],
+          "turned on by": "Page 5",
+          "holds": "Page button",
+          "set to": {
+            "Number": "5",
+            "Size": [
+              {"when": {"Size": ["M"]}, "value": "M"},
+              {"when": {"Size": ["S"]}, "value": "S"}
+            ],
+            "State": [
+              {"when": {"Place": ["First", "Middle"]}, "value": "Rest"},
+              {"when": {"Place": ["Last"]}, "value": "Current"}
+            ]
+          },
+          "values": {
+            "width": "hug",
+            "height": [
+              {"when": {"Size": ["M"]}, "value": "size/button-m"},
+              {"when": {"Size": ["S"]}, "value": "size/button-s"}
+            ]
+          }
+        },
+        {
+          "name": "Page 6, of few",
+          "shown when": [
+            {
+              "Kind": ["Few pages"]
+            }
+          ],
+          "turned on by": "Page 6",
+          "holds": "Page button",
+          "set to": {
+            "Number": "6",
+            "Size": [
+              {"when": {"Size": ["M"]}, "value": "M"},
+              {"when": {"Size": ["S"]}, "value": "S"}
+            ],
+            "State": "Rest"
+          },
+          "values": {
+            "width": "hug",
+            "height": [
+              {"when": {"Size": ["M"]}, "value": "size/button-m"},
+              {"when": {"Size": ["S"]}, "value": "size/button-s"}
+            ]
+          }
+        },
+        {
+          "name": "Page 7, of few",
+          "shown when": [
+            {
+              "Kind": ["Few pages"]
+            }
+          ],
+          "turned on by": "Page 7",
+          "holds": "Page button",
+          "set to": {
+            "Number": "7",
+            "Size": [
+              {"when": {"Size": ["M"]}, "value": "M"},
+              {"when": {"Size": ["S"]}, "value": "S"}
+            ],
+            "State": "Rest"
+          },
+          "values": {
+            "width": "hug",
+            "height": [
+              {"when": {"Size": ["M"]}, "value": "size/button-m"},
+              {"when": {"Size": ["S"]}, "value": "size/button-s"}
+            ]
+          }
+        },
+        {
+          "name": "Words",
+          "shown when": [
+            {
+              "Kind": ["Compact"]
+            }
+          ],
+          "values": {
+            "width": "hug",
+            "height": "hug",
+            "layout": "row",
+            "gap": "space/4",
+            "padding": "0, space/6",
+            "align": "centre, centre"
+          }
+        },
+        {
+          "name": "Words > Current page",
+          "shown when": [
+            {
+              "Kind": ["Compact"]
+            }
+          ],
+          "values": {
+            "words": "the page, such as 6",
+            "width": "hug",
+            "least width": 14,
+            "height": "hug",
+            "text style": "text/label/m-medium",
+            "text sits": "at the end",
+            "colour": "ink/primary"
+          }
+        },
+        {
+          "name": "Words > Of all pages",
+          "shown when": [
+            {
+              "Kind": ["Compact"]
+            }
+          ],
+          "values": {
+            "words": "how many there are, such as of 12",
+            "width": "hug",
+            "height": "hug",
+            "text style": "text/label/m",
+            "colour": "ink/secondary"
+          }
+        },
+        {
+          "name": "Next",
+          "holds": "Button",
+          "set to": {
+            "Kind": "Ghost",
+            "Size": [
+              {"when": {"Size": ["M"]}, "value": "M"},
+              {"when": {"Size": ["S"]}, "value": "S"}
+            ],
+            "Shape": "Rounded",
+            "State": [
+              {"when": {"Place": ["First", "Middle"]}, "value": "Default"},
+              {"when": {"Place": ["Last"]}, "value": "Disabled"}
+            ]
+          },
+          "values": {
+            "icon": "chevron-right",
+            "width": "hug",
+            "height": [
+              {"when": {"Size": ["M"]}, "value": "size/button-m"},
+              {"when": {"Size": ["S"]}, "value": "size/button-s"}
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "file": "options.png",
+      "title": "Options",
+      "note": "Each row changes one thing from many pages at the first one."
+    },
+    {
+      "file": "every-variant.png",
+      "title": "Every variant",
+      "note": "Each cell: First, Middle, Last."
+    },
+    {
+      "file": "in-place.png",
+      "title": "In place",
+      "note": "Always under the list it turns, never over it."
+    }
+  ]
+}

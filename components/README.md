@@ -75,6 +75,8 @@ Each folder holds one component: a `README.md` to read, a `.json` file with the 
 | Component | For |
 | --- | --- |
 | [List](list/README.md) | Things of one kind, one under the other, to pick from or open. |
+| [Page button](page-button/README.md) | One page’s number in a pagination. |
+| [Pagination](pagination/README.md) | Goes through a long list cut into pages, and shows which page it is on. |
 | [Table](table/README.md) | Rows and columns, in two kinds: a Celled table for dense data, and a List table for people or things in a dashboard. |
 
 ## Patterns

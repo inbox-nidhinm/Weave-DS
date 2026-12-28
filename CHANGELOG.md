@@ -2,6 +2,14 @@
 
 Every commit raises the version by one. After v0.0.99 comes v0.1.00.
 
+## v0.0.24
+
+28 December 2026
+
+- Pagination, new: goes through a long list cut into pages, and shows which page it is on. Many pages, with dots for the pages left out; Few pages, with every number; and Compact, in words. Two sizes.
+- Page button, new: one page’s number in it.
+- Dependencies: Pagination is built from Button and Page button. The picture is taken again and shows both, and the parts of the command menu, which has no page here yet.
+
 ## v0.0.23
 
 27 December 2026
